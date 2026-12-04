@@ -61,7 +61,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "What does it cost?",
-    "The three-bureau scan is free with no card. Letters start with a 3-day free trial, then $49 per month. There's no setup fee, and you have a 3-business-day right to cancel with a full refund.",
+    "The three-bureau scan is free with no card. Letters, tracking and automatic three-bureau report import come with a MyFreeScoreNow plan, from $49.99 per month, billed and cancelled through MyFreeScoreNow. There's no setup fee. Clarity Credit Pros is paid a commission by MyFreeScoreNow when you enroll.",
   ],
   [
     "Will this delete accounts or raise my score?",
@@ -83,7 +83,7 @@ function JsonLd() {
       description: DESCRIPTION,
       offers: [
         { "@type": "Offer", name: "Free three-bureau scan", price: "0", priceCurrency: "USD" },
-        { "@type": "Offer", name: "Monthly plan", price: "49", priceCurrency: "USD", description: "3-day free trial, then $49 per month" },
+        { "@type": "Offer", name: "Monthly plan (MyFreeScoreNow membership)", price: "49.99", priceCurrency: "USD", description: "$49.99 per month, billed by MyFreeScoreNow; three-bureau reports import automatically" },
       ],
     },
     {
@@ -366,21 +366,22 @@ export default function Landing() {
                 <div className="cx-panel is-main">
                   <span className="cx-price__step">Step 2</span>
                   <p className="cx-price__amt">
-                    $0 <small>for 3 days</small>
+                    $49.99 <small>/ month</small>
                   </p>
-                  <p className="cx-body">Start letters with a 3-day free trial. Card required. Cancel before day 3 and pay nothing.</p>
+                  <p className="cx-body">Enroll with MyFreeScoreNow and link it here. All three bureau reports import into your audit — no uploads.</p>
                 </div>
                 <div className="cx-panel">
-                  <span className="cx-price__step">Then</span>
+                  <span className="cx-price__step">Every round</span>
                   <p className="cx-price__amt">
-                    $49 <small>/ month</small>
+                    Auto <small>re-pull</small>
                   </p>
-                  <p className="cx-body">Software, audit and letter management. Renews monthly until you cancel by email.</p>
+                  <p className="cx-body">Fresh reports for each dispute round. Quarterly, half-yearly and annual billing at 10–20% off on MyFreeScoreNow.</p>
                 </div>
               </Reveal>
               <p className="cx-fine">
                 Postage is paid by you through LetterStream, with the cost shown before anything is sent.{" "}
-                <strong>3-business-day right to cancel with a full refund.</strong>{" "}
+                <strong>Your plan is billed and cancelled through MyFreeScoreNow under its policies.</strong>{" "}
+                Clarity Credit Pros is paid a commission by MyFreeScoreNow when you enroll.{" "}
                 <a href="/pricing" style={{ color: "var(--cyan)" }}>
                   Full pricing details
                 </a>

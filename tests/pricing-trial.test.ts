@@ -39,17 +39,17 @@ import {
 import { BUREAU_ADDRESSES } from "../lib/documents/bureau-addresses";
 import { BUREAU_ADDRESSES as DRAFTING_ADDRESSES } from "../lib/documents/drafting";
 
-describe("Pricing — 3-day free trial, then $49/month, no setup fee", () => {
-  it("trial is 3 days, monthly is $49, no setup fee exists", () => {
+describe("Pricing — MyFreeScoreNow plan $49.99/month (Clarity Credit Pros), no setup fee", () => {
+  it("monthly is $49.99; the 3-day trial constant remains for the Stripe path", () => {
     expect(TRIAL_DAYS).toBe(3);
-    expect(MONTHLY_CENTS).toBe(4900);
+    expect(MONTHLY_CENTS).toBe(4999);
   });
 
-  it("plan math: $49 per month after the trial, months clamped to 1–24", () => {
-    expect(planTotalCents("monthly", 1)).toBe(4900);
-    expect(planTotalCents("monthly", 24)).toBe(4900 * 24);
-    expect(planTotalCents("monthly", 0)).toBe(4900);
-    expect(planTotalCents("monthly", 99)).toBe(4900 * 24);
+  it("plan math: $49.99 per month, months clamped to 1–24", () => {
+    expect(planTotalCents("monthly", 1)).toBe(4999);
+    expect(planTotalCents("monthly", 24)).toBe(4999 * 24);
+    expect(planTotalCents("monthly", 0)).toBe(4999);
+    expect(planTotalCents("monthly", 99)).toBe(4999 * 24);
   });
 
   it("cancelling inside the trial costs $0", () => {

@@ -39,6 +39,10 @@
  *   in any error message, diagnostic, or API response.
  */
 
+import { createMfsnReportPullProvider } from "./mfsn/provider";
+import { getMfsnClient } from "./mfsn/client";
+import { isMfsnDemo, mfsnMissingCredentials } from "./mfsn/config";
+
 export interface ReportPullConsumer {
   /** Consumer's full name as they gave it (no SSN, no DOB). */
   name: string;
@@ -46,6 +50,8 @@ export interface ReportPullConsumer {
   ssnLast4?: string;
   /** Mailing address the vendor uses to match the file, if any. */
   address?: string;
+  /** Email on the consumer's provider membership (MyFreeScoreNow keys pulls by it). */
+  memberEmail?: string;
 }
 
 export interface PulledReport {
@@ -55,6 +61,10 @@ export interface PulledReport {
   /** True for mock/synthetic reports; false for a real vendor pull. */
   synthetic: boolean;
   retrievedAt: string;
+  /** Provider's own id for this report, when it gives one (dedupes re-pulls). */
+  providerReportId?: string | null;
+  /** Report date (YYYY-MM-DD) as the provider states it. */
+  reportDate?: string | null;
 }
 
 export type ReportPullResult =
@@ -151,10 +161,11 @@ export function getReportPullProviderName(): string {
 export function createReportPullProvider(): ReportPullProvider {
   const name = getReportPullProviderName();
   if (name === "mock") return createMockReportPullProvider();
+  if (name === "mfsn") return createMfsnReportPullProvider();
   return createNoopReportPullProvider();
 }
 
-export type ReportPullHealthState = "NOT_CONFIGURED" | "MOCK" | "CONFIGURED_UNVERIFIED";
+export type ReportPullHealthState = "NOT_CONFIGURED" | "MOCK" | "CONFIGURED_UNVERIFIED" | "CONFIGURED";
 
 export interface ReportPullHealth {
   state: ReportPullHealthState;
@@ -188,6 +199,34 @@ export function reportPullHealth(): ReportPullHealth {
       apiKeyConfigured: Boolean(process.env.REPORT_PULL_API_KEY),
       note: "No report-pull provider is configured (REPORT_PULL_PROVIDER is unset). Reports are read from consumer uploads only.",
     };
+  }
+  if (provider === "mfsn") {
+    const missing = mfsnMissingCredentials();
+    const last = getMfsnClient()?.recentCalls().filter((c) => c.endpoint === "report3b").at(-1);
+    if (isMfsnDemo()) {
+      return {
+        state: "MOCK",
+        provider: "mfsn",
+        apiKeyConfigured: false,
+        note: "MyFreeScoreNow demo mode (MFSN_DEMO=true): an in-process stand-in returns SYNTHETIC three-bureau reports. Unset MFSN_DEMO and set the three MFSN_ credentials to go live.",
+      };
+    }
+    if (missing.length) {
+      return {
+        state: "NOT_CONFIGURED",
+        provider: "mfsn",
+        apiKeyConfigured: false,
+        note: `MyFreeScoreNow is selected but ${missing.join(", ")} ${missing.length === 1 ? "is" : "are"} not set. Reports are read from consumer uploads only.`,
+      };
+    }
+    if (last?.ok) {
+      return {
+        state: "CONFIGURED",
+        provider: "mfsn",
+        apiKeyConfigured: true,
+        note: `MyFreeScoreNow credentials set; last three-bureau pull succeeded at ${last.at}.`,
+      };
+    }
   }
   return {
     state: "CONFIGURED_UNVERIFIED",

@@ -1,4 +1,87 @@
-# MUSE AI — Unified Credit Enforcement Operating System
+# Clarity Credit Pros
+
+Consumer credit-report audit and dispute platform by Score Logic Pro LLC — a
+clone of the Credit Enforcement app with **MyFreeScoreNow (MFSN) as the
+payment gateway and the three-bureau report source**.
+
+## How the MFSN flow works
+
+1. **Free scan** — unchanged: upload reports, see findings, no card.
+2. **Enroll** — `POST /api/billing/checkout` returns the MFSN affiliate
+   enrollment URL (`MFSN_ENROLL_URL`, C02C2080). The consumer picks a plan
+   and pays on MFSN. No card data touches this app.
+3. **Link** — `POST /api/billing/mfsn/link` with the MFSN account email and
+   both verbatim MFSN consents (FCRA § 1681b(a)(2) written instruction +
+   report access). The consent is recorded in `report_pull_authorizations`
+   before any pull.
+4. **Pull + ingest** — one `fetch-3B-json` call proves the membership, starts
+   the plan (`contact.trial.startedAt`, billing `{provider:"mfsn"}`), renders
+   each bureau view to labelled text (SSNs masked), and feeds it through the
+   same extraction → audit pipeline as an upload. Unchanged reports
+   (same MFSN report id) are skipped.
+5. **Re-pull** — `POST /api/billing/mfsn/refresh` before each round.
+6. **Sync** — daily cron → `POST /api/billing/mfsn/sync`; each member is
+   checked weekly. MFSN 404 USER_NOT_FOUND ends the plan; new reports import.
+7. **Disconnect** — `POST /api/billing/mfsn/disconnect` or the existing
+   "Cancel" action ends the plan here; the membership itself is cancelled
+   with MFSN under its Cancellation and Refund Policies.
+
+Only documented MFSN endpoints are called: `auth/login`, `auth/logout`,
+`auth/fetch-3B-json`. Enrollment, Payment, Plan Details, Credit Snapshot and
+Funding Snapshot APIs stay locked until MFSN enables them.
+
+Client hardening (`lib/integrations/mfsn/client.ts`): single-flight login,
+token reuse, one re-login on 401, exponential-backoff retries on 5xx/429/
+network, circuit breaker (5 failures / 30 s), typed errors, no payloads or
+secrets in logs.
+
+## Configuration
+
+| Var | Purpose |
+| --- | --- |
+| `BILLING_PROVIDER` | `mfsn` (default) or `stripe` (inherited path) |
+| `MFSN_API_EMAIL`, `MFSN_API_PASSWORD`, `MFSN_CLIENT_TOKEN` | Partner API credentials — server env only, dashboard only |
+| `MFSN_ENROLL_URL` | Affiliate enrollment link |
+| `MFSN_SUBID_PARAM` | Click-attribution parameter, once MFSN confirms its name |
+| `MFSN_DEMO` | `true` = SYNTHETIC reports, no MFSN calls (local only) |
+| `PAID_ENROLLMENT_ENABLED` | CR-01 flag; plus a `legal_approvals` row, scope `billing:mfsn-membership` |
+| `CRON_SECRET` | Auth for the flush and MFSN sync crons |
+
+Local demo:
+
+```bash
+npm install
+MFSN_DEMO=true BILLING_PROVIDER=mfsn PAID_ENROLLMENT_ENABLED=true npm run dev
+# any email links; an email containing "notfound" simulates a non-member
+```
+
+## Go-live
+
+1. Apply migration `0019_mfsn_report_pulls.sql` (additive).
+2. Set the three MFSN credentials in the Render dashboard (`render.yaml`
+   declares them `sync: false`). Leave `MFSN_DEMO` unset.
+3. Record counsel's approval: `legal_approvals` row, scope
+   `billing:mfsn-membership`; then `PAID_ENROLLMENT_ENABLED=true`.
+4. Sync the blueprint to create `clarity-credit-pros-mfsn-sync`.
+5. Point `claritycreditpros.com` (placeholder) at the service.
+
+## Open compliance items
+
+- **CROA refund vs. MFSN "no refunds."** 15 U.S.C. § 1679e gives a 3-business-day
+  cancellation right; MFSN's payment notice says no refunds apply. The site
+  states the cancellation right and defers refunds to MFSN's policy — counsel
+  decides whether Clarity reimburses inside that window.
+- **CROA advance-fee rule (§ 1679b(b)).** The consumer pays MFSN for monitoring,
+  and Clarity is paid a commission. Counsel confirms the structure before the
+  gate opens.
+- Commission on renewals is unconfirmed with MFSN.
+
+## Tests
+
+`npx vitest run` — includes `tests/mfsn-integration.test.ts` (render,
+client, provider, membership, routes, CR-01 gate). All data is SYNTHETIC.
+
+## Inherited architecture (Credit Enforcement OS)
 
 Consumer credit enforcement and identity protection operating system
 inside Score Logic Pro. One system, three engines, one consumer record,

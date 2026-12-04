@@ -771,8 +771,8 @@ describe("Exit test 19 (regression) — Session 1 migration is additive only", (
     // (vault_secrets durable ciphertext), and Forced Phase 1 (f)
     // adds 0016 (legal_approvals; 0015 stays reserved for the
     // two-person-release alignment), so the log now holds 15.
-    expect(MIGRATIONS.length).toBe(16);
+    expect(MIGRATIONS.length).toBe(17); // + 0019 (Clarity Credit Pros: MyFreeScoreNow report pulls)
     expect(MIGRATIONS.every((m) => m.additive)).toBe(true);
-    expect(MIGRATIONS.map((m) => m.version)).toEqual(["0001", "0002", "0003", "0004", "0005", "0006", "0007", "0008", "0009", "0010", "0011", "0012", "0013", "0014", "0016", "0017"]);
+    expect(MIGRATIONS.map((m) => m.version)).toEqual(["0001", "0002", "0003", "0004", "0005", "0006", "0007", "0008", "0009", "0010", "0011", "0012", "0013", "0014", "0016", "0017", "0019"]);
   });
 });

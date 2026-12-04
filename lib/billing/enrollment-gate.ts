@@ -31,8 +31,15 @@
  */
 
 import { getRepositoryAdapter } from "@/lib/integrations/supabase-client";
+import { billingProvider, ENROLLMENT_SCOPES } from "./provider";
 
+/** The Stripe plan's scope (kept as the historical constant). */
 export const ENROLLMENT_SCOPE = "billing:dispute-plan:monthly";
+
+/** The scope the active billing provider's arrangement is approved under. */
+export function activeEnrollmentScope(): string {
+  return ENROLLMENT_SCOPES[billingProvider()];
+}
 
 /** Counsel's approval, as recorded in legal_approvals. */
 export interface CounselApproval {
@@ -110,7 +117,7 @@ export function __clearCounselApprovalForTests(): void {
  * applied yet), or any read error all return null — never an
  * approval. Rows with a blank field are skipped, not repaired.
  */
-export async function loadCounselApproval(): Promise<CounselApproval | null> {
+export async function loadCounselApproval(scope: string = activeEnrollmentScope()): Promise<CounselApproval | null> {
   if (testApprovalOverride !== undefined) return testApprovalOverride;
   const adapter = getRepositoryAdapter();
   if (!adapter) return null;
@@ -120,7 +127,7 @@ export async function loadCounselApproval(): Promise<CounselApproval | null> {
   } catch {
     return null;
   }
-  const scoped = rows.filter((r) => (r.scope as string | undefined) === ENROLLMENT_SCOPE);
+  const scoped = rows.filter((r) => (r.scope as string | undefined) === scope);
   // Latest first. Only rows for this scope count — an approval
   // for another scope never unlocks this one.
   for (const row of scoped.slice().reverse()) {

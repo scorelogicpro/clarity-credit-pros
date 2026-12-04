@@ -148,9 +148,9 @@ describe("P2-6 E-04 — migration 0014 vault_secrets", () => {
     }
   });
 
-  it("is registered in the migration log (log now 16; 0016 added by Forced Phase 1 (f); 0017 added by Forced Phase 2 (item 5)) and records the 0015 renumbering", () => {
+  it("is registered in the migration log (log now 17 with 0019; 0016 added by Forced Phase 1 (f); 0017 added by Forced Phase 2 (item 5)) and records the 0015 renumbering", () => {
     expect(MIGRATIONS.some((m) => m.version === "0014" && m.additive)).toBe(true);
-    expect(MIGRATIONS.length).toBe(16);
+    expect(MIGRATIONS.length).toBe(17); // + 0019 (Clarity Credit Pros: MyFreeScoreNow report pulls)
     const entry = MIGRATIONS.find((m) => m.version === "0014");
     expect(entry?.description).toMatch(/0015/);
     expect(entry?.description).toMatch(/two-person-release/);

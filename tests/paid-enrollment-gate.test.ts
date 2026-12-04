@@ -58,11 +58,14 @@ beforeEach(() => {
   __clearStoreForTests();
   __clearCounselApprovalForTests();
   delete process.env.PAID_ENROLLMENT_ENABLED;
+  // The trial-start path below is the inherited Stripe arrangement.
+  process.env.BILLING_PROVIDER = "stripe";
 });
 
 afterEach(() => {
   __clearCounselApprovalForTests();
   delete process.env.PAID_ENROLLMENT_ENABLED;
+  delete process.env.BILLING_PROVIDER;
 });
 
 describe("checkPaidEnrollmentGate — pure check", () => {

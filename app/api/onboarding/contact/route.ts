@@ -58,6 +58,8 @@ import type { SessionContact } from "@/lib/onboarding/store";
 import { maskSsnLastFour } from "@/lib/foundation/masking";
 import { isPaidEnrollmentEnabled } from "@/lib/billing/enrollment-gate";
 import { cancelSubscription, isStripeConfigured } from "@/lib/billing/stripe";
+import { billingProvider } from "@/lib/billing/provider";
+import { disconnectMembership } from "@/lib/billing/mfsn-membership";
 import { grantTextConsent } from "@/lib/command-center/preferences";
 import { trialEndsAt } from "@/lib/marketing/content";
 import { ensureHydrated } from "@/lib/integrations/hydration";
@@ -178,7 +180,15 @@ export const POST = withJsonErrors(async function POST(request: Request) {
   }
 
   if (b.trial !== undefined) {
-    if (b.trial === "start") {
+    if (b.trial === "start" && billingProvider() === "mfsn") {
+      // MyFreeScoreNow billing: the plan starts only when a paid MFSN
+      // membership is linked (POST /api/billing/mfsn/link) — never from
+      // a bare trial start, which would grant the plan with no payment.
+      return NextResponse.json(
+        { error: "Your plan starts when you link your MyFreeScoreNow membership." },
+        { status: 409 },
+      );
+    } else if (b.trial === "start") {
       // Forced Phase 1 (f): trial start IS paid enrollment (it
       // converts to $49/month), so the CR-01 counsel gate applies
       // here, server-side — flag AND complete DB approval, never
@@ -195,9 +205,14 @@ export const POST = withJsonErrors(async function POST(request: Request) {
       }
       changed = true;
     } else if (b.trial === "cancel") {
+      // MyFreeScoreNow plan: cancelling here disconnects Clarity's access;
+      // the membership itself is cancelled with MyFreeScoreNow.
+      if (contact.billing?.provider === "mfsn") {
+        disconnectMembership(session);
+      }
       // Cancelling the trial cancels the Stripe subscription too, so
       // nothing is billed after day 3.
-      if (contact.billing?.subscriptionId && isStripeConfigured()) {
+      else if (contact.billing?.subscriptionId && isStripeConfigured()) {
         await cancelSubscription(contact.billing.subscriptionId);
         contact.billing = { ...contact.billing, status: "canceled", updatedAt: new Date().toISOString() };
       }

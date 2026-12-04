@@ -32,7 +32,7 @@ export default function TermsPage() {
         {/* G-§1.4 (P2): the legal copy sits on a shared glass panel — copy and section order unchanged. */}
         <div className="glass-panel p-6 sm:p-8">
         <h1 className="sr-only">Terms of Service</h1>
-        <p className="mt-2 text-sm text-chrome">Last updated November 26, 2026</p>
+        <p className="mt-2 text-sm text-chrome">Last updated December 4, 2026</p>
         <p className="mt-6 text-chrome">
           These terms govern your use of Clarity Credit Pros. By creating an
           account you agree to them.
@@ -65,21 +65,31 @@ export default function TermsPage() {
         <section className="mt-8">
           <h2 className="text-2xl font-semibold">Plans and billing</h2>
           <p className="mt-2 text-chrome">
-            Clarity Credit Pros - Monthly starts with a 3-day free trial, then
-            is billed at $49 per month until cancelled. There is no
-            setup fee. Cancel before the end of the 3-day trial and you
-            pay nothing.
+            The Clarity Credit Pros plan is a MyFreeScoreNow membership.
+            MyFreeScoreNow bills it (monthly $49.99, or quarterly,
+            half-yearly or annual options shown on MyFreeScoreNow) and
+            processes every payment on its own pages: you never enter a
+            card on ours, and Clarity Credit Pros never receives or stores
+            card data. There is no setup fee. Clarity Credit Pros is paid
+            a commission by MyFreeScoreNow when you enroll.
           </p>
           <p className="mt-2 text-chrome">
-            You can cancel any time by emailing{" "}
+            Your plan is active while your linked MyFreeScoreNow membership
+            is active. Billing changes, cancellation and refunds are handled
+            by MyFreeScoreNow under its{" "}
+            <a className="text-neon underline" href="https://app.myfreescorenow.com/cancel-policy" target="_blank" rel="noopener noreferrer">
+              Cancellation Policy
+            </a>{" "}
+            and{" "}
+            <a className="text-neon underline" href="https://app.myfreescorenow.com/refund-policy" target="_blank" rel="noopener noreferrer">
+              Refund Policy
+            </a>
+            . You can disconnect Clarity Credit Pros from your reports at
+            any time from your account or by emailing{" "}
             <a className="text-neon underline" href={`mailto:${LEGAL_PAGES_CONTACT}`}>
               {LEGAL_PAGES_CONTACT}
-            </a>{" "}
-            with the subject &quot;Cancel my plan&quot;. Cancelling stops
-            future charges; access continues until the end of the paid
-            period. Payments are processed by our payment processor;
-            you enter your card on its secure payment page, never on
-            ours.
+            </a>
+            ; disconnecting stops new report imports and ends the plan here.
           </p>
           <p className="mt-2 text-chrome">
             Mail delivery through LetterStream carries postage costs,

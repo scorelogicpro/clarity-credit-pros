@@ -193,12 +193,13 @@ describe("upgraded existing graphics keep their figures", () => {
     expect(markup).toContain("Send and track");
   });
 
-  it("TrialTimeline still shows $0, free trial, $49/mo", () => {
+  it("TrialTimeline shows the Clarity plan path: $0 scan, $49.99/mo MyFreeScoreNow plan, re-pull each round", () => {
     const markup = render(createElement(TrialTimeline));
     expect(markup).toContain("$0");
-    expect(markup).toContain("Free trial");
-    expect(markup).toContain("$49/mo");
-    expect(markup).toContain("Day 3");
+    expect(markup).toContain("$49.99/mo");
+    expect(markup).toContain("MyFreeScoreNow");
+    expect(markup).toContain("Each round");
+    expect(markup).not.toContain("Free trial");
   });
 
   it("HeroStats still shows 3 bureaus, 12 violation types, $0 to start", () => {
@@ -228,9 +229,15 @@ describe("page placement", () => {
       expect(src, part).toContain(part);
     }
     expect(src).toContain("Your credit. Your information. Your right to understand it.");
-    for (const f of ["film-1080x1920.mp4", "film-720x1280.mp4", "film-poster.webp", "film.vtt", "og-landing.jpg"]) {
+    // Clarity Credit Pros: the inherited film showed the previous brand and was
+    // removed. The tour section renders only once FILMS_READY is on, and then
+    // its files must exist. The share image is always required.
+    const filmsReady = /export const FILMS_READY = true/.test(fs.readFileSync(path.resolve(__dirname, "../app/components/FilmPlayer.tsx"), "utf8"));
+    const required = filmsReady ? ["film-1080x1920.mp4", "film-720x1280.mp4", "film-poster.webp", "film.vtt", "og-landing.jpg"] : ["og-landing.jpg"];
+    for (const f of required) {
       expect(fs.existsSync(path.resolve(__dirname, "../public/media", f)), f).toBe(true);
     }
+    expect(src).toContain("{FILMS_READY && (");
     // The 5K brand masters stay in /public/brand for the other pages.
     expect(fs.existsSync(path.resolve(__dirname, "../public/brand/ce-hero-banner-5k.webp"))).toBe(true);
   });
@@ -245,9 +252,15 @@ describe("page placement", () => {
     expect(signup).toContain("film={SPOKESPERSON_SIGNUP}");
     expect(signup.indexOf("<SignupHero />")).toBeLessThan(signup.indexOf("SPOKESPERSON_SIGNUP}"));
     expect(signup.indexOf("SPOKESPERSON_SIGNUP}")).toBeLessThan(signup.indexOf('kicker="Watch · 45 seconds"'));
-    for (const b of ["spokesperson-home", "spokesperson-signup"]) {
-      for (const f of [`${b}-1080x1920.mp4`, `${b}-720x1280.mp4`, `${b}-poster.webp`, `${b}.vtt`]) {
-        expect(fs.existsSync(path.resolve(__dirname, "../public/media", f)), f).toBe(true);
+    // Spokesperson sections are gated until Clarity Credit Pros videos are recorded.
+    expect(home).toContain("{FILMS_READY && (");
+    expect(signup).toContain("{FILMS_READY && (");
+    const filmsReady = /export const FILMS_READY = true/.test(fs.readFileSync(path.resolve(__dirname, "../app/components/FilmPlayer.tsx"), "utf8"));
+    if (filmsReady) {
+      for (const b of ["spokesperson-home", "spokesperson-signup"]) {
+        for (const f of [`${b}-1080x1920.mp4`, `${b}-720x1280.mp4`, `${b}-poster.webp`, `${b}.vtt`]) {
+          expect(fs.existsSync(path.resolve(__dirname, "../public/media", f)), f).toBe(true);
+        }
       }
     }
   });

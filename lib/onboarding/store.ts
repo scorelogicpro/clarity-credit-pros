@@ -116,8 +116,11 @@ export interface SessionContact {
     endsAt: string | null;
     cancelled: boolean;
   };
-  /** Stripe subscription behind the trial (lib/billing/stripe). */
+  /** Billing behind the plan: Stripe (lib/billing/stripe) or a MyFreeScoreNow
+   *  membership (lib/billing/mfsn-membership). */
   billing?: {
+    /** Absent on records written before MyFreeScoreNow billing existed (= Stripe). */
+    provider?: "stripe" | "mfsn";
     customerId: string | null;
     subscriptionId: string | null;
     /** Stripe subscription status: trialing, active, canceled, … */
@@ -282,8 +285,29 @@ export function emptyIdentityImages(): {
   return { photoId: null, proofOfAddress: null };
 }
 
+/** A linked report-pull membership (MyFreeScoreNow). Lives in the
+ *  session's whole-aggregate snapshot — no typed column needed. */
+export interface ReportPullLink {
+  provider: "mfsn";
+  /** Email on the MFSN membership — the key MFSN pulls by. */
+  memberEmail: string;
+  linkedAt: string;
+  /** Versions (sha-256 prefixes) of the exact consent texts accepted. */
+  consentVersions: Record<string, string>;
+  lastPullAt: string | null;
+  lastPullOk: boolean | null;
+  lastErrorCode: string | null;
+  /** Provider report id per bureau from the last successful import. */
+  lastReportIds: Partial<Record<"Experian" | "Equifax" | "TransUnion", string>>;
+  /** Last time membership status was checked by the sync job. */
+  lastStatusCheckAt: string | null;
+  disconnectedAt: string | null;
+}
+
 export interface OnboardingSession {
   id: string;
+  /** MyFreeScoreNow membership link, when the consumer linked one. */
+  reportPull?: ReportPullLink | null;
   consumerId: string;
   currentStep: StepId;
   responses: Record<string, StepAnswer & { renderedAt: string; modelCalls: number; rendered?: StepRenderOutput }>;

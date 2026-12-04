@@ -100,9 +100,9 @@ describe("migration 0013 — created_at on the tables 0001/0004/0007 missed", ()
     }
   });
 
-  it("is registered in the migration log (log now 16; 0014 added by P2-6 — see tests/p2-6-vault-durable-probe.test.ts; 0016 added by Forced Phase 1 (f); 0017 added by Forced Phase 2 (item 5))", () => {
+  it("is registered in the migration log (log now 17 with 0019; 0014 added by P2-6 — see tests/p2-6-vault-durable-probe.test.ts; 0016 added by Forced Phase 1 (f); 0017 added by Forced Phase 2 (item 5))", () => {
     expect(MIGRATIONS.some((m) => m.version === "0013" && m.additive)).toBe(true);
-    expect(MIGRATIONS.length).toBe(16);
+    expect(MIGRATIONS.length).toBe(17); // + 0019 (Clarity Credit Pros: MyFreeScoreNow report pulls)
     expect(MIGRATIONS.map((m) => m.version)).toContain("0013");
   });
 

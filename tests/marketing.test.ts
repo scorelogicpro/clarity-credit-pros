@@ -73,20 +73,20 @@ describe("Marketing site — routes exist", () => {
 });
 
 describe("Marketing site — pricing figures are exact", () => {
-  it("plans are free scan and one paid plan: 3-day free trial, then $49/month, no setup fee", () => {
+  it("plans are free scan and one paid plan: MyFreeScoreNow $49.99/month, no setup fee", () => {
     expect(PLANS.map((p) => p.id)).toEqual(["free", "monthly"]);
     const monthly = PLANS.find((p) => p.id === "monthly")!;
-    expect(monthly.monthlyCents).toBe(4900);
+    expect(monthly.monthlyCents).toBe(4999);
     expect(monthly.setupCents).toBe(0);
-    expect(monthly.priceLine).toBe("$0 for 3 days, then $49 per month");
-    expect(TRIAL_DAYS).toBe(3);
-    expect(MONTHLY_CENTS).toBe(4900);
+    expect(monthly.priceLine).toBe("$49.99 per month, billed by MyFreeScoreNow");
+    expect(TRIAL_DAYS).toBe(3); // Stripe path only
+    expect(MONTHLY_CENTS).toBe(4999);
   });
 
-  it("plan math is deterministic: $49 per month after the trial; cancelling in the trial costs $0", () => {
-    expect(planTotalCents("monthly", 1)).toBe(4900);
-    expect(planTotalCents("monthly", 6)).toBe(29400);
-    expect(planTotalCents("monthly", 12)).toBe(58800);
+  it("plan math is deterministic: $49.99 per month; the Stripe-path trial still costs $0", () => {
+    expect(planTotalCents("monthly", 1)).toBe(4999);
+    expect(planTotalCents("monthly", 6)).toBe(29994);
+    expect(planTotalCents("monthly", 12)).toBe(59988);
     expect(trialCancelledCents()).toBe(0);
     // The trial ends 3 days after it starts.
     expect(trialEndsAt(new Date("2026-11-19T00:00:00.000Z"))).toBe("2026-11-22T00:00:00.000Z");
@@ -137,18 +137,21 @@ describe("Marketing site — cancellation goes by email, not Profile > Billing",
   it("the homepage cost calculator no longer says enrollment is unavailable", () => {
     const home = readMarketing("page.tsx");
     expect(home).not.toMatch(/currently unavailable/);
-    expect(home).toContain("Cancel before day 3");
+    expect(home).toContain("billed and cancelled through MyFreeScoreNow");
+    expect(home).not.toContain("Cancel before day 3");
     expect(home).not.toContain("e-OSCAR");
   });
 });
 
 describe("Marketing site — cancellation is 3-day only", () => {
   it("the 3-business-day cancellation right is stated on pricing and cancellation pages", () => {
-    expect(readMarketing("pricing/page.tsx")).toContain("3-business-day cancellation right with a full refund");
+    expect(readMarketing("pricing/page.tsx")).toContain("3-business-day\n            cancellation right");
     const cancel = readMarketing("cancellation/page.tsx");
     expect(cancel).toContain("3-business-day cancellation right");
-    expect(cancel).toContain("cancel within 3 business days of signing up");
-    expect(cancel).toContain("full refund of any amount paid");
+    expect(cancel).toContain("cancel within 3 business days of linking");
+    // MyFreeScoreNow requires its policy links and forbids Clarity refund promises it does not control.
+    expect(cancel).toContain("https://app.myfreescorenow.com/refund-policy");
+    expect(cancel).not.toContain("full refund");
   });
 
   it("no longer-than-3-day guarantee appears anywhere in app/, lib/, or tests/", () => {
@@ -301,9 +304,10 @@ describe("Marketing site — FAQ is the live site's 9 questions", () => {
       "Can I cancel?",
     ]);
     const cost = FAQ_ITEMS.find((f) => f.question === "How much does it cost?")!;
-    expect(cost.answer).toContain("$49 per month");
-    expect(cost.answer).toContain("3-day free trial");
-    expect(cost.answer).toContain("no setup fee");
+    expect(cost.answer).toContain("$49.99 per month");
+    expect(cost.answer).toContain("billed by MyFreeScoreNow");
+    expect(cost.answer).toContain("paid a commission by MyFreeScoreNow");
+    expect(cost.answer).toMatch(/no setup fee/i);
     expect(cost.answer).not.toContain("$99 one-time setup");
   });
 });

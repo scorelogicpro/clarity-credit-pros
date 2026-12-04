@@ -48,7 +48,7 @@ export default function ContactPage() {
               <a className="text-neon underline" href={`mailto:${COMPANY_EMAIL}?subject=Cancel%20my%20plan`}>
                 {COMPANY_EMAIL}
               </a>
-              {' with the subject "Cancel my plan". You have a 3-business-day right to cancel with a full refund; the '}
+              {' with the subject "Cancel my plan". Your plan is billed and refunded through MyFreeScoreNow under its policies; the '}
               <a className="text-neon underline" href="/cancellation">
                 {"Cancellation Policy"}
               </a>

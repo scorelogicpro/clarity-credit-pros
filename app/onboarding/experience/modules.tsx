@@ -235,7 +235,7 @@ const FAQS: { q: string; a: string; tag: "Basics" | "Security" | "Control" | "Re
   { tag: "Control", q: "Can I track bureau responses?", a: "Yes. Record when each letter was sent and the reinvestigation deadline is computed — 30 days from receipt, 45 if you add information during it (15 U.S.C. § 1681i(a)(1)). Log each response and it's checked against your original dispute." },
   { tag: "Results", q: "Will my credit score go up?", a: "No guarantee — nobody can honestly promise that. Bureaus decide the outcome of each reinvestigation. Clarity Credit Pros helps you find what may be inaccurate, document it, and dispute it clearly." },
   { tag: "Results", q: "Will the free scan affect my score?", a: "No. You upload reports you already have, so nothing new is pulled from your file and no inquiry is created." },
-  { tag: "Basics", q: "What does it cost?", a: "The scan is free with no card. Letters start with a 3-day free trial, then $49 a month. Cancel by email any time, with a 3-business-day right to cancel for a full refund." },
+  { tag: "Basics", q: "What does it cost?", a: "The scan is free with no card. Letters come with a MyFreeScoreNow plan from $49.99 a month, billed and cancelled through MyFreeScoreNow — and your three-bureau reports then import automatically. Clarity Credit Pros is paid a commission by MyFreeScoreNow when you enroll." },
 ];
 
 export function SearchFaq() {

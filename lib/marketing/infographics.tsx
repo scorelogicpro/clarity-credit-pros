@@ -6,8 +6,8 @@
  *   TransUnion) — the live site and every report flow.
  * - "12 violation types reviewed": lib/marketing/content.ts
  *   VIOLATION_TYPES has 12 entries.
- * - Trial figures ($0 start, 3-day free trial, $49/mo, no setup fee):
- *   the current deal (3-day free trial + $49/month, no $99 setup fee).
+ * - Plan figures ($0 scan, MyFreeScoreNow plan from $49.99/mo, automatic
+ *   re-pull each round): the Clarity Credit Pros deal (2026-12-04).
  * - Cost chart: lib/game-plan/cost-of-credit.ts — the default example
  *   is $20,000 over 60 months at 7% ≈ $396.02/mo vs 18% ≈ $507.87/mo,
  *   $6,711 more interest. The chart takes a LoanComparison computed by
@@ -169,11 +169,11 @@ export function ProcessGraphic() {
 
 const TRIAL_DAYS = [
   { day: "Today", label: "$0", text: "Start your free scan. No charge, no card." },
-  { day: "Day 1–3", label: "Free trial", text: "Review your findings and your letters." },
-  { day: "Day 3", label: "$49/mo", text: "The trial ends. Cancel before then and pay $0." },
+  { day: "Enroll", label: "$49.99/mo", text: "Get a MyFreeScoreNow plan and link it — reports import." },
+  { day: "Each round", label: "Re-pull", text: "Fresh three-bureau reports before every new round." },
 ] as const;
 
-/** Trial timeline: today → day 1–3 → day 3, with a progress rail. */
+/** Plan timeline: free scan today → enroll + link → re-pull each round, with a progress rail. */
 export function TrialTimeline() {
   return (
     <div>
@@ -188,10 +188,10 @@ export function TrialTimeline() {
         <circle cx="320" cy="12" r="7" fill={NEON_SOFT} />
         <circle cx="608" cy="12" r="7" fill={NEON} />
         <text x="32" y="38" textAnchor="middle" fill={CHROME} fontSize="13">Today</text>
-        <text x="320" y="38" textAnchor="middle" fill={CHROME} fontSize="13">Day 1–3</text>
-        <text x="608" y="38" textAnchor="middle" fill={CHROME} fontSize="13">Day 3</text>
+        <text x="320" y="38" textAnchor="middle" fill={CHROME} fontSize="13">Enroll</text>
+        <text x="608" y="38" textAnchor="middle" fill={CHROME} fontSize="13">Each round</text>
       </svg>
-      <ol className="grid gap-4 sm:grid-cols-3" aria-label="3-day free trial timeline">
+      <ol className="grid gap-4 sm:grid-cols-3" aria-label="Plan timeline">
         {TRIAL_DAYS.map((item, i) => (
           <li key={item.day} className="relative rounded-[32px] border border-white/25 glass-panel p-5">
             <p className="text-sm font-semibold tracking-widest text-neon">{item.day.toUpperCase()}</p>

@@ -128,6 +128,13 @@ export const MIGRATIONS: MigrationRecord[] = [
     description:
       "Forced Phase 2 (item 5, 2026-11-21): create staff_accounts — the real staff sign-in accounts (uuid id, unique lowercase email, name, role CHECK-constrained to case_manager / compliance_reviewer / administrator, scrypt password_hash, app_id, created_at for the hydration loader's ordering). One account per staff member; no shared logins; the plaintext password is never stored. Staff sign-in refuses everyone until an account exists (NO_ACCOUNTS); provisioning is scripts/provision-staff.mjs after applying. Sessions live in memory for 12 hours (HttpOnly cookie) — a restart signs everyone out. RLS enabled with no policies: only the service-role key can read or write. Renumbered 0017 at merge — the file was written as 0016, but 0016 was taken by legal_approvals (Forced Phase 1 (f)); 0015 stays reserved for the two-person-release alignment. OWNER GO-AHEAD REQUIRED before applying to live Supabase. ADDITIVE ONLY: one guarded CREATE TABLE plus an email index plus RLS enable; no table, column, or status is dropped, renamed, or deleted.",
   },
+  {
+    version: "0019",
+    name: "mfsn_report_pulls",
+    additive: true,
+    description:
+      "Clarity Credit Pros (2026-12-04): MyFreeScoreNow report pulls. Adds to the 0001 tables report_pull_authorizations (app_id, member_ref — a salted hash, never the email — consent_text_versions jsonb, revoked_at) and report_pull_jobs (app_id, provider, reason, error_code, bureaus text[], provider_report_ids text[], finished_at), plus unique app_id indexes for the mirror's upserts and a consumer/created_at index on jobs. OWNER GO-AHEAD REQUIRED before applying to live Supabase. ADDITIVE ONLY: ADD COLUMN IF NOT EXISTS and CREATE INDEX IF NOT EXISTS; no table, column, or status is dropped, renamed, or deleted.",
+  },
 ];
 
 export const FORBIDDEN_MIGRATION_TOKENS = [

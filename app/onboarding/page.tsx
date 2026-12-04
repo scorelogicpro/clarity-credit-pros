@@ -60,6 +60,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { identifyAnalyticsId, track } from "@/lib/analytics/posthog";
 import Experience from "./experience/Experience";
+import MfsnMembershipStep from "./MfsnMembershipStep";
 import { createPortal } from "react-dom";
 import { BUREAU_ADDRESSES } from "@/lib/documents/bureau-addresses";
 import { StepRender, WizardStepRender } from "@/lib/onboarding/renders";
@@ -689,6 +690,15 @@ export default function OnboardingPage() {
   // Shown right under the checkout button — the page-level error
   // banner sits at the top, out of view on this long step.
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
+  // Which paywall to render: MyFreeScoreNow membership (default) or the
+  // inherited Stripe trial. Server-decided (BILLING_PROVIDER).
+  const [billingMode, setBillingMode] = useState<"mfsn" | "stripe" | null>(null);
+  useEffect(() => {
+    fetch("/api/billing/provider", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => setBillingMode(d.provider === "stripe" ? "stripe" : "mfsn"))
+      .catch(() => setBillingMode("mfsn"));
+  }, []);
   const startCheckout = useCallback(async () => {
     if (!sessionId) throw new Error("No session yet.");
     track("checkout_started");
@@ -2560,7 +2570,16 @@ export default function OnboardingPage() {
       {/* ---------------------------------------------------------- */}
       {/* Trial — 3-day free trial paywall. No payment is collected.  */}
       {/* ---------------------------------------------------------- */}
-      {phase === "trial" && (
+      {phase === "trial" && billingMode === "mfsn" && (
+        <MfsnMembershipStep
+          sessionId={sessionMinted ? sessionId : null}
+          defaultEmail={contact.email}
+          onActivated={(trial) => setContact((c) => (c ? { ...c, trial } : c))}
+          onContinue={() => setPhase(nextUnfilledPhase(contact, "notifications"))}
+          onLater={() => setPhase(nextUnfilledPhase(contact, "notifications"))}
+        />
+      )}
+      {phase === "trial" && billingMode === "stripe" && (
         <section aria-live="polite" className="mt-8">
           <p className="text-sm font-semibold tracking-widest text-neon">NO CHARGE TODAY · CANCEL BEFORE DAY 3</p>
           <h1 className="mt-3 text-2xl font-bold">

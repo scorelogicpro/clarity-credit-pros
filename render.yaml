@@ -152,8 +152,10 @@ services:
       # start is refused server-side unless this is "true" AND a
       # legal_approvals row with counsel's name, firm, and date is
       # on file (migration 0016). Leave unset (off) until counsel
-      # approves the 3-day trial + $49/month arrangement and the
-      # owner records the approval. Never set to "true" without it.
+      # approves the active arrangement — scope billing:mfsn-membership
+      # for MyFreeScoreNow, billing:dispute-plan:monthly for Stripe —
+      # and the owner records the approval. Never set to "true" without
+      # it. The gate also covers POST /api/billing/mfsn/link.
       - key: PAID_ENROLLMENT_ENABLED
         sync: false
       # Cron auth (FA-004/FA-005, auth-repair wave): the shared secret
@@ -210,6 +212,32 @@ services:
         sync: false
       - key: REPORT_PULL_API_KEY
         sync: false
+      # Clarity Credit Pros — MyFreeScoreNow (lib/integrations/mfsn).
+      # BILLING_PROVIDER=mfsn: MyFreeScoreNow is the payment gateway;
+      # the consumer enrolls and pays on MFSN, links the membership, and
+      # all three bureau reports import into the audit engine. "stripe"
+      # restores the inherited Stripe Checkout path.
+      - key: BILLING_PROVIDER
+        value: mfsn
+      # Partner API credentials (MFSN portal → API). Server-only; paste
+      # in the dashboard, never in this file, never NEXT_PUBLIC_.
+      - key: MFSN_API_EMAIL
+        sync: false
+      - key: MFSN_API_PASSWORD
+        sync: false
+      - key: MFSN_CLIENT_TOKEN
+        sync: false
+      # Affiliate enrollment link (plan picker on MFSN).
+      - key: MFSN_ENROLL_URL
+        value: https://app.myfreescorenow.com/enroll/C02C2080
+      # Sub-ID query parameter MFSN credits back for click attribution;
+      # leave unset until MFSN confirms the parameter name.
+      - key: MFSN_SUBID_PARAM
+        sync: false
+      # "true" serves SYNTHETIC demo reports without calling MFSN.
+      # Never set in production.
+      - key: MFSN_DEMO
+        sync: false
 
   # Notification digest / quiet-hours flush — D-C2, P1-3.
   #
@@ -245,3 +273,18 @@ services:
         sync: false
     startCommand: >-
       curl -fsS -X POST https://clarity-credit-pros.onrender.com/api/command-center/notifications/flush -H "Content-Type: application/json" -H "X-Cron-Secret: $CRON_SECRET" -d '{}'
+
+  # MyFreeScoreNow membership sync (Clarity Credit Pros). Weekly per
+  # linked member (STATUS_CHECK_INTERVAL_MS); the cron runs daily and
+  # the endpoint skips members checked inside the last 7 days. A 404
+  # USER_NOT_FOUND ends the plan; an active member's new reports are
+  # imported. Same X-Cron-Secret auth as the flush cron.
+  - type: cron
+    name: clarity-credit-pros-mfsn-sync
+    env: node
+    schedule: "20 9 * * *"
+    envVars:
+      - key: CRON_SECRET
+        sync: false
+    startCommand: >-
+      curl -fsS -X POST https://clarity-credit-pros.onrender.com/api/billing/mfsn/sync -H "Content-Type: application/json" -H "X-Cron-Secret: $CRON_SECRET" -d '{}'

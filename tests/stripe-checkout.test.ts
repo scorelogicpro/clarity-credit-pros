@@ -49,12 +49,16 @@ function expectFullPriceParams(rawBody: string, priceId: string) {
 }
 
 beforeEach(() => {
+  // Clarity Credit Pros defaults to MyFreeScoreNow billing; these tests
+  // cover the inherited Stripe path (BILLING_PROVIDER=stripe).
+  process.env.BILLING_PROVIDER = "stripe";
   process.env.STRIPE_SECRET_KEY = "sk_test_synthetic";
   __resetStripeCatalogForTests();
 });
 afterEach(() => {
   __setStripeFetchForTests(null);
   delete process.env.STRIPE_SECRET_KEY;
+  delete process.env.BILLING_PROVIDER;
 });
 
 describe("Stripe checkout — Enforcement Plan, single path", () => {

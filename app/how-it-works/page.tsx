@@ -54,8 +54,9 @@ export default function HowItWorksPage() {
             <h2 className="text-xl font-semibold">3. Choose a plan — only if you want letters</h2>
             <p className="mt-2 text-chrome">
               You only pay if you choose to generate, send, and track
-              dispute letters: a 3-day free trial, then $49 per month, with
-              no setup fee. Cancel before day 3 and you pay nothing.
+              dispute letters: a MyFreeScoreNow plan from $49.99 per month,
+              billed by MyFreeScoreNow, with no setup fee. Your three-bureau
+              reports then import automatically — no uploads.
             </p>
           </li>
           <li className="rounded-[28px] glass-panel p-6">

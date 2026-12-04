@@ -1,38 +1,43 @@
 "use client";
 
 import { useState } from "react";
-import {
-  MONTHLY_CENTS,
-  TRIAL_DAYS,
-  formatDollars,
-  planTotalCents,
-  trialCancelledCents,
-} from "./content";
+import { formatDollars } from "./content";
 
 /**
  * Plan cost calculator — deterministic arithmetic only.
  *
- * One paid plan: a 3-day free trial, then $49 per month, no setup fee.
- * It shows plan math, not an outcome: no savings promise, no deletion
- * promise, no interest-rate estimate. Paid enrollment is off (CR-01) —
- * the plan is shown for information and the only CTA is the free scan.
- * Mailing is paid by the customer through LetterStream; those costs
- * are shown before sending and are not part of the plan price.
+ * The plan is a MyFreeScoreNow membership with four billing options
+ * (MFSN partner portal, 2026-12-04). For a chosen number of months the
+ * calculator shows what each option costs, billing whole periods only
+ * (a quarter is paid in full even if you cancel mid-quarter). It shows
+ * plan math, not an outcome: no savings promise, no deletion promise.
+ * Mailing is paid by the customer through LetterStream and is not part
+ * of the plan price.
  */
+const OPTIONS = [
+  { id: "monthly", label: "Monthly", months: 1, cents: 4999 },
+  { id: "quarterly", label: "Quarterly", months: 3, cents: 13497 },
+  { id: "half_yearly", label: "Half-yearly", months: 6, cents: 25495 },
+  { id: "annual", label: "Annual", months: 12, cents: 47990 },
+] as const;
+
+export function optionCostCents(optionMonths: number, optionCents: number, months: number): number {
+  const m = Math.min(24, Math.max(1, Math.floor(months)));
+  return Math.ceil(m / optionMonths) * optionCents;
+}
+
 export default function PlanCalculator() {
   const [months, setMonths] = useState(6);
-  const total = planTotalCents("monthly", months);
-  const cancelled = trialCancelledCents();
+  const rows = OPTIONS.map((o) => ({ ...o, total: optionCostCents(o.months, o.cents, months) }));
+  const best = Math.min(...rows.map((r) => r.total));
   return (
     <div className="rounded-[32px] border border-white/25 glass-panel p-6 shadow-[0_0_40px_rgba(255,45,120,0.12)]">
       <h3 className="text-xl font-semibold">Plan cost calculator</h3>
       <p className="mt-2 text-sm text-chrome">
-        Your first {TRIAL_DAYS} days are free. Then ${MONTHLY_CENTS / 100} per
-        month, no setup fee. Cancel before day {TRIAL_DAYS} ends and you pay{" "}
-        {formatDollars(cancelled)}.
+        What each MyFreeScoreNow billing option costs over the months you expect to use it. Whole billing periods only.
       </p>
       <label className="mt-4 block text-sm font-medium" htmlFor="calc-months">
-        Months after your trial: {months}
+        Months on the plan: {months}
       </label>
       <input
         id="calc-months"
@@ -43,26 +48,24 @@ export default function PlanCalculator() {
         onChange={(e) => setMonths(Number(e.target.value))}
         className="mt-2 w-full accent-neon"
       />
-      <div className="mt-4 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-[28px] border border-neon/40 glass-panel p-4">
-          <p className="font-semibold">3-day free trial</p>
-          <p className="mt-1 text-sm text-chrome">Cancel before day 3 ends</p>
-          <p className="mt-2 text-2xl font-bold text-neon">{formatDollars(cancelled)}</p>
-          <p className="text-sm text-chrome">no charge at all</p>
-        </div>
-        <div className="rounded-[28px] border border-white/25 glass-panel p-4">
-          <p className="font-semibold">After the trial</p>
-          <p className="mt-1 text-sm text-chrome">${MONTHLY_CENTS / 100} per month</p>
-          <p className="mt-2 text-2xl font-bold">{formatDollars(total)}</p>
-          <p className="text-sm text-chrome">
-            over {months} {months === 1 ? "month" : "months"} after the trial
-          </p>
-        </div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {rows.map((r) => (
+          <div key={r.id} className={`rounded-[28px] border ${r.total === best ? "border-neon/60" : "border-white/25"} glass-panel p-4`}>
+            <p className="font-semibold">{r.label}</p>
+            <p className="mt-1 text-sm text-chrome">
+              {formatDollars(r.cents)} every {r.months === 1 ? "month" : `${r.months} months`}
+            </p>
+            <p className={`mt-2 text-2xl font-bold ${r.total === best ? "text-neon" : ""}`}>{formatDollars(r.total)}</p>
+            <p className="text-sm text-chrome">
+              for {months} {months === 1 ? "month" : "months"}
+              {r.total === best ? " · lowest" : ""}
+            </p>
+          </div>
+        ))}
       </div>
       <p className="mt-4 text-sm text-chrome">
-        Mail postage is paid by you through LetterStream, with costs
-        shown before you send — it is not in the plan price.
-        No hidden fees.
+        Billed by MyFreeScoreNow. Mail postage is paid by you through LetterStream, with costs shown before you send — it is not in
+        the plan price. No hidden fees.
       </p>
     </div>
   );

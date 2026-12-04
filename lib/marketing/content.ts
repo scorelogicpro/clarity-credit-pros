@@ -57,21 +57,26 @@ export const FREE_SCAN_OFFER =
   "if you choose to generate dispute letters.";
 
 export const CANCELLATION_LINE =
-  "Cancel anytime by emailing info@claritycreditpros.com with the subject \"Cancel my plan\". 3-business-day cancellation right with a full refund.";
+  "Your plan is billed and cancelled through MyFreeScoreNow under its Cancellation and Refund Policies. Disconnect Clarity Credit Pros any time from your account, or email info@claritycreditpros.com with the subject \"Cancel my plan\" — your 3-business-day cancellation right lets you cancel for any reason within 3 business days of linking.";
 
 export const NO_CARD_LINE = "No credit card required • No score impact • You control every dispute";
 
 /* ------------------------------------------------------------------ */
-/* Pricing — decided by michael 2026-11-19: a 3-day free trial, then   */
-/* $49 per month. NO setup fee (removed the old $99 one-time setup).   */
+/* Pricing — Clarity Credit Pros (2026-12-04): the plan is a           */
+/* MyFreeScoreNow membership, billed by MyFreeScoreNow (the payment    */
+/* gateway). Monthly $49.99; quarterly, half-yearly and annual options */
+/* at 10/15/20% off are chosen on MyFreeScoreNow. Clarity Credit Pros  */
+/* never takes card data. The free scan stays free with no card.       */
 /* Mailing is paid by the customer through LetterStream — delivery     */
 /* partner costs are shown before sending, never bundled in the plan.  */
+/* TRIAL_DAYS stays for the inherited Stripe path (BILLING_PROVIDER=   */
+/* stripe) only; it is not a term of the MyFreeScoreNow plan.          */
 /* ------------------------------------------------------------------ */
 
-/** Length of the free trial in days. Cancel before it ends: $0. */
+/** Stripe fallback only: length of the Stripe free trial in days. */
 export const TRIAL_DAYS = 3;
-/** Monthly price in cents after the trial. */
-export const MONTHLY_CENTS = 4900;
+/** Monthly plan price in cents (MyFreeScoreNow monthly billing option). */
+export const MONTHLY_CENTS = 4999;
 
 export interface Plan {
   id: "free" | "monthly";
@@ -100,16 +105,17 @@ export const PLANS: Plan[] = [
   {
     id: "monthly",
     name: "Monthly Plan",
-    priceLine: "$0 for 3 days, then $49 per month",
+    priceLine: "$49.99 per month, billed by MyFreeScoreNow",
     monthlyCents: MONTHLY_CENTS,
     setupCents: 0,
     bullets: [
-      "3-day free trial — cancel before day 3 and pay $0",
-      "Then $49 per month, no setup fee",
+      "Three-bureau reports pulled straight into your file — no uploads",
+      "Fresh reports every dispute round, re-pulled automatically",
       "Generate dispute letters you review and approve",
       "Send and track letters, with a response log",
+      "Quarterly, half-yearly and annual billing at 10–20% off, chosen on MyFreeScoreNow",
+      "Billed and cancelled through MyFreeScoreNow; no setup fee",
       "Mailing is paid by you through LetterStream, shown before you send",
-      "Monthly plans renew every month until you cancel",
     ],
   },
 ];
@@ -117,10 +123,8 @@ export const PLANS: Plan[] = [
 /** Deterministic plan math only — no outcome promises. */
 export type PaidPlanId = "monthly";
 
-/** Total cost in cents for `months` months (months clamped to 1–24).
- *  The first 3 days are free; a plan that runs the full months costs
- *  $49 per month. Cancelling inside the trial costs $0 — see
- *  `trialCancelledCents`. */
+/** Total cost in cents for `months` months (months clamped to 1–24)
+ *  on the monthly MyFreeScoreNow billing option: $49.99 per month. */
 export function planTotalCents(plan: PaidPlanId, months: number): number {
   const m = Math.min(24, Math.max(1, Math.floor(months)));
   void plan;
@@ -385,7 +389,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "How much does it cost?",
     answer:
-      "Uploading your report and seeing the findings is free. To generate, send, and track dispute letters you need a plan: start with a 3-day free trial, then $49 per month. There is no setup fee. Cancel before the end of the 3-day trial and you pay $0. Mail postage is paid by you through LetterStream — costs are shown before you send. No hidden fees.",
+      "Uploading your report and seeing the findings is free, with no card. To generate, send, and track dispute letters you need a plan: a MyFreeScoreNow membership from $49.99 per month (quarterly, half-yearly and annual options are 10–20% off), billed by MyFreeScoreNow. Your three-bureau reports then import automatically every round. There is no setup fee. Mail postage is paid by you through LetterStream — costs are shown before you send. Clarity Credit Pros is paid a commission by MyFreeScoreNow when you enroll.",
   },
   {
     question: "Do you guarantee deletion?",
@@ -420,7 +424,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Can I cancel?",
     answer:
-      "Yes, anytime — email info@claritycreditpros.com with the subject \"Cancel my plan\". You also have a 3-business-day cancellation right: cancel within 3 business days of signing up for a full refund of any amount paid.",
+      "Yes, anytime. Disconnect Clarity Credit Pros from your account or email info@claritycreditpros.com with the subject \"Cancel my plan\". Your plan is a MyFreeScoreNow membership, so its billing, cancellation and any refund follow MyFreeScoreNow's Cancellation and Refund Policies. Your 3-business-day cancellation right lets you cancel for any reason within 3 business days of linking; we disconnect you the same day.",
   },
 ];
 

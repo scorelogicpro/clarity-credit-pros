@@ -91,6 +91,8 @@ describe("Exit test 20 — every button performs a real action or is labelled", 
     }
     const routeExists = (href: string): boolean => {
       if (href.startsWith("mailto:")) return true;
+      // MyFreeScoreNow policy pages (required on the plan step, pricing, terms, cancellation).
+      if (/^https:\/\/app\.myfreescorenow\.com\/(privacy|cancel-policy|refund-policy)$/.test(href)) return true;
       if (href === "/") return fs.existsSync(path.join(appDir, "page.tsx"));
       if (href === "/status") return fs.existsSync(path.join(appDir, "status/page.tsx"));
       if (href === "/pricing") return fs.existsSync(path.join(appDir, "pricing/page.tsx"));

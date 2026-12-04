@@ -486,7 +486,7 @@ describe("Session 6 — Staff console (Part VII)", () => {
     // three hydrated tables 0001/0004/0007 missed), and P2-6 adds
     // 0014 (vault_secrets durable ciphertext), and Forced Phase 1
     // (f) adds 0016 (legal_approvals), so the log now holds 15.
-    expect(MIGRATIONS.length).toBe(16);
+    expect(MIGRATIONS.length).toBe(17); // + 0019 (Clarity Credit Pros: MyFreeScoreNow report pulls)
     expect(MIGRATIONS.every((m) => m.additive)).toBe(true);
   });
 

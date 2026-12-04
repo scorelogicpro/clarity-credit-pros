@@ -73,8 +73,9 @@ describe("Page audit fix — no Profile > Billing anywhere in customer-journey c
     expect(src).not.toContain("manage your payment method");
     expect(src).not.toContain("see invoices");
     expect(src).not.toMatch(/currently unavailable/);
-    expect(src).toContain("Payments are processed by our payment processor");
-    expect(src).toContain("Last updated November 26, 2026");
+    // Clarity Credit Pros: MyFreeScoreNow bills the plan; no card on our pages.
+    expect(src).toContain("never receives or stores");
+    expect(src).toContain("Last updated December 4, 2026");
     expect(src).not.toMatch(/(?<!qui)fax/i);
   });
 
@@ -120,7 +121,7 @@ describe("Page audit fix — no Profile > Billing anywhere in customer-journey c
 
   it("cancellation page is dated November 19 and names the email route", () => {
     const src = readApp("cancellation/page.tsx");
-    expect(src).toContain("Last updated November 19, 2026");
+    expect(src).toContain("Last updated December 4, 2026");
     expect(src).toContain("3-business-day cancellation right");
     expect(src).toContain("Cancel my plan");
   });
