@@ -1,0 +1,508 @@
+/**
+ * Freeze request generator — Master Prompt Part IV Module 6.
+ *
+ * One individualized request per agency, never one generic letter
+ * sent indiscriminately to all 14 companies. Every letter is built
+ * from the stored agency record, the verified eligibility assessment,
+ * and the consumer profile — with verified citations only (mayCite),
+ * no invented deadlines, violations, damages, or statutory
+ * obligations, and no threat of legal action without a factual and
+ * legal basis.
+ *
+ * A letter is never addressed to an unverified destination. When the
+ * agency has no verified freeze procedure, generation refuses with
+ * MANUAL_ACTION_REQUIRED and guided steps, unless the consumer has
+ * supplied a destination themselves — recorded as
+ * CONSUMER-PROVIDED, never as verified.
+ */
+
+import { findAuthority, mayCite } from "@/lib/legal/authorities";
+import { findRetiredClaims } from "@/lib/audit/legal";
+import { findAgency } from "./agencies";
+import { outcomePermitsRequest } from "./eligibility";
+import { listFreezeRequests } from "./store";
+import type {
+  EligibilityAssessment,
+  FreezeConsumerProfile,
+  FreezeRequest,
+  FreezeRequestTemplate,
+} from "./types";
+
+export const TEMPLATE_NAMES: Record<FreezeRequestTemplate, string> = {
+  A: "Initial Security Freeze Request",
+  B: "Identity Verification Response",
+  C: "Additional Documentation Submission",
+  D: "Failure to Acknowledge Request",
+  E: "Delayed Processing Follow-Up",
+  F: "Improper Freeze Denial",
+  G: "Request for Written Confirmation",
+  H: "Request for Explanation of Freeze Coverage",
+  I: "Request for Temporary Lift Instructions",
+  J: "Request for Permanent Freeze Removal",
+  K: "Regulatory Complaint Preparation",
+  L: "Final Escalation Correspondence",
+};
+
+/**
+ * Where each template is surfaced — P2-3 recon of audit findings
+ * B-M-7 / D-F2. Every template is accounted for: the ones the
+ * workflow calls for are wired to the trigger that calls for them
+ * (Freeze Center reply / lift flows, or the automatic follow-up
+ * engine), and the ones with genuinely no workflow trigger stay
+ * API-only, with the reason recorded here — not silently missing.
+ *
+ * - B / F / G: consumer-triggered, from the Freeze Center reply
+ *   flow, when the consumer reports what the agency said about an
+ *   agency they already wrote to. The letter is stored as an
+ *   ordinary freeze request (the stored follow-up correspondence
+ *   type only covers C/D/E).
+ * - C / D / E: automatic, from the follow-up engine on its reminder
+ *   days (see correspondenceTemplateForFollowup in deliverables.ts).
+ *   C is also offered in the reply flow when the consumer reports
+ *   the agency asked for more documents; D/E are not offered as
+ *   manual buttons, because their trigger is a reminder day
+ *   expiring, not something the consumer reports.
+ * - I / J: consumer-triggered, from the Freeze Center lift/remove
+ *   flow, for a freeze already placed. The letter asks for lift
+ *   instructions / removal; the lift or removal itself happens
+ *   through the agency and is recorded only with agency
+ *   confirmation evidence (lifts API), never from this letter.
+ * - H / K / L: API-only — no follow-up state, no reply-flow event,
+ *   and no lift/removal flow calls for them (reasons per template
+ *   below). They remain generatable by direct API call.
+ */
+export type TemplateSurface = "freeze-center" | "followup-engine" | "api-only";
+
+export interface TemplateWorkflowTrigger {
+  /** The workflow event that calls for this template, or "None". */
+  trigger: string;
+  /** Where the consumer reaches it. */
+  surfaced: TemplateSurface;
+  /** Why this surfacing — for API-only templates, why no trigger exists. */
+  note: string;
+}
+
+export const TEMPLATE_WORKFLOW_TRIGGERS: Record<FreezeRequestTemplate, TemplateWorkflowTrigger> = {
+  A: {
+    trigger: "Consumer picks a specialty agency on the Freeze Center and makes a freeze letter.",
+    surfaced: "freeze-center",
+    note: "The initial request, generated from the profile the consumer entered.",
+  },
+  B: {
+    trigger: "Recorded agency response state needs-more-identification — the consumer reported the agency asked for identity verification.",
+    surfaced: "freeze-center",
+    note: "Offered in the Freeze Center reply flow only for the recorded consumer-reported response state (wave 4, item 14); the report is stored, not just UI state.",
+  },
+  C: {
+    trigger: "Day 10 follow-up with additional-documentation-required, or the consumer reported the agency asked for more documents.",
+    surfaced: "followup-engine",
+    note: "The automatic engine owns the Day 10 letter; the reply flow offers the same template when the consumer reports the ask and that report is recorded.",
+  },
+  D: {
+    trigger: "Day 5 follow-up with no acknowledgment.",
+    surfaced: "followup-engine",
+    note: "Day-based reminder letter; generated by the follow-up engine, not offered as a manual button, so it cannot be sent twice for the same reminder.",
+  },
+  E: {
+    trigger: "Day 15 follow-up with no response.",
+    surfaced: "followup-engine",
+    note: "Day-based reminder letter; generated by the follow-up engine, not offered as a manual button, so it cannot be sent twice for the same reminder.",
+  },
+  F: {
+    trigger: "Recorded agency response state denied — the consumer reported the agency denied the freeze.",
+    surfaced: "freeze-center",
+    note: "Offered in the Freeze Center reply flow only for the recorded consumer-reported response state (wave 4, item 14). A denial alone never declares the agency noncompliant.",
+  },
+  G: {
+    trigger: "Recorded agency response state confirmation-number-issued — the consumer reported the agency gave a confirmation number but no written confirmation.",
+    surfaced: "freeze-center",
+    note: "Offered in the Freeze Center reply flow only for the recorded consumer-reported response state (wave 4, item 14). Asks for written confirmation with the effective date. Approval itself is recorded from agency evidence, not from this letter.",
+  },
+  H: {
+    trigger: "None.",
+    surfaced: "api-only",
+    note: "No follow-up state, reply-flow event, or lift/removal flow asks for a coverage explanation, and no workflow event records a consumer asking one. Coverage questions are answered by the relationship/coverage report (Module 16 deliverable 2), not by a letter trigger, so H stays reachable only by direct API call.",
+  },
+  I: {
+    trigger: "Consumer asks how to temporarily lift a freeze they placed.",
+    surfaced: "freeze-center",
+    note: "The letter asks for the lift instructions; the lift itself happens through the agency.",
+  },
+  J: {
+    trigger: "Consumer asks to permanently remove a freeze they placed.",
+    surfaced: "freeze-center",
+    note: "The letter asks for the removal; the removal itself happens through the agency.",
+  },
+  K: {
+    trigger: "None automatic.",
+    surfaced: "api-only",
+    note: "Day 30 escalates for legal and procedural review instead of generating a letter; a regulatory complaint is prepared from that review's outcome, by a person, not by the follow-up engine. K stays reachable only by direct API call.",
+  },
+  L: {
+    trigger: "None.",
+    surfaced: "api-only",
+    note: "Final escalation has no engine state and no recorded consumer trigger — it follows the Day 30 review / complaint preparation, which is a human decision. L stays reachable only by direct API call.",
+  },
+};
+
+let requestCounter = 0;
+/**
+ * Hydration: advance the id counter past the highest persisted id
+ * so a record created after a restart never reuses an id (which
+ * would overwrite the hydrated record in memory and upsert over
+ * its Postgres row).
+ */
+export function __advanceCounterForHydration(minimum: number): void {
+  if (minimum > requestCounter) requestCounter = minimum;
+}
+
+
+export interface GenerateRequestInput {
+  consumerId: string;
+  agencyId: string;
+  template: FreezeRequestTemplate;
+  profile: FreezeConsumerProfile;
+  assessment: EligibilityAssessment;
+  /** Consumer-supplied destination (portal URL or mailing address), labelled CONSUMER-PROVIDED. */
+  consumerProvidedDestination?: string;
+  /**
+   * Documents the consumer confirmed they will enclose with this
+   * letter (C1, wave 4). The letter claims only these. When the
+   * list is empty — or omitted — the letter claims no enclosures:
+   * it never asserts documents that were never confirmed. The
+   * profile's FTC/police-report flags are NOT a confirmation: a
+   * flag that a report exists says nothing about what goes in the
+   * envelope.
+   */
+  confirmedEnclosures?: string[];
+}
+
+export type GenerateRequestResult =
+  | { ok: true; request: FreezeRequest }
+  | { ok: false; reason: string; manualAction: string[] };
+
+function consumerName(profile: FreezeConsumerProfile): string {
+  return `${profile.legalFirstName}${profile.middleName ? ` ${profile.middleName}` : ""} ${profile.legalLastName}`;
+}
+
+function citationLines(authorityIds: string[]): string {
+  return authorityIds
+    .filter((id) => mayCite(id))
+    .map((id) => {
+      const a = findAuthority(id);
+      return a ? `  - ${a.citation}` : "";
+    })
+    .filter(Boolean)
+    .join("\n");
+}
+
+/**
+ * The Module 6 letter body. All twelve components are present:
+ * consumer identification, agency identification, date, the clear
+ * request, the applicable legal basis, identity verification
+ * information, supporting document inventory, and requests for written
+ * acknowledgment, implementation confirmation, effective date, and PIN
+ * or authentication instructions where applicable — plus consumer
+ * contact information.
+ */
+/** Every freeze letter also requests the consumer's file disclosure
+ *  (owner instruction, 2026-11-22: one letter per agency, no separate
+ *  disclosure step). A disclosure is not a freeze: an agency that
+ *  reports no file on the consumer has not confirmed a freeze. */
+export const DISCLOSURE_REQUEST_PARAGRAPH =
+  "Consumer disclosure request: Please also send me a complete copy of my consumer file disclosure — all information in my file, the sources of that information, and every person or company that obtained a report on me — as required by 15 U.S.C. § 1681g(a). If you hold no file on me, please tell me so in writing. This request does not replace or delay the security freeze requested above; please place the freeze whether or not you hold a file.";
+
+export function buildFreezeLetter(input: {
+  template: FreezeRequestTemplate;
+  agencyName: string;
+  profile: FreezeConsumerProfile;
+  assessment: EligibilityAssessment;
+  destination: string;
+  date: string;
+  /**
+   * Documents the consumer confirmed enclosed (C1, wave 4). Only
+   * these are claimed. When the list is empty or omitted, the
+   * letter claims no enclosures — it states that plainly and never
+   * asserts documents were never enclosed (the consumer may enclose
+   * more; the letter simply claims none).
+   */
+  confirmedEnclosures?: string[];
+}): string {
+  const { template, agencyName, profile, assessment, destination, date } = input;
+  const name = consumerName(profile);
+  const legalBasis =
+    assessment.authorityIds.length > 0
+      ? `This request is made under the following authority, which applies to this agency:\n${citationLines(assessment.authorityIds)}`
+      : "No statutory provision is cited for this request, because no verified legal basis for a demand to this agency is on file. This letter asks the agency to apply any freeze procedure you publish, or tell me what procedure applies.";
+  const templateSubject: Record<FreezeRequestTemplate, string> = {
+    A: "Request to place a security freeze on my consumer file",
+    B: "Identity verification information in support of my security freeze request",
+    C: "Additional documentation in support of my security freeze request",
+    D: "Request for acknowledgment of my security freeze request",
+    E: "Follow-up on my security freeze request — processing delay",
+    F: "Response to denial of my security freeze request",
+    G: "Request for written confirmation that my security freeze is in place",
+    H: "Request for an explanation of the coverage of my security freeze",
+    I: "Request for instructions to temporarily lift my security freeze",
+    J: "Request for permanent removal of my security freeze",
+    K: "Preparation of a regulatory complaint regarding my security freeze request",
+    L: "Final escalation regarding my security freeze request",
+  };
+  // C1 (freeze audit, wave 4) + wave-5 residual: the letter
+  // claims ONLY the documents the consumer confirmed enclosed.
+  // Nothing is confirmed by default — a profile flag (an FTC
+  // report exists, a police report exists) says nothing about
+  // what goes in the envelope. When nothing is confirmed, the
+  // letter claims no enclosures, stated plainly; it never asserts
+  // documents were never enclosed. The B/C bodies say the same:
+  // they name the confirmed documents when any were confirmed,
+  // and say plainly that nothing is enclosed otherwise — the
+  // bodies must never presume documents are enclosed when the
+  // enclosure line claims none confirmed.
+  const confirmed = (input.confirmedEnclosures ?? []).map((d) => d.trim()).filter(Boolean);
+  const body: Record<FreezeRequestTemplate, string> = {
+    A: `I am writing to request that you place a security freeze on my consumer file. Please place the freeze and send me written acknowledgment, written confirmation that the freeze has been implemented, the effective date of the freeze, and instructions for the PIN or other authentication I will need to lift or remove it.\n\n${DISCLOSURE_REQUEST_PARAGRAPH}`,
+    B:
+      confirmed.length > 0
+        ? `In response to your request for identity verification, I am providing the enclosed identity documents (${confirmed.join("; ")}). Please apply them to my pending security freeze request and confirm in writing that the freeze has been implemented, with its effective date.`
+        : `In response to your request for identity verification, I am enclosing no identity documents with this letter. Please tell me in writing which documents you need to verify my identity, and I will provide them. Please confirm in writing that the freeze has been implemented, with its effective date, once verification is complete.`,
+    C:
+      confirmed.length > 0
+        ? `I am enclosing the additional documentation you requested (${confirmed.join("; ")}) in support of my security freeze request. Please confirm in writing that the freeze has been implemented, with its effective date.`
+        : `I am enclosing no additional documentation with this letter. Please tell me in writing which documents are still needed for my security freeze request, and I will provide them. Please confirm in writing that the freeze has been implemented, with its effective date, once the documentation is received.`,
+    D: `I submitted a security freeze request and have received no acknowledgment. Please confirm in writing that you received my request, tell me its status, and confirm in writing when the freeze is implemented, with its effective date.`,
+    E: `I submitted a security freeze request and it remains unresolved. Please tell me its current status, what if anything is still needed from me, and confirm in writing when the freeze is implemented, with its effective date.`,
+    F: `You denied my security freeze request. Please explain in writing the specific reason for the denial and what I must provide for the freeze to be placed.`,
+    G: `Please send written confirmation that my security freeze is in place, including the effective date and the confirmation or reference number for the freeze.`,
+    H: `Please explain in writing which of your consumer reporting databases my security freeze covers, and whether a separate request is needed for any database it does not cover.`,
+    I: `Please send instructions for temporarily lifting my security freeze, including how long a lift takes to take effect, how long it lasts, and how the freeze is reinstated. I understand a temporary lift is a separate action from the freeze itself.`,
+    J: `I am writing to request permanent removal of my security freeze. I understand that removing the freeze means my file will no longer be restricted, and that a new freeze would require a new request. Please confirm the removal in writing, with its effective date.`,
+    K: `This letter prepares the record for a regulatory complaint about my security freeze request. It states the facts of my request and the agency's response so far, and asks the agency to resolve the matter before a complaint is filed.`,
+    L: `This is a final escalation regarding my security freeze request. Please resolve the matter described below, or provide a written explanation of why it cannot be resolved, so that I can decide on further steps.`,
+  };
+  const identityLines = [
+    `Name: ${name}`,
+    `Date of birth: ${profile.dateOfBirth}`,
+    `Current address: ${profile.currentAddress}`,
+    ...(profile.previousAddresses.length > 0
+      ? [`Previous address(es): ${profile.previousAddresses.join("; ")}`]
+      : []),
+    ...(profile.previousNames.length > 0 ? [`Previous name(s): ${profile.previousNames.join("; ")}`] : []),
+    `Email: ${profile.email}`,
+    `Telephone: ${profile.telephone}`,
+    `State of residence: ${profile.stateOfResidence}`,
+    // F-S4-04 / B4 (freeze audit): the consumer's actual last four
+    // only when it is exactly four digits. Anything else — a full
+    // SSN in any form, or any other malformed value — prints the
+    // bracketed line instead of the value, so a full SSN can never
+    // reach a letter even if a caller bypassed the route and engine
+    // validation. Only the last four ever exists.
+    /^\d{4}$/.test(profile.ssnLastFour ?? "")
+      ? `Last four of Social Security number: ${profile.ssnLastFour}`
+      : `Last four of Social Security number: [last four only — full number never printed]`,
+  ].join("\n");
+  const documentsLine =
+    confirmed.length > 0
+      ? `Supporting documents enclosed: ${confirmed.join("; ")}.`
+      : `Supporting documents enclosed: none confirmed. This letter claims no enclosed documents — enclose only the documents you actually send with it.`;
+  return [
+    date,
+    ``,
+    `${agencyName}`,
+    `${destination}`,
+    ``,
+    `Re: ${templateSubject[template]} — ${TEMPLATE_NAMES[template]}`,
+    ``,
+    `Dear ${agencyName}:`,
+    ``,
+    body[template],
+    ``,
+    `My identification:`,
+    identityLines,
+    ``,
+    `Legal basis:`,
+    legalBasis,
+    ``,
+    documentsLine,
+    ``,
+    `Please send written acknowledgment of this request, written confirmation that the freeze has been implemented, the effective date, and the PIN or authentication instructions that apply.`,
+    ``,
+    `Thank you for your attention to this request.`,
+    ``,
+    `Sincerely,`,
+    `${name}`,
+    `${profile.currentAddress}`,
+    `${profile.email} · ${profile.telephone}`,
+  ].join("\n");
+}
+
+/** Retired-claims + citation scan over a generated letter. Empty means clean. */
+export function scanFreezeLetter(
+  text: string,
+  opts?: { authorityIds?: string[]; agencyKind?: "specialty" | "bureau" },
+): string[] {
+  const problems: string[] = [];
+  problems.push(...findRetiredClaims(text));
+  // C8 (freeze audit, wave 4): a freeze letter must never cite
+  // § 1681c-1 as binding a specialty agency. The old scan required
+  // the letter prose to contain both "specialty" and "demand" —
+  // words the generated letter never contains — so it could never
+  // fire. Check the assessment's authority ids directly instead:
+  // a specialty agency with fcra-1681c-1 among its authorities
+  // fails the scan whatever the prose says.
+  if (opts?.agencyKind === "specialty" && (opts.authorityIds ?? []).includes("fcra-1681c-1")) {
+    problems.push("§ 1681c-1 cited in a demand to a specialty agency.");
+  }
+  // B4 (freeze audit): a full Social Security number must never
+  // appear in a letter — dashed (123-45-6789) or nine digits in a
+  // run. Only the last four are ever printed. (A bare run of five
+  // or more digits is NOT scanned here: ZIP codes are five digits
+  // and appear in every address. Five-plus-digit values are
+  // refused upstream by validateSsnLastFour, at the route and in
+  // generateRequest, before a letter is ever built.)
+  if (/\b\d{3}-\d{2}-\d{4}\b/.test(text) || /\b\d{9}\b/.test(text)) {
+    problems.push("A full Social Security number appears in the letter text. Only the last four digits are ever printed.");
+  }
+  return problems;
+}
+
+export function generateFreezeRequest(input: GenerateRequestInput): GenerateRequestResult {
+  const agency = findAgency(input.agencyId);
+  if (!agency) {
+    return { ok: false, reason: `No agency record exists for "${input.agencyId}".`, manualAction: ["Identify the agency from an official source before any request is generated."] };
+  }
+  // Owner directory (2026-11-22): an agency that takes no freeze
+  // letters (ARS, Early Warning) or is frozen another way (ChexSystems
+  // and Teletrack online, SageStream through LexisNexis, RentBureau
+  // through Experian) gets no letter — the Freeze Center shows its
+  // freeze button and how-to instead.
+  if (agency.acceptsFreezeLetters === false && !input.consumerProvidedDestination) {
+    return {
+      ok: false,
+      reason: `${agency.legalName} does not take freeze letters. ${agency.consumerNote ?? ""}`.trim(),
+      manualAction: [
+        agency.freezeLink ? `Use ${agency.freezeLink.label}: ${agency.freezeLink.url}` : `No freeze is available from ${agency.legalName} at this time.`,
+        "Record the confirmation here with its effective date and source once the agency confirms the freeze.",
+      ],
+    };
+  }
+  const assessment = input.assessment;
+  if (assessment.agencyId !== input.agencyId || assessment.consumerId !== input.consumerId) {
+    return { ok: false, reason: "The eligibility assessment does not belong to this consumer and agency.", manualAction: ["Run the eligibility assessment for this consumer and agency first."] };
+  }
+  if (!outcomePermitsRequest(assessment.outcome)) {
+    const manualAction = [
+      `The eligibility outcome for ${agency.legalName} is ${assessment.outcome}. No request is addressed to an unverified destination.`,
+      "Verify the agency's freeze procedure from an official source, or supply the destination yourself and have it recorded as consumer-provided.",
+      "If you place the freeze yourself through the agency's own channels, record the confirmation here with its effective date and source.",
+    ];
+    if (input.consumerProvidedDestination) {
+      // The consumer supplied a destination: the letter may be
+      // generated, addressed to it, and labelled consumer-provided.
+    } else if (agency.freezeMailingAddress.verified || agency.freezePortal.verified) {
+      // The agency's freeze mailing address (or portal) is verified
+      // from an official source and recorded in the Module 1
+      // database with its citation: the letter is addressed there
+      // and labelled verified — the consumer never re-types an
+      // address the directory already holds. The eligibility
+      // outcome still governs the letter's legal-basis wording.
+    } else {
+      return { ok: false, reason: `Eligibility outcome is ${assessment.outcome}; no verified destination exists.`, manualAction };
+    }
+  }
+  const destination =
+    input.consumerProvidedDestination ??
+    (agency.freezeMailingAddress.verified ? agency.freezeMailingAddress.value : null) ??
+    (agency.freezePortal.verified ? agency.freezePortal.value : null);
+  if (!destination) {
+    return {
+      ok: false,
+      reason: `No verified destination exists for ${agency.legalName}.`,
+      manualAction: [
+        "Verify the agency's freeze portal or mailing address from an official source, or supply the destination yourself.",
+        "Place the freeze yourself through the agency's own channels and record the confirmation here with its effective date and source.",
+      ],
+    };
+  }
+  const destinationSource: FreezeRequest["destinationSource"] = input.consumerProvidedDestination
+    ? "consumer-provided"
+    : "verified";
+  const date = new Date().toISOString().slice(0, 10);
+  const confirmedEnclosures = (input.confirmedEnclosures ?? []).map((d) => d.trim()).filter(Boolean);
+  const letterText = buildFreezeLetter({
+    template: input.template,
+    agencyName: agency.legalName,
+    profile: input.profile,
+    assessment,
+    destination,
+    date,
+    confirmedEnclosures,
+  });
+  // C8: the scan checks the assessment's authority ids directly
+  // for fcra-1681c-1 on a specialty agency (see scanFreezeLetter).
+  const scanProblems = scanFreezeLetter(letterText, {
+    authorityIds: assessment.authorityIds,
+    agencyKind: agency.kind,
+  });
+  if (scanProblems.length > 0) {
+    return { ok: false, reason: `The generated letter failed its scan: ${scanProblems.join("; ")}`, manualAction: ["The letter was not generated. Review the eligibility assessment and try again."] };
+  }
+  // Freeze fix follow-up — stable reference numbers: re-running
+  // letter generation for the same consumer + agency + template
+  // reuses the existing request instead of minting a new reference.
+  // A customer who already printed the letter keeps seeing the same
+  // reference (live bug: ChexSystems Template A went freq-00000001
+  // → freq-00000002 → freq-00000003 across re-runs). Only a
+  // genuinely new consumer+agency+template pair mints a fresh id.
+  // The regenerated letter refreshes the content in place (letter
+  // text, destination, enclosures, assessment); lifecycle state
+  // already recorded on the existing request — status, Module 9
+  // stage, PIN-held flag, creation date — is preserved, so
+  // follow-ups, submissions, confirmations, and response-state
+  // records keyed by the request id keep pointing at the same
+  // letter instead of being orphaned by a new id.
+  const existing = listFreezeRequests().find(
+    (r) => r.consumerId === input.consumerId && r.agencyId === input.agencyId && r.template === input.template,
+  );
+  const now = new Date().toISOString();
+  const request: FreezeRequest = {
+    id: existing?.id ?? `freq-${(requestCounter += 1).toString(16).padStart(8, "0")}`,
+    consumerId: input.consumerId,
+    agencyId: input.agencyId,
+    template: input.template,
+    status: existing?.status ?? "REQUEST_DRAFTED",
+    module9Stage: existing?.module9Stage ?? "REQUEST GENERATED",
+    letterText,
+    authorityIds: assessment.authorityIds.filter((a) => mayCite(a)),
+    eligibilityAssessmentId: assessment.id,
+    destination,
+    destinationSource,
+    createdAt: existing?.createdAt ?? now,
+    updatedAt: now,
+    pinHeldByConsumer: existing?.pinHeldByConsumer ?? false,
+    confirmedEnclosures,
+  };
+  return { ok: true, request };
+}
+
+/** Guided consumer-action steps (Module 7) for an agency with no verified channel. */
+export function guidedConsumerActionSteps(agencyId: string): string[] {
+  const agency = findAgency(agencyId);
+  const name = agency?.legalName ?? agencyId;
+  if (agency?.freezeLink) {
+    return [
+      `Open ${agency.freezeLink.label}: ${agency.freezeLink.url}`,
+      ...(agency.consumerNote ? [agency.consumerNote] : []),
+      `Submit the request through the agency's official channel only. Never bypass a CAPTCHA, identity check, or other security control.`,
+      `Keep the confirmation number, the effective date, and any written confirmation the agency sends you.`,
+      `Record the confirmation here with its effective date and source. The freeze is shown as confirmed only from that evidence.`,
+    ];
+  }
+  return [
+    `Go to ${name}'s official consumer website or call its official consumer line — verify the address or portal from the agency's own site before you use it; do not use a third-party directory.`,
+    `Ask for the security freeze request process and what identity documents it requires.`,
+    `Submit the request through the agency's official channel only. Never bypass a CAPTCHA, identity check, or other security control.`,
+    `Keep the confirmation number, the effective date, and any written confirmation the agency sends you.`,
+    `Record the confirmation here with its effective date and source. The freeze is shown as confirmed only from that evidence.`,
+  ];
+}

@@ -1,0 +1,13 @@
+{
+  "id": "FX-12",
+  "kind": "SYNTHETIC_PLACEHOLDER",
+  "real": false,
+  "description": "Specialty-agency disclosure with an unrecognized account and address",
+  "proves": "Module 5 analysis; lead handoff to Engine 2",
+  "expectedFindings": [],
+  "expectedNoFindings": [],
+  "expectedStatuses": [],
+  "expectedFlags": [],
+  "fixtureText": "SYNTHETIC PLACEHOLDER FX-12. No real consumer data. Account masked to last four: ....1234. No SSN, no date of birth, no email, no phone, no full address in this file.",
+  "source": "Master Prompt Part VIII \u2014 placeholder only. Real redacted fixture NOT supplied; needed from michael before Session 7, test 33."
+}

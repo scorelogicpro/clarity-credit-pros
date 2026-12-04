@@ -1,0 +1,13 @@
+{
+  "id": "FX-08",
+  "kind": "SYNTHETIC_PLACEHOLDER",
+  "real": false,
+  "description": "Bureau response: item deleted, updated report enclosed",
+  "proves": "Status to Corrected/Deleted only from evidence",
+  "expectedFindings": [],
+  "expectedNoFindings": [],
+  "expectedStatuses": [],
+  "expectedFlags": [],
+  "fixtureText": "SYNTHETIC PLACEHOLDER FX-08. No real consumer data. Account masked to last four: ....1234. No SSN, no date of birth, no email, no phone, no full address in this file.",
+  "source": "Master Prompt Part VIII \u2014 placeholder only. Real redacted fixture NOT supplied; needed from michael before Session 7, test 33."
+}

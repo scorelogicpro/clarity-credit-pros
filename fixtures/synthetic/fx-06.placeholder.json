@@ -1,0 +1,13 @@
+{
+  "id": "FX-06",
+  "kind": "SYNTHETIC_PLACEHOLDER",
+  "real": false,
+  "description": "Report with a cross-bureau balance difference explainable by reporting dates",
+  "proves": "Classified as a lead that may be permissible, not a violation",
+  "expectedFindings": [],
+  "expectedNoFindings": [],
+  "expectedStatuses": [],
+  "expectedFlags": [],
+  "fixtureText": "SYNTHETIC PLACEHOLDER FX-06. No real consumer data. Account masked to last four: ....1234. No SSN, no date of birth, no email, no phone, no full address in this file.",
+  "source": "Master Prompt Part VIII \u2014 placeholder only. Real redacted fixture NOT supplied; needed from michael before Session 7, test 33."
+}

@@ -1,0 +1,23 @@
+CREDIT REPORT — SYNTHETIC TEST DOCUMENT (NOT A REAL PERSON)
+Bureau: Equifax — Report date: November 21, 2026
+
+CONSUMER (INVENTED FOR TESTING ONLY)
+Name: Jordan Test
+Date of birth: 03/14/1990
+Address: 100 Test Lane, Austin, TX 78701
+
+ACCOUNTS
+1. Capital One — Visa — Account ....1234 — Opened 06/2018 — Balance $1,240 — Credit limit $3,000 — Status: Current, pays as agreed. Payment history: one 30-day late payment, 02/2025.
+2. Chase — Freedom — Account ....5678 — Opened 11/2020 — Balance $0 — Credit limit $5,000 — Status: Current, pays as agreed. No late payments.
+3. Synchrony Bank / Discount Tire — Account ....9012 — Opened 04/2022 — Balance $860 — Credit limit $1,200 — Status: Current, pays as agreed.
+4. Midland Credit Management — Collection account — Account ....3456 — Original creditor: Verizon Wireless — Opened 09/2024 — Balance $412 — Status: Collection, unpaid. Date of first delinquency: 05/2024.
+
+INQUIRIES
+- 08/14/2026 — Capital One (authorized, application for credit)
+- 10/02/2026 — Unknown lender "QuickCash Online" — consumer does not recognize this inquiry.
+
+PUBLIC RECORDS
+None reported.
+
+PERSONAL INFORMATION NOTES
+Name spelling on this report: "Jordan Test". No other name variations.

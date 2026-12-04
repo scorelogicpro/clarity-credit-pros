@@ -1,0 +1,13 @@
+{
+  "id": "FX-13",
+  "kind": "SYNTHETIC_PLACEHOLDER",
+  "real": false,
+  "description": "Freeze evidence set: official written confirmation / mailing receipt only / unverified email",
+  "proves": "Only the first reaches FREEZE CONFIRMED",
+  "expectedFindings": [],
+  "expectedNoFindings": [],
+  "expectedStatuses": [],
+  "expectedFlags": [],
+  "fixtureText": "SYNTHETIC PLACEHOLDER FX-13. No real consumer data. Account masked to last four: ....1234. No SSN, no date of birth, no email, no phone, no full address in this file.",
+  "source": "Master Prompt Part VIII \u2014 placeholder only. Real redacted fixture NOT supplied; needed from michael before Session 7, test 33."
+}

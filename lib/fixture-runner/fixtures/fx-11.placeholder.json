@@ -1,0 +1,13 @@
+{
+  "id": "FX-11",
+  "kind": "SYNTHETIC_PLACEHOLDER",
+  "real": false,
+  "description": "Collector validation notice dated within and outside 30 days",
+  "proves": "Section 1692g window logic; Document H rules",
+  "expectedFindings": [],
+  "expectedNoFindings": [],
+  "expectedStatuses": [],
+  "expectedFlags": [],
+  "fixtureText": "SYNTHETIC PLACEHOLDER FX-11. No real consumer data. Account masked to last four: ....1234. No SSN, no date of birth, no email, no phone, no full address in this file.",
+  "source": "Master Prompt Part VIII \u2014 placeholder only. Real redacted fixture NOT supplied; needed from michael before Session 7, test 33."
+}

@@ -1,0 +1,58 @@
+/* Vertical product film player (home + signup). */
+.fp-wrap { --fp-ink: #f6eef3; --fp-dim: #b9a7b2; --fp-pink: #ff5fae; --fp-line: rgba(255, 255, 255, 0.12); display: grid; gap: 22px; justify-items: center; }
+.fp-wrap.has-chapters { grid-template-columns: minmax(0, auto) minmax(0, 320px); align-items: center; justify-content: center; gap: clamp(24px, 4vw, 56px); }
+.fp {
+  position: relative; overflow: hidden; isolation: isolate;
+  width: min(100%, 430px, calc(84svh * 9 / 16)); aspect-ratio: 9 / 16;
+  border-radius: 30px; background: #07020a; border: 1px solid var(--fp-line);
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.03), 0 50px 120px -40px rgba(224, 19, 111, 0.7);
+}
+.fp video { display: block; width: 100%; height: 100%; object-fit: cover; background: #07020a; }
+.fp__play { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; border: 0; cursor: pointer; color: var(--fp-ink); background: radial-gradient(circle at 50% 50%, rgba(7, 2, 10, 0.1), rgba(7, 2, 10, 0.55)); font: 700 1rem Inter, system-ui, sans-serif; }
+.fp__ring { position: relative; display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; color: #1a0b13; background: linear-gradient(135deg, #ff9fd0, #ff5fae 40%, #e0136f); box-shadow: 0 0 0 10px rgba(255, 95, 174, 0.18), 0 20px 60px -10px rgba(255, 95, 174, 0.85); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.fp__ring::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; border: 2px solid rgba(255, 159, 208, 0.6); animation: fp-pulse 2.2s ease-out infinite; }
+.fp__ring svg { width: 36px; height: 36px; margin-left: 5px; }
+.fp__play:hover .fp__ring { transform: scale(1.07); }
+.fp__label { padding: 8px 14px; border-radius: 999px; background: rgba(7, 2, 10, 0.55); backdrop-filter: blur(8px); }
+@keyframes fp-pulse { from { transform: scale(1); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+.fp__spin { position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; margin: -23px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.15); border-top-color: var(--fp-pink); animation: fp-spin 0.8s linear infinite; }
+@keyframes fp-spin { to { transform: rotate(360deg); } }
+.fp__err { position: absolute; left: 14px; right: 14px; bottom: 80px; margin: 0; padding: 10px 14px; border-radius: 12px; background: rgba(0, 0, 0, 0.75); color: var(--fp-ink); font-size: 0.9rem; }
+.fp__bar { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 16px; background: rgba(7, 2, 10, 0.62); backdrop-filter: blur(16px); border: 1px solid var(--fp-line); opacity: 0; transform: translateY(6px); transition: opacity 0.3s, transform 0.3s; }
+.fp:hover .fp__bar, .fp:focus-within .fp__bar, .fp.is-paused .fp__bar, .fp.is-ended .fp__bar, .fp.is-loading .fp__bar { opacity: 1; transform: none; }
+@media (hover: none) { .fp.is-playing:hover .fp__bar, .fp.is-playing:focus-within .fp__bar { opacity: 0; transform: translateY(6px); pointer-events: none; } }
+.fp__bar button { flex: none; display: grid; place-items: center; min-width: 40px; height: 40px; border: 0; border-radius: 10px; background: none; color: var(--fp-ink); font: 700 0.78rem Inter, sans-serif; cursor: pointer; }
+.fp__bar button[aria-pressed="true"] { background: rgba(255, 95, 174, 0.28); }
+.fp__bar svg { width: 20px; height: 20px; }
+.fp__bar input[type="range"] { flex: 1; min-width: 0; height: 4px; appearance: none; border-radius: 4px; background: linear-gradient(90deg, var(--fp-pink) var(--p, 0%), rgba(255, 255, 255, 0.22) var(--p, 0%)); cursor: pointer; }
+.fp__bar input[type="range"]::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+.fp__bar input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff; }
+.fp__time { flex: none; font-size: 0.74rem; color: var(--fp-dim); font-variant-numeric: tabular-nums; }
+.fp button:focus-visible, .fp-chapters button:focus-visible { outline: 3px solid #ff9fd0; outline-offset: 2px; }
+.fp:fullscreen { width: auto; height: 100%; border-radius: 0; margin: 0 auto; background: #000; }
+
+.fp-chapters { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; width: 100%; counter-reset: none; }
+.fp-chapters button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 48px; padding: 8px 14px; border-radius: 14px; border: 1px solid transparent; background: none; color: var(--fp-dim); font: 600 0.98rem Inter, system-ui, sans-serif; text-align: left; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.fp-chapters button:hover { background: rgba(255, 255, 255, 0.05); color: var(--fp-ink); }
+.fp-chapters button[aria-current="true"] { background: rgba(255, 95, 174, 0.12); border-color: rgba(255, 95, 174, 0.4); color: var(--fp-ink); }
+.fp-chapters__t { flex: none; min-width: 38px; font-size: 0.78rem; color: #ff9fd0; font-variant-numeric: tabular-nums; }
+
+/* Phones: edge-to-edge, like a short-form video feed. */
+@media (max-width: 640px) {
+  .fp-wrap.has-chapters { grid-template-columns: minmax(0, 1fr); }
+  .fp { width: 100vw; max-width: none; margin-inline: calc(50% - 50vw); height: min(calc(100vw * 16 / 9), 92svh); aspect-ratio: auto; border-radius: 0; border-inline: 0; box-shadow: none; }
+  .fp-chapters { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 4px; scroll-snap-type: x mandatory; }
+  .fp-chapters li { flex: none; scroll-snap-align: start; }
+  .fp-chapters button { min-height: 44px; padding: 6px 12px; border: 1px solid var(--fp-line); border-radius: 999px; font-size: 0.86rem; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fp__ring::after, .fp__spin { animation: none; }
+  .fp__bar, .fp__ring { transition: none; }
+}
+/* While the film plays, nothing sits on top of it. */
+body:has(.fp.is-playing) .sx-sticky,
+body:has(.fp.is-playing) .cx-sticky { transform: translateY(160%) !important; opacity: 0; pointer-events: none; }
+@media (max-width: 640px) {
+  .ce-nav-wrap { transition: opacity 0.3s; }
+  body:has(.fp.is-playing) .ce-nav-wrap { opacity: 0; pointer-events: none; }
+}

@@ -1,0 +1,247 @@
+# Render blueprint for the MUSE AI — Unified Credit Enforcement OS
+# (Next.js 14 + TypeScript, Sessions 0–7 complete).
+#
+# Deploy from this repo in the Render dashboard as a Blueprint, or create a
+# Web Service manually with the same settings. No plan is set here, so
+# Render defaults to the free tier — but the live service is on the
+# Starter plan ($7/mo, set in the dashboard 2026-11-21, so it stays
+# warm); a blueprint sync does not change the plan. Pick a paid plan
+# in the dashboard if you want it always on.
+#
+# What a deploy gets you TODAY (honest state, Session 7 + forced
+# completion: chain fix, auth repair, Phases 1–3): the full app live, Supabase Postgres mirroring +
+# Storage configured, Anthropic + Twilio configured (email/SMTP
+# still NOT_CONFIGURED — the info@ mailbox password is not on
+# file), LetterStream/Stripe NOT_CONFIGURED. Paid enrollment stays
+# OFF (CR-01) until counsel approves the dispute plan and a
+# legal_approvals record exists. There is no billing route.
+#
+# Node version: PINNED to 24. Render defaults to the newest Node (26 at
+# deploy time, 2026-11-17). The pin alone did NOT fix the build: on Node
+# 24.22.3 the same "@/lib/audit/*" errors occurred. The real cause was
+# NODE_ENV=production during `npm install` (see buildCommand below).
+# Keep the pin anyway — Node 24 is the version the build is verified on
+# locally. Do not move to a newer Node without re-testing the build.
+#
+# Build command: `npm install --include=dev` is REQUIRED, not optional.
+# This blueprint sets NODE_ENV=production, and npm skips devDependencies
+# when NODE_ENV=production. The devDependencies (typescript, tailwindcss,
+# postcss, autoprefixer) are needed at build time: without typescript,
+# Next.js does not apply the tsconfig `@/*` path alias, so `next build`
+# fails with "Module not found: Can't resolve '@/lib/...'" for every
+# `@/` import (first visible: the audit routes). A plain `npm install`
+# here reproduces that exact failure. Do not "simplify" this command.
+#
+# Env vars below are declared so the dashboard shows them; values are NOT
+# set here. Paste real values in the Render dashboard only when you have
+# them. Never commit a real key.
+services:
+  - type: web
+    name: muse-ai-credit-enforcement-os
+    env: node
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    # Custom domains (DNS at Namecheap: @ A -> 216.24.57.1,
+    # www CNAME -> muse-ai-credit-enforcement-os.onrender.com).
+    domains:
+      - creditenforcement.app
+      - www.creditenforcement.app
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      # Supabase Storage — the live file-storage provider. Uses the
+      # Supabase project URL + service-role key above; no separate
+      # credentials. The bucket is created automatically (private)
+      # on first upload when missing. STORAGE_PROVIDER defaults to
+      # "supabase" in code; set it to "s3" only for the later AWS
+      # alternative (see DEPLOY.md / SUPABASE-STORAGE-REPORT.md).
+      - key: STORAGE_PROVIDER
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        sync: false
+      # AWS S3 file storage — the LATER alternative, not the live
+      # provider. Only paste these when STORAGE_PROVIDER=s3; the
+      # bucket must exist first (see DEPLOY.md / S3-REPORT.md).
+      - key: AWS_REGION
+        sync: false
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      # Optional model override; the code defaults to claude-haiku-5-5
+      # (Haiku, michael's 2026-11-18 decision, S7-i). Leave unset unless changing models.
+      - key: ANTHROPIC_MODEL
+        sync: false
+      - key: LETTERSTREAM_API_URL
+        sync: false
+      - key: LETTERSTREAM_API_ID
+        sync: false
+      - key: LETTERSTREAM_API_KEY
+        sync: false
+      # LetterStream delivery webhook — shared secret for POST
+      # /api/letterstream/webhook (Phase 2, item 1). Paste in the
+      # dashboard only; the same value goes in the LetterStream
+      # portal's webhook settings.
+      - key: LETTERSTREAM_WEBHOOK_SECRET
+        sync: false
+      # Email (SMTP) — info@creditenforcement.app via Namecheap Private
+      # Email (mail.privateemail.com, 465 SSL / 587 STARTTLS). Paste the
+      # mailbox password into SMTP_PASSWORD in the dashboard only.
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: SMTP_STARTTLS
+        sync: false
+      # CAN-SPAM footer address (Phase 2, item 7) — the verified
+      # Score Logic Pro LLC postal address. NEVER invent one: leave
+      # unset until the owner supplies it; while empty, every email
+      # send is refused server-side with MISSING_FOOTER_ADDRESS.
+      - key: COMPANY_POSTAL_ADDRESS
+        sync: false
+      # SMS (Twilio) — Account SID, Auth Token, and a Twilio number.
+      # Paste all three in the dashboard only.
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_FROM_NUMBER
+        sync: false
+      # Fax (Telnyx) — API key, the Fax application connection id,
+      # the fax from-number (ordered in the Telnyx portal), and the
+      # webhook public key for Ed25519 signature verification
+      # (Phase 2, item 2). Paste in the dashboard only.
+      - key: TELNYX_API_KEY
+        sync: false
+      - key: TELNYX_FAX_CONNECTION_ID
+        sync: false
+      - key: TELNYX_FAX_FROM_NUMBER
+        sync: false
+      - key: TELNYX_PUBLIC_KEY
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_PUBLISHABLE_KEY
+        sync: false
+      # Signing secret of the Stripe webhook endpoint
+      # https://<site>/api/billing/webhook (events:
+      # checkout.session.completed, customer.subscription.updated,
+      # customer.subscription.deleted).
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      # Paid-enrollment gate (CR-01, Forced Phase 1 (f)): the trial
+      # start is refused server-side unless this is "true" AND a
+      # legal_approvals row with counsel's name, firm, and date is
+      # on file (migration 0016). Leave unset (off) until counsel
+      # approves the 3-day trial + $49/month arrangement and the
+      # owner records the approval. Never set to "true" without it.
+      - key: PAID_ENROLLMENT_ENABLED
+        sync: false
+      # Cron auth (FA-004/FA-005, auth-repair wave): the shared secret
+      # the Render cron presents as the X-Cron-Secret header when it
+      # calls the flush endpoint, and which this service checks.
+      # Paste the value in the dashboard only — never in this file.
+      # Until CRON_SECRET is set, the flush and
+      # reports-missing-check endpoints refuse every call (fail
+      # closed, 503) and queued notifications stay queued. The cron
+      # service below carries the same var so it can send it.
+      # "45 Days of Credit Enforcement" email drip (lib/email/drip).
+      # Set to "true" to start; any other value keeps it off. Apply
+      # migration 0018 (email_drip_sends) first so sends are deduped
+      # across restarts.
+      # PostHog product analytics (lib/analytics/posthog.ts). The
+      # project API key is public by design (phc_…); it is inlined at
+      # build time, so redeploy after setting it. Region: "us" or "eu".
+      - key: NEXT_PUBLIC_POSTHOG_KEY
+        sync: false
+      - key: NEXT_PUBLIC_POSTHOG_REGION
+        value: us
+      - key: EMAIL_DRIP_ENABLED
+        sync: false
+      # "true" turns on journey-recovery reminders (lib/email/recovery.ts):
+      # one email per stalled stage, 3 days idle, 7 days between reminders.
+      - key: EMAIL_RECOVERY_ENABLED
+        sync: false
+      # Seed inboxes that receive every drip email (default
+      # info@creditenforcement.app) and the Chicago date their day 0
+      # falls on (YYYY-MM-DD) — day 1 arrives the next morning.
+      - key: EMAIL_DRIP_SEEDS
+        sync: false
+      - key: EMAIL_DRIP_SEED_START
+        sync: false
+      - key: CRON_SECRET
+        sync: false
+      - key: VAULT_ENCRYPTION_KEY
+        sync: false
+      # Staff releases (FA-013, auth-repair wave, interim): the
+      # owner-held shared secret authorizing the staff decisions +
+      # queues routes from owner tooling only. Paste the value in
+      # the dashboard only — never in this file. Until
+      # STAFF_RELEASE_TOKEN is set, no staff release can be granted
+      # (the decisions endpoint stays 403-locked exactly as the
+      # interim control left it). Real staff sign-in replaces it.
+      - key: STAFF_RELEASE_TOKEN
+        sync: false
+      # Report pull (Phase 2, item 3) — provider-neutral. Leave
+      # REPORT_PULL_PROVIDER unset (uploads stay the live path) or
+      # set it to "mock" for SYNTHETIC stubs in tests; a real vendor
+      # registers its own name here plus its key in
+      # REPORT_PULL_API_KEY. No live vendor is wired today.
+      - key: REPORT_PULL_PROVIDER
+        sync: false
+      - key: REPORT_PULL_API_KEY
+        sync: false
+
+  # Notification digest / quiet-hours flush — D-C2, P1-3.
+  #
+  # The flush endpoint (POST /api/command-center/notifications/flush)
+  # converts queued digest + quiet-hours messages into real sends, but
+  # nothing ever called it, so digests queued forever.
+  #
+  # ENABLED 2026-11-21 (Forced Phase 1 (c), owner-approved $1/mo
+  # minimum — Render cron jobs have no free instance type, billed
+  # per second with a $1/month minimum). The schedule is STRICTLY
+  # DAILY at a fixed hour, America/Chicago: 08:00 nominal. Render
+  # cron schedules are UTC and do not track daylight saving, so
+  # "0 14 * * *" is 08:00 CST (Nov–Mar) and 09:00 CDT (Mar–Nov).
+  # The once-a-day bound does not depend on the schedule alone:
+  # the flush keys each digest send on sent_on, the Chicago
+  # calendar date, so a cron retry or a manual POST the same day
+  # never sends a second digest to the same consumer+channel.
+  # Auth (FA-004, auth-repair wave): the call presents the
+  # CRON_SECRET shared secret as the X-Cron-Secret header — the
+  # flush endpoint refuses calls without it (503 while the secret
+  # is unset, 403 for a wrong one) — and sends NO caller-supplied
+  # `now` (empty body); the flush runs on server time only.
+  # Apply the blueprint sync in the Render dashboard to create it.
+  - type: cron
+    name: muse-ai-notification-flush
+    env: node
+    schedule: "0 14 * * *"
+    envVars:
+      # Same secret as the web service's CRON_SECRET above; the
+      # cron needs its own copy to send it. Paste in the dashboard
+      # only — never in this file.
+      - key: CRON_SECRET
+        sync: false
+    startCommand: >-
+      curl -fsS -X POST https://muse-ai-credit-enforcement-os.onrender.com/api/command-center/notifications/flush -H "Content-Type: application/json" -H "X-Cron-Secret: $CRON_SECRET" -d '{}'

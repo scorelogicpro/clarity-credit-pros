@@ -1,0 +1,536 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Glassmorphic design system — Credit Enforcement (2026-11-19).
+ * Single source of truth for the site-wide glass language.
+ *
+ * LIGHT RE-BASE (reference correction, 2026-11-19): the look
+ * follows the light glassmorphic reference — a pale ice-blue /
+ * soft pink / pearl gradient page background, white frosted glass
+ * panels, Deep Graphite #1E1E28 for TEXT (headlines, dark accents),
+ * fluorescent pink accents, silver-gray secondary text. Deep
+ * Graphite is NOT the page background. The spec variables (blur
+ * 30px, radius 28px, pink glow, chrome highlights) still apply;
+ * panel opacity and border tone are tuned for readability on the
+ * light background. White text appears only on saturated pink
+ * buttons or dark elements — never as default text on light glass.
+ */
+:root {
+  /* Matches the home page (lib/landing/landing.css --ce-* tokens). */
+  --neon-pink: #ff3d9a;
+  --hot-pink-glow: #ff8cc6;
+  --ice-blue: #eef0f4;
+  --chrome-silver: #b9bbc7;
+  --pearl-gray: #e4e5ea;
+  --glass-white: rgba(255, 255, 255, 0.56);
+  --glass-border: rgba(255, 255, 255, 0.95);
+  --blur: 30px;
+  --radius: 26px;
+  --pink-glow: 0 0 0 1px rgba(255, 61, 154, 0.35), 0 14px 34px -10px rgba(255, 61, 154, 0.75);
+  --glass-shadow: inset 0 1.5px 0 #fff, inset 0 -1px 0 rgba(20, 20, 40, 0.07), 0 1px 2px rgba(20, 20, 40, 0.08), 0 12px 24px -8px rgba(20, 20, 40, 0.16), 0 40px 80px -24px rgba(20, 20, 40, 0.28);
+  --rim: linear-gradient(135deg, #ffffff 0%, #b9bbc7 22%, #ffffff 45%, #ffa6d2 70%, #ffffff 88%, #c4c6d1 100%);
+}
+
+body {
+  background-color: #d9dae0;
+  background-image:
+    radial-gradient(ellipse 70% 34rem at 50% -10rem, rgba(255, 255, 255, 0.95), transparent 70%),
+    radial-gradient(ellipse 45% 26rem at 92% 18%, rgba(255, 166, 210, 0.32), transparent 70%),
+    radial-gradient(ellipse 50% 30rem at 4% 70%, rgba(255, 255, 255, 0.7), transparent 70%),
+    linear-gradient(180deg, #e4e5ea 0%, #d9dae0 40%, #d2d3da 100%);
+  background-attachment: fixed;
+  color: #15161b;
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Headings use the home page's display face. */
+body.ce-site h1,
+body.ce-site h2,
+body.ce-site h3 {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  color: #15161b;
+  letter-spacing: -0.01em;
+}
+
+body.ce-site h1 {
+  background: linear-gradient(180deg, #3a3c46 0%, #15161b 45%, #4b4d59 70%, #15161b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Soft chrome light flecks, no color cast. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle 2px at 12% 22%, rgba(255, 61, 154, 0.3), transparent 70%),
+    radial-gradient(circle 1.5px at 78% 12%, rgba(255, 255, 255, 0.9), transparent 70%),
+    radial-gradient(circle 2px at 88% 58%, rgba(255, 140, 198, 0.35), transparent 70%),
+    radial-gradient(circle 1.5px at 32% 72%, rgba(20, 20, 30, 0.14), transparent 70%);
+  animation: glass-particle-drift 24s ease-in-out infinite alternate;
+}
+
+/* Keep page content above the particle layer. */
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* The home page's nav is sticky; keep it above page content. */
+body > .ce-nav-wrap {
+  position: sticky;
+  z-index: 60;
+}
+
+::selection {
+  background: #FF3CAC;
+  color: #fff;
+}
+
+/* Visible focus everywhere, including on glass: neon-pink ring. */
+:focus-visible {
+  outline: 2px solid var(--neon-pink);
+  outline-offset: 2px;
+}
+
+/* Native select dropdown lists render on a white menu: keep option
+ * text graphite so staff selects stay readable. */
+select option {
+  color: #1E1E28;
+  background: #ffffff;
+}
+
+@layer components {
+  /* Frosted crystal panel — the core surface. White frosted glass
+   * over the light gradient, 30px backdrop blur, chrome border,
+   * inner top reflection, volumetric shadow, 28px corners. */
+  .glass-panel {
+    position: relative;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.55) 45%, rgba(221, 248, 255, 0.55) 100%),
+      var(--glass-white);
+    -webkit-backdrop-filter: blur(var(--blur)) saturate(160%);
+    backdrop-filter: blur(var(--blur)) saturate(160%);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    box-shadow: var(--glass-shadow);
+  }
+
+  /* Inner glass reflection: a soft top highlight that reads as a
+   * light source above the panel. Pointer-events off so it never
+   * blocks interaction. */
+  .glass-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.1) 28%, transparent 55%);
+  }
+
+  /* Brighter glass variant for emphasis surfaces (First Look,
+   * callouts, highlighted cards). */
+  .glass-panel--bright {
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.75) 45%, rgba(221, 248, 255, 0.7) 100%),
+      rgba(255, 255, 255, 0.85);
+    box-shadow: var(--glass-shadow), 0 0 40px rgba(255, 60, 172, 0.18);
+  }
+
+  /* Card alias: same glass, used where the markup thinks in cards. */
+  .glass-card {
+    position: relative;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.55) 45%, rgba(221, 248, 255, 0.55) 100%),
+      var(--glass-white);
+    -webkit-backdrop-filter: blur(var(--blur)) saturate(160%);
+    backdrop-filter: blur(var(--blur)) saturate(160%);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    box-shadow: var(--glass-shadow);
+  }
+
+  /* Full-width frosted bar (footer, consumer nav): white glass
+   * without the rounded corners, so it reads as a shelf, not a
+   * card. */
+  .glass-bar {
+    background: rgba(255, 255, 255, 0.65);
+    -webkit-backdrop-filter: blur(var(--blur)) saturate(160%);
+    backdrop-filter: blur(var(--blur)) saturate(160%);
+    border-top: 1px solid var(--glass-border);
+  }
+
+  /* Floating transparent glass navbar — the floating glass pill
+   * bar from the reference, in our brand. */
+  .glass-nav {
+    background: rgba(255, 255, 255, 0.65);
+    -webkit-backdrop-filter: blur(var(--blur)) saturate(160%);
+    backdrop-filter: blur(var(--blur)) saturate(160%);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: 0 12px 40px rgba(30, 30, 40, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  /* Active nav item: illuminated in neon pink with a soft glow. */
+  .glass-nav-active {
+    color: var(--neon-pink);
+    font-weight: 600;
+    text-shadow: 0 0 16px rgba(255, 60, 172, 0.45);
+  }
+
+  /*
+   * MORE DEFINED BUTTONS (reference correction): the reference's
+   * pale-pink-glass button with white text was too faint to read
+   * as a button. Every button must be unmistakable at a glance.
+   *
+   * Primary: saturated fluorescent pink fill + glow, white label.
+   * Secondary (.glass-btn and the safety net below): light glass
+   * with a graphite label, a defined pink-tinted border, and a
+   * visible depth shadow — plus clear hover/press states. All
+   * micro-interactions under 200ms.
+   */
+  .glass-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.6));
+    -webkit-backdrop-filter: blur(var(--blur));
+    backdrop-filter: blur(var(--blur));
+    border: 1.5px solid rgba(255, 60, 172, 0.55);
+    border-radius: var(--radius);
+    color: #1E1E28;
+    box-shadow: 0 10px 28px rgba(30, 30, 40, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease, background-color 150ms ease;
+    cursor: pointer;
+  }
+
+  .glass-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--neon-pink);
+    box-shadow: 0 14px 34px rgba(30, 30, 40, 0.18), 0 0 24px rgba(255, 60, 172, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+
+  .glass-btn:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 4px 14px rgba(30, 30, 40, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  /* Safety net: any bordered <button> or <a> that was not given an
+   * explicit glass button class still reads as a button — light
+   * glass surface, graphite label, defined border, depth shadow.
+   * Tailwind utilities (border-neon/50, text-*, bg-*) still win
+   * where the markup sets them, so explicit variants keep their
+   * colors; this only supplies the missing definition. */
+  button[class*="border"]:not(.glass-btn-primary),
+  a[class*="border"]:not(.glass-btn-primary) {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.6));
+    -webkit-backdrop-filter: blur(var(--blur));
+    backdrop-filter: blur(var(--blur));
+    border-color: rgba(255, 60, 172, 0.45);
+    color: #1E1E28;
+    box-shadow: 0 8px 24px rgba(30, 30, 40, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease, background-color 150ms ease;
+    cursor: pointer;
+  }
+
+  button[class*="border"]:not(.glass-btn-primary):hover,
+  a[class*="border"]:not(.glass-btn-primary):hover {
+    transform: translateY(-2px);
+    border-color: var(--neon-pink);
+    box-shadow: 0 12px 30px rgba(30, 30, 40, 0.16), 0 0 24px rgba(255, 60, 172, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+
+  button[class*="border"]:not(.glass-btn-primary):active,
+  a[class*="border"]:not(.glass-btn-primary):active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 4px 14px rgba(30, 30, 40, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  /* Primary action: fluorescent pink liquid glass, saturated fill
+   * and glow so it reads as a button at a glance. White label. */
+  .glass-btn-primary {
+    display: inline-block;
+    background: linear-gradient(135deg, #FF3CAC 0%, #FF66D9 55%, #FF3CAC 100%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: var(--radius);
+    color: #ffffff;
+    box-shadow: var(--pink-glow), 0 12px 32px rgba(255, 60, 172, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+    cursor: pointer;
+  }
+
+  .glass-btn-primary:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 0 28px rgba(255, 60, 172, 0.55), 0 0 56px rgba(255, 60, 172, 0.35), 0 0 110px rgba(255, 60, 172, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+
+  .glass-btn-primary:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 0 16px rgba(255, 60, 172, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+
+  .glass-btn-primary:disabled {
+    opacity: 0.55;
+    transform: none;
+    cursor: not-allowed;
+  }
+
+  /* Frosted glass input / select / textarea. */
+  .glass-input {
+    background: rgba(255, 255, 255, 0.75);
+    -webkit-backdrop-filter: blur(var(--blur));
+    backdrop-filter: blur(var(--blur));
+    border: 1px solid rgba(30, 30, 40, 0.18);
+    border-radius: 16px;
+    color: #1E1E28;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .glass-input::placeholder {
+    color: rgba(30, 30, 40, 0.45);
+  }
+
+  .glass-input:focus {
+    border-color: rgba(255, 60, 172, 0.7);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 20px rgba(255, 60, 172, 0.25);
+  }
+
+  /* Small frosted chip / badge. */
+  .glass-chip {
+    background: rgba(255, 255, 255, 0.7);
+    -webkit-backdrop-filter: blur(var(--blur));
+    backdrop-filter: blur(var(--blur));
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  /* Animated light sweep across a hero / highlight card. The
+   * sweep is a moving diagonal highlight; overflow hidden keeps it
+   * inside the card. Apply only to hero and highlight surfaces. */
+  .glass-sweep {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-sweep::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.5) 48%, rgba(255, 102, 217, 0.18) 52%, transparent 70%);
+    transform: translateX(-120%);
+    animation: glass-sweep-move 7s ease-in-out infinite;
+  }
+
+  /* Gentle floating depth for hero art and infographics. */
+  .glass-float {
+    animation: glass-float 6s ease-in-out infinite;
+  }
+
+  /* Step-header treatment for the wizard: graphite headline with
+   * a soft neon-pink kicker glow. Layout unchanged. */
+  .glass-step-head {
+    text-shadow: 0 2px 24px rgba(255, 60, 172, 0.2);
+  }
+}
+
+@keyframes glass-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes glass-sweep-move {
+  0% { transform: translateX(-120%); }
+  55%, 100% { transform: translateX(120%); }
+}
+
+@keyframes glass-particle-drift {
+  from { transform: translateY(0); opacity: 0.85; }
+  to { transform: translateY(-14px); opacity: 1; }
+}
+
+/* Reduced motion (S1-07): when the consumer's system asks for less
+ * motion, the pulse loader, transitions, float, sweep and particles
+ * stop. The Tailwind `motion-reduce:` variants on the loader and
+ * progress dots cover the same ground per-component; this is the
+ * global backstop. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ================================================================
+ * Home-page match (2026-11-22): every page uses the home page's
+ * glass language. These come after the definitions above so they
+ * win; Tailwind utilities on individual elements still apply.
+ * ================================================================ */
+@layer components {
+  .glass-panel,
+  .glass-card {
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.62) 55%, rgba(255, 255, 255, 0.45) 100%);
+    -webkit-backdrop-filter: blur(30px) saturate(190%);
+    backdrop-filter: blur(30px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: var(--radius);
+    box-shadow: var(--glass-shadow);
+  }
+
+  /* Chrome-to-pink rim, as on the home page's cards. */
+  .glass-panel::before,
+  .glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: var(--rim);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .glass-panel--bright {
+    background: linear-gradient(150deg, #ffffff 0%, rgba(255, 255, 255, 0.85) 55%, rgba(255, 236, 246, 0.75) 100%);
+    box-shadow: var(--glass-shadow), 0 0 60px -10px rgba(255, 95, 174, 0.35);
+  }
+
+  .glass-bar {
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.6));
+    border-top: 1px solid #fff;
+  }
+
+  .glass-btn,
+  button[class*="border"]:not(.glass-btn-primary),
+  a[class*="border"]:not(.glass-btn-primary) {
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.55));
+    border-color: #fff;
+    color: #15161b;
+    box-shadow: inset 0 1px 0 #fff, 0 10px 26px -10px rgba(20, 20, 40, 0.35);
+  }
+
+  .glass-btn:hover,
+  button[class*="border"]:not(.glass-btn-primary):hover,
+  a[class*="border"]:not(.glass-btn-primary):hover {
+    border-color: #ffa6d2;
+    box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(255, 95, 174, 0.45), 0 14px 30px -10px rgba(20, 20, 40, 0.4);
+  }
+
+  .glass-btn-primary {
+    background: linear-gradient(180deg, #ff8cc6 0%, #ff4fa3 55%, #f0388e 100%);
+    border: 0;
+    color: #1a0b13 !important;
+    font-weight: 600;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -2px 6px rgba(160, 10, 80, 0.25), 0 0 0 1px rgba(255, 61, 154, 0.35), 0 14px 34px -10px rgba(255, 61, 154, 0.75);
+  }
+
+  .glass-btn-primary:hover {
+    background: linear-gradient(180deg, #ffa3d2 0%, #ff5fae 55%, #ff3d9a 100%);
+    filter: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 0 1px rgba(255, 61, 154, 0.55), 0 18px 40px -10px rgba(255, 61, 154, 0.85);
+  }
+
+  .glass-input {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(20, 20, 30, 0.14);
+    border-radius: 14px;
+    color: #15161b;
+    box-shadow: inset 0 1px 2px rgba(20, 20, 40, 0.06);
+  }
+
+  .glass-input:focus {
+    border-color: #ff5fae;
+    box-shadow: 0 0 0 3px rgba(255, 95, 174, 0.22);
+  }
+
+  .glass-chip {
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.55));
+    border: 1px solid #fff;
+    box-shadow: inset 0 1px 0 #fff, 0 6px 18px -8px rgba(20, 20, 40, 0.25);
+  }
+
+  .glass-nav-active {
+    color: #15161b;
+    text-shadow: none;
+  }
+
+  /* App section tabs (ConsumerNav) under the site nav. */
+  .ce-appbar {
+    max-width: 1240px;
+    margin: 12px auto 0;
+    padding: 0 24px;
+  }
+
+  .ce-appbar__inner {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 2px;
+    padding: 6px;
+    border-radius: 18px;
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.5));
+    border: 1px solid #fff;
+    -webkit-backdrop-filter: blur(30px) saturate(190%);
+    backdrop-filter: blur(30px) saturate(190%);
+    box-shadow: inset 0 1px 0 #fff, 0 10px 26px -14px rgba(20, 20, 40, 0.35);
+    list-style: none;
+    margin: 0;
+  }
+
+  .ce-appbar__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 12px;
+    border-radius: 12px;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 500;
+    color: #3a3c45;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .ce-appbar__inner::-webkit-scrollbar { display: none; }
+
+  .ce-appbar__link:hover {
+    background: rgba(255, 255, 255, 0.9);
+    color: #15161b;
+  }
+
+  .ce-appbar__link.is-active {
+    background: linear-gradient(180deg, #2a2b32, #121318);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 0 1px rgba(255, 95, 174, 0.35), 0 8px 18px -8px rgba(255, 61, 154, 0.55);
+  }
+}
+
+/* Readable text tones on the grey ground (home page values). */
+.text-chrome { color: #5c5e69 !important; }
+.text-neon { color: #c2185b !important; }
+.text-neonSoft { color: #c2185b !important; }
+.hover\:text-neon:hover { color: #c2185b !important; }
+body.ce-site a:not([class]) { color: #c2185b; }
+
+/* Above-the-fold font weights, self-hosted and preloaded from the root
+   layout (the remaining weights come from @fontsource imports). */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/inter-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/inter-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/space-grotesk-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }

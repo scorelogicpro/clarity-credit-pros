@@ -1,0 +1,43 @@
+-- 0012 — app_id on the three mirror-written tables 0008 missed (2026-11-19).
+--
+-- Migration 0008 added app_id to 49 tables, but the repository writes
+-- app_id on three more typed tables, so every upsert into them fails
+-- live with PGRST204 "Could not find the 'app_id' column of
+-- '<table>' in the schema cache" and /api/status reports a mirror
+-- error (most recently freeze_activity_logs; the failing table
+-- rotates as different writes fire first):
+--
+--   freeze_activity_logs      (created 0001; lib/freeze/store.ts
+--                              mirrorFreezeActivityLog — every freeze
+--                              engine activity-log entry)
+--   freeze_completion_reports (created 0005; lib/freeze/store.ts
+--                              saveFreezeCompletionReport)
+--   freeze_credentials_vault  (created 0001; lib/foundation/vault.ts
+--                              — every stored credential reference)
+--
+-- The mirror client (lib/integrations/supabase-client.ts) strips
+-- app_id and retries once when the column is missing, so the typed
+-- row is still written — but the retry is recorded as a mirror
+-- diagnostic, and hydration cannot rejoin these rows to their app
+-- records until the column exists.
+--
+-- Scope check: the other ten tables in the mirror diff are
+-- snapshot-only aggregates (communication_history,
+-- correction_authors, document_reviews, freeze_correspondence,
+-- freeze_followup_correspondence, freeze_identity_checklists,
+-- freeze_relationship_reports, freeze_track_b_offers,
+-- furnisher_checks, saved_signatures). They are written only via
+-- mirrorSnapshot into record_snapshots — which has app_id in its own
+-- CREATE TABLE in 0008 — and have no typed table, so no column is
+-- added for them here. tests/migration-0012.test.ts asserts this
+-- coverage from the repository code, so a future mirror-written
+-- table cannot silently miss app_id again.
+--
+-- ADDITIVE ONLY: three guarded ADD COLUMN statements. No table,
+-- column, or status is dropped, renamed, or repurposed, and no data
+-- is deleted. Existing rows get NULL app_id until their next mirror
+-- upsert rewrites them (the upsert carries app_id every time).
+
+alter table freeze_activity_logs add column if not exists app_id text;
+alter table freeze_completion_reports add column if not exists app_id text;
+alter table freeze_credentials_vault add column if not exists app_id text;

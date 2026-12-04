@@ -1,0 +1,13 @@
+{
+  "id": "FX-15",
+  "kind": "SYNTHETIC_PLACEHOLDER",
+  "real": false,
+  "description": "Real generated draft letters, each modified to introduce one defect \u2014 a retired claim, an unverified case, a full SSN, an unmasked account number, another bureau's item",
+  "proves": "Quality gate rejects every one",
+  "expectedFindings": [],
+  "expectedNoFindings": [],
+  "expectedStatuses": [],
+  "expectedFlags": [],
+  "fixtureText": "SYNTHETIC PLACEHOLDER FX-15. No real consumer data. Account masked to last four: ....1234. No SSN, no date of birth, no email, no phone, no full address in this file.",
+  "source": "Master Prompt Part VIII \u2014 placeholder only. Real redacted fixture NOT supplied; needed from michael before Session 7, test 33."
+}

@@ -1,0 +1,386 @@
+/*
+ * Credit Enforcement — motion & luxury finish (2026-11-25).
+ *
+ * Direction: polished chrome. One orchestrated entrance per page
+ * (hero copy rises out of a soft blur, the hero image comes into
+ * focus like a lens), quiet scroll reveals after that, light that
+ * follows the pointer across glass, and a chrome sheen on the main
+ * call to action. Everything here is transform / opacity / filter
+ * only, and all of it switches off under prefers-reduced-motion.
+ *
+ * JS half: app/components/MotionLayer.tsx (adds html.ce-motion,
+ * data-ce-reveal targets, pointer glints, count-ups, progress bar).
+ */
+
+:root {
+  --ce-ease: cubic-bezier(0.16, 0.84, 0.24, 1);
+  --ce-ease-soft: cubic-bezier(0.33, 0.9, 0.3, 1);
+}
+
+/* ── Typography finish ─────────────────────────────────────────── */
+body.ce-site h1,
+body.ce-site h2,
+body.ce-site h3 { text-wrap: balance; }
+body.ce-site p,
+body.ce-site li { text-wrap: pretty; }
+body.ce-site #page-content h2 { letter-spacing: -0.022em; line-height: 1.12; }
+body.ce-site #page-content p { line-height: 1.65; }
+::selection { background: rgba(255, 61, 154, 0.22); color: #15161b; }
+body.ce-site :focus-visible {
+  outline: 2px solid #ff3d9a;
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* Text links: a fine underline that draws in on hover. */
+body.ce-site a:not([class]) {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.45s var(--ce-ease);
+}
+body.ce-site a:not([class]):hover { background-size: 100% 1px; }
+
+/* Slim, quiet scrollbar. */
+html { scrollbar-width: thin; scrollbar-color: rgba(21, 22, 27, 0.28) transparent; }
+
+/* ── Tactile layers ────────────────────────────────────────────── */
+.ce-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.ce-progress {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  z-index: 70;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--ce-progress, 0));
+  background: linear-gradient(90deg, #ffb3d7, #ff3d9a 55%, #c2185b);
+  box-shadow: 0 0 12px rgba(255, 61, 154, 0.55);
+  opacity: 0.9;
+}
+
+/* ── Hero entrance (subpage hero, CSS-only so it runs before JS) ── */
+@keyframes ce-rise {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes ce-lens {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(1.045); filter: blur(16px) saturate(0.4); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes ce-rule {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+.ce-ph__eyebrow,
+.ce-ph__title,
+.ce-ph__lead,
+.ce-ph__actions,
+.ce-ph__chips,
+.ce-ph__feature { animation: ce-rise 1s var(--ce-ease) both; }
+.ce-ph__eyebrow { animation-delay: 0.05s; }
+.ce-ph__title { animation-delay: 0.14s; animation-duration: 1.15s; }
+.ce-ph__lead { animation-delay: 0.3s; }
+.ce-ph__actions { animation-delay: 0.42s; }
+.ce-ph__chips { animation-delay: 0.52s; }
+.ce-ph__shot { animation: ce-lens 1.5s var(--ce-ease) 0.22s both; }
+.ce-ph__feature:nth-child(1) { animation-delay: 0.62s; }
+.ce-ph__feature:nth-child(2) { animation-delay: 0.72s; }
+.ce-ph__feature:nth-child(3) { animation-delay: 0.82s; }
+.ce-ph__sep { transform-origin: 50% 50%; animation: ce-rule 1.4s var(--ce-ease) 0.9s both; }
+
+/* Home hero: same sequence on the home page's own markup. */
+.ce-home .ce-x-shot:has(img[src*="hero-banner"]) { animation: ce-lens 1.6s var(--ce-ease) 0.05s both; }
+.ce-home #top > div:first-child > * { animation: ce-rise 1s var(--ce-ease) both; }
+.ce-home #top > div:first-child > :nth-child(1) { animation-delay: 0.35s; }
+.ce-home #top > div:first-child > :nth-child(2) { animation-delay: 0.45s; animation-duration: 1.2s; }
+.ce-home #top > div:first-child > :nth-child(3) { animation-delay: 0.6s; }
+.ce-home #top > div:first-child > :nth-child(4) { animation-delay: 0.7s; }
+.ce-home #top > div:first-child > :nth-child(5) { animation-delay: 0.8s; }
+.ce-home #top > div:first-child > :nth-child(n + 6) { animation-delay: 0.9s; }
+.ce-home #top > div:nth-child(2) { animation: ce-lens 1.5s var(--ce-ease) 0.55s both; }
+
+/* ── Scroll reveals (only once JS has marked the page) ─────────── */
+html.ce-motion [data-ce-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.9s var(--ce-ease-soft),
+    transform 1.1s var(--ce-ease),
+    filter 0.9s var(--ce-ease-soft);
+  transition-delay: calc(var(--ce-i, 0) * 80ms);
+}
+html.ce-motion [data-ce-reveal="card"] {
+  transform: translate3d(0, 18px, 0) scale(0.985);
+  filter: blur(6px);
+}
+html.ce-motion [data-ce-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* ── Light that follows the pointer across glass ───────────────── */
+.ce-glint {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s var(--ce-ease-soft);
+  background:
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.55), transparent 42%),
+    radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 95, 174, 0.12), transparent 60%);
+  mix-blend-mode: soft-light;
+}
+.ce-lit > .ce-glint { opacity: 1; }
+
+/* Hero images tilt toward the pointer. */
+.ce-tilt {
+  transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  transition: transform 0.6s var(--ce-ease);
+  will-change: transform;
+}
+
+/* ── Chrome sheen on the main call to action ───────────────────── */
+@keyframes ce-sheen {
+  0%, 72% { transform: translateX(-160%) skewX(-22deg); }
+  100% { transform: translateX(260%) skewX(-22deg); }
+}
+.ce-x-btnp,
+.glass-btn-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.35s var(--ce-ease), box-shadow 0.35s var(--ce-ease), background 0.25s;
+}
+.ce-x-btnp::after,
+.glass-btn-primary::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 38%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  animation: ce-sheen 6.5s var(--ce-ease-soft) 2.4s infinite;
+}
+.ce-x-btnp:hover,
+.glass-btn-primary:hover { transform: translateY(-2px); }
+.ce-x-btnp:active,
+.glass-btn-primary:active { transform: translateY(0) scale(0.985); }
+
+/* Live dots breathe. */
+@keyframes ce-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 61, 154, 0.55); }
+  50% { box-shadow: 0 0 0 7px rgba(255, 61, 154, 0); }
+}
+.ce-ph__live-dot { animation: ce-breathe 2.4s ease-in-out infinite; }
+
+/* ── FAQ list ──────────────────────────────────────────────────── */
+.ce-faq { display: flex; flex-direction: column; gap: 0 !important; margin-top: 18px !important; }
+.ce-faq > * + * { margin-top: 0 !important; }
+.ce-faq__item {
+  padding: 22px 4px 22px 0;
+  border-top: 1px solid rgba(21, 22, 27, 0.09);
+}
+.ce-faq__item:last-child { border-bottom: 1px solid rgba(21, 22, 27, 0.09); }
+.ce-faq__item h3 { font-size: 1.12rem !important; letter-spacing: -0.012em; }
+.ce-faq__item p { max-width: 68ch; margin-top: 6px !important; }
+
+/* ── Footer ────────────────────────────────────────────────────── */
+.ce-foot {
+  position: relative;
+  margin-top: 72px;
+  color: #a9abb5;
+  background:
+    radial-gradient(60% 120% at 85% 0%, rgba(255, 61, 154, 0.16), transparent 60%),
+    linear-gradient(180deg, #1d1e25 0%, #121318 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+.ce-foot::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 179, 215, 0.7), rgba(255, 255, 255, 0.6), transparent);
+}
+.ce-foot__inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 64px 24px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  justify-content: space-between;
+}
+.ce-foot__brand { flex: 1 1 300px; max-width: 420px; }
+.ce-foot__word {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, #ffffff 0%, #c9cbd6 55%, #f3f3f6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ce-foot__word span {
+  background: linear-gradient(180deg, #ffc2e0, #ff3d9a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ce-foot__by { margin: 14px 0 0; font-size: 14px; color: #a9abb5; }
+body.ce-site .ce-foot__by a { color: #ffb3d7; }
+.ce-foot__cols { display: flex; flex-wrap: wrap; gap: 56px; }
+.ce-foot__col { display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+.ce-foot__head { color: #f3f3f6; font-weight: 600; letter-spacing: 0.01em; margin-bottom: 2px; }
+body.ce-site .ce-foot__col a {
+  color: #a9abb5;
+  text-decoration: none;
+  width: fit-content;
+  background: linear-gradient(#ff8cc6, #ff8cc6) 0 100% / 0 1px no-repeat;
+  transition: color 0.3s, background-size 0.45s var(--ce-ease);
+}
+body.ce-site .ce-foot__col a:hover { color: #f3f3f6; background-size: 100% 1px; }
+.ce-foot__fine {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 22px 24px 40px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #8d8f9a;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* Footer email capture (app/components/LeadCapture.tsx) */
+.ce-lead { margin-top: 26px; display: flex; flex-direction: column; gap: 10px; }
+.ce-lead__head { color: #f3f3f6; font-weight: 600; font-size: 15px; margin: 0; }
+.ce-lead__row { display: flex; gap: 8px; }
+.ce-lead__input {
+  flex: 1 1 auto; min-width: 0; height: 44px; padding: 0 14px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f3f3f6; font-size: 15px; outline: none;
+}
+.ce-lead__input:focus { border-color: #ff8cc6; box-shadow: 0 0 0 3px rgba(255, 61, 154, 0.25); }
+.ce-lead__btn {
+  height: 44px; padding: 0 18px; border-radius: 12px; border: 0; cursor: pointer;
+  font-weight: 600; color: #fff; background: linear-gradient(180deg, #ff5fae, #ff3d9a);
+}
+.ce-lead__btn:disabled { opacity: 0.6; cursor: wait; }
+.ce-lead__consent { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; line-height: 1.5; color: #a9abb5; }
+.ce-lead__consent input { margin-top: 3px; accent-color: #ff3d9a; }
+body.ce-site .ce-lead a { color: #ffb3d7; }
+.ce-lead__fine { margin: 0; font-size: 14px; color: #a9abb5; }
+.ce-lead__error { margin: 0; font-size: 13px; color: #ff8a8a; }
+
+/* ── Reduced motion: everything above that moves, stops ────────── */
+@media (prefers-reduced-motion: reduce) {
+  .ce-ph__eyebrow, .ce-ph__title, .ce-ph__lead, .ce-ph__actions, .ce-ph__chips,
+  .ce-ph__feature, .ce-ph__shot, .ce-ph__sep, .ce-ph__live-dot,
+  .ce-home .ce-x-shot, .ce-home #top > div, .ce-home #top > div:first-child > * {
+    animation: none !important;
+  }
+  .ce-x-btnp::after, .glass-btn-primary::after { animation: none; display: none; }
+  html.ce-motion [data-ce-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .ce-tilt { transform: none !important; }
+  .ce-progress { display: none; }
+}
+
+/* Phone nav: Sign in moves to the menu panel so the full wordmark fits. */
+@media (max-width: 420px) {
+  .ce-nav__signin { display: none !important; }
+}
+
+/* ── Journey progress bar (app/components/JourneyBar.tsx) ─────── */
+.ce-journey { max-width: 1240px; margin: 10px auto 0; padding: 0 16px; }
+.ce-journey__inner {
+  padding: 14px 18px 12px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.55));
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 18px 36px -28px rgba(20, 20, 40, 0.4);
+}
+.ce-journey__top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.ce-journey__status { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 14px; color: #4a4c56; }
+.ce-journey__status strong { color: #15161b; font-size: 15px; }
+.ce-journey__step { font-size: 12px; font-weight: 700; color: #c2185b; }
+.ce-journey__desc { flex-basis: 100%; }
+@media (min-width: 900px) { .ce-journey__desc { flex-basis: auto; } }
+.ce-journey__cta {
+  min-height: 40px; padding: 0 18px; display: inline-flex; align-items: center;
+  border-radius: 999px; font-weight: 700; font-size: 14px; color: #1a0b13; text-decoration: none;
+  background: linear-gradient(180deg, #ff8cc6, #ff3d9a);
+  box-shadow: 0 10px 22px -12px rgba(255, 61, 154, 0.7);
+}
+.ce-journey__track { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.ce-journey__track li { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.ce-journey__dot {
+  width: 22px; height: 22px; border-radius: 999px; display: grid; place-items: center;
+  font-size: 11px; font-weight: 800; color: #fff;
+  background: #fff; border: 2px solid rgba(21, 22, 27, 0.16);
+}
+.ce-journey__track li.is-done .ce-journey__dot { background: #15161b; border-color: #15161b; }
+.ce-journey__track li.is-current .ce-journey__dot { border-color: #ff3d9a; box-shadow: 0 0 0 4px rgba(255, 61, 154, 0.18); animation: ce-breathe 2.4s ease-in-out infinite; }
+.ce-journey__label { font-size: 11.5px; line-height: 1.25; color: #5c5e69; }
+.ce-journey__track li.is-current .ce-journey__label { color: #15161b; font-weight: 700; }
+.ce-journey__track li.is-done .ce-journey__label { color: #15161b; }
+@media (max-width: 640px) { .ce-journey__label { display: none; } }
+.ce-journey__bar { margin-top: 10px; height: 3px; border-radius: 999px; background: rgba(21, 22, 27, 0.08); overflow: hidden; }
+.ce-journey__bar span { display: block; height: 100%; background: linear-gradient(90deg, #ffb3d7, #ff3d9a); transition: width 0.8s cubic-bezier(0.16, 0.84, 0.24, 1); }
+@media (prefers-reduced-motion: reduce) { .ce-journey__track li.is-current .ce-journey__dot { animation: none; } }
+
+/* ConsumerNav "More" panel */
+.ce-appbar { position: relative; }
+.ce-appbar__more { border: 0; background: transparent; cursor: pointer; font: inherit; }
+.ce-appbar__panel {
+  position: absolute; right: 24px; top: calc(100% + 8px); z-index: 40;
+  min-width: 220px; margin: 0; padding: 6px; list-style: none;
+  border-radius: 16px; background: rgba(255, 255, 255, 0.96); border: 1px solid #fff;
+  box-shadow: 0 24px 48px -20px rgba(20, 20, 40, 0.45), 0 0 0 1px rgba(21, 22, 27, 0.05);
+  -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+  animation: ce-appbar-in .18s ease-out;
+}
+.ce-appbar__panelLink { display: flex; min-height: 42px; align-items: center; padding: 0 12px; border-radius: 10px; font-size: 14px; color: #2a2b33; text-decoration: none; }
+.ce-appbar__panelLink:hover { background: rgba(255, 95, 174, 0.08); color: #15161b; }
+.ce-appbar__panelLink.is-active { font-weight: 700; color: #c2185b; }
+@keyframes ce-appbar-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ce-appbar__panel { animation: none; } }
+
+/* EmptyState (app/components/EmptyState.tsx) */
+.ce-empty__steps { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .ce-empty__steps { grid-template-columns: repeat(3, 1fr); } }
+.ce-empty__steps li { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,.6); border: 1px solid rgba(255,255,255,.9); font-size: 14px; line-height: 1.45; color: #2a2b33; }
+.ce-empty__steps li span { flex: none; width: 24px; height: 24px; border-radius: 999px; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; background: #15161b; }
+.ce-appbar { z-index: 30; }
+.ce-appbar__more { font-size: 13px; font-weight: 500; color: #3a3c45; }
+.ce-journey { position: relative; z-index: 1; }
+
+/* Speed: the largest above-the-fold content (home banner, page titles)
+   is visible from the first paint; it moves in, it doesn't fade in. */
+@keyframes ce-settle { from { transform: translate3d(0, 14px, 0); } to { transform: none; } }
+.ce-home .ce-x-shot:has(img[src*="hero-banner"]) { animation: none; }
+.ce-home #top > div:first-child > :nth-child(2),
+.ce-ph__title { animation-name: ce-settle !important; animation-delay: 0s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .ce-home #top > div:first-child > :nth-child(2), .ce-ph__title { animation: none !important; }
+}
