@@ -49,7 +49,7 @@ export default function PrivacyPage() {
         {/* G-§1.4 (P2): the legal copy sits on a shared glass panel — copy and section order unchanged. */}
         <div className="glass-panel p-6 sm:p-8">
         <h1 className="sr-only">Privacy Policy</h1>
-        <p className="mt-2 text-sm text-chrome">Last updated November 26, 2026</p>
+        <p className="mt-2 text-sm text-chrome">Last updated December 4, 2026</p>
         <p className="mt-6 text-chrome">
           This policy explains what Clarity Credit Pros collects, why, and
           the choices you have. We do not sell your personal information.
@@ -64,7 +64,8 @@ export default function PrivacyPage() {
             <li>Files you upload: credit reports, evidence, correspondence, bureau responses, and an optional profile photo.</li>
             <li>Data extracted from your reports: creditor names, masked account numbers (last 4 digits only), balances, statuses, and dates, plus the audit findings and dispute letters created from them.</li>
             <li>Activity records: an audit log of actions in your session (for example uploads, approvals, and deliveries) so you can review what happened and when.</li>
-            <li>Billing: payments are processed by Stripe. You enter your card on Stripe&apos;s secure payment page — we never receive or store your full card number. We keep your plan status and the Stripe subscription reference needed to manage or cancel it.</li>
+            <li>Billing: your plan is a MyFreeScoreNow membership. You pay MyFreeScoreNow on its own pages — we never receive or store your full card number or any card data. We keep your plan status and a pseudonymous membership reference (a one-way hash of your MyFreeScoreNow email).</li>
+            <li>Your MyFreeScoreNow link, if you choose it: the email on your MyFreeScoreNow account, the date and exact wording of the two authorizations you accept (your written instruction under the Fair Credit Reporting Act, 15 U.S.C. § 1681b(a)(2), and your consent to report access), and the three-bureau reports MyFreeScoreNow returns, which are read and audited the same way as an uploaded report.</li>
           </ul>
         </section>
 
@@ -82,7 +83,7 @@ export default function PrivacyPage() {
         <section className="mt-8">
           <h2 className="text-2xl font-semibold">Who we share it with</h2>
           <ul className="mt-2 list-disc space-y-2 pl-6 text-chrome">
-            <li>Service providers that run parts of the service for us, and only to provide it: Render and Cloudflare (hosting), Supabase (database and private file storage), Stripe (payments), LetterStream (certified mail), Resend and our Private Email mailbox (email delivery), Twilio (text updates, if you turn them on), and Anthropic (reading your uploaded reports).</li>
+            <li>Service providers that run parts of the service for us, and only to provide it: Render and Cloudflare (hosting), Supabase (database and private file storage), MyFreeScoreNow (plan billing, and your three-bureau reports when you link your membership — we send it your MyFreeScoreNow email to retrieve them), LetterStream (certified mail), Resend and our Private Email mailbox (email delivery), Twilio (text updates, if you turn them on), and Anthropic (reading your uploaded reports).</li>
             <li>Credit bureaus and creditors, only the dispute letters and documents you approve and choose to send.</li>
             <li>Product analytics (PostHog), to see which pages and emails are used. We send a pseudonymous ID — never your name, email, phone, SSN digits, or report contents — and session recordings run only on public pages, never on the pages that show your reports, letters, or personal details. We honor your browser&apos;s Do Not Track setting.</li>
             <li>Authorities, when required by law.</li>

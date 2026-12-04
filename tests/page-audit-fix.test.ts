@@ -93,7 +93,8 @@ describe("Page audit fix — no Profile > Billing anywhere in customer-journey c
     expect(src).toContain("Anthropic (reading your uploaded reports)");
     expect(src).toContain("Twilio (text updates, if you turn them on)");
     expect(src).toContain("we never receive or store your full card number");
-    expect(src).toContain("Last updated November 26, 2026");
+    expect(src).toContain("MyFreeScoreNow (plan billing");
+    expect(src).toContain("Last updated December 4, 2026");
   });
 
   it("privacy states files are kept in private Supabase storage with signed links, and promises no erasure", () => {

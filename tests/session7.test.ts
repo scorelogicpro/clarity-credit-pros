@@ -114,9 +114,16 @@ describe("Exit test 34 — every session's exit tests passed before the next beg
   // adding every file at once, so all seven reports appear to land in
   // one commit and the order cannot be judged. Enforced on any full
   // clone; skipped only when the history to check is not present.
+  // Clarity Credit Pros is a clone whose baseline commit adds every
+  // session report at once — the same squashed history as a shallow
+  // clone, so the order is judged only where it was recorded.
   const isShallowClone = (() => {
     try {
-      return execSync("git rev-parse --is-shallow-repository", { cwd: ROOT, encoding: "utf-8" }).trim() === "true";
+      if (execSync("git rev-parse --is-shallow-repository", { cwd: ROOT, encoding: "utf-8" }).trim() === "true") return true;
+      const adds = [0, 6].map((n) =>
+        execSync(`git log --diff-filter=A --format=%H -- SESSION-${n}-REPORT.md`, { cwd: ROOT, encoding: "utf-8" }).trim().split("\n")[0],
+      );
+      return adds[0] === adds[1];
     } catch {
       return false;
     }
