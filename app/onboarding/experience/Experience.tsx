@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import Knowledge from "@/app/_landing/Knowledge";
 import { track } from "@/lib/analytics/posthog";
 import SignupHero from "./SignupHero";
-import FilmPlayer, { SPOKESPERSON_SIGNUP } from "@/app/components/FilmPlayer";
+import FilmPlayer, { FILMS_READY, SPOKESPERSON_SIGNUP } from "@/app/components/FilmPlayer";
 import { BureauCards, ProcessSimulator, ProductPreview, SearchFaq, ToolCards } from "./modules";
 import { CostCalculator, ReadinessCheck } from "./EntryModules";
 import { CtaBand, SignupContext, StartScan } from "./ctas";
@@ -66,6 +66,7 @@ export default function Experience({ onStart }: { onStart: (from: string) => voi
         <SignupHero />
 
         {/* First look: the spokesperson walkthrough */}
+        {FILMS_READY && (
         <Section
           id="sx-guide"
           kicker="Watch · 35 seconds"
@@ -74,6 +75,7 @@ export default function Experience({ onStart }: { onStart: (from: string) => voi
         >
           <FilmPlayer where="signup-spokesperson" film={SPOKESPERSON_SIGNUP} />
         </Section>
+        )}
 
         {/* Recognition */}
         <section className="sx-recog" aria-label="Sound familiar">
@@ -93,6 +95,7 @@ export default function Experience({ onStart }: { onStart: (from: string) => voi
         </section>
 
         {/* Curiosity: the film */}
+        {FILMS_READY && (
         <Section
           id="sx-film"
           kicker="Watch · 45 seconds"
@@ -101,6 +104,7 @@ export default function Experience({ onStart }: { onStart: (from: string) => voi
         >
           <FilmPlayer where="signup" chapters />
         </Section>
+        )}
 
         <Section
           id="sx-check"
@@ -158,9 +162,9 @@ export default function Experience({ onStart }: { onStart: (from: string) => voi
         {/* Value: tools */}
         <Section
           id="sx-tools"
-          kicker="Inside Credit Enforcement"
+          kicker="Inside Clarity Credit Pros"
           title="Ten tools. One file."
-          body="Not a pack of form letters — a complete workspace for understanding, documenting and managing your credit enforcement."
+          body="Not a pack of form letters — a complete workspace for understanding, documenting and managing your credit disputes."
         >
           <ToolCards />
         </Section>
@@ -169,7 +173,7 @@ export default function Experience({ onStart }: { onStart: (from: string) => voi
         <Section
           id="sx-product"
           kicker="Product preview · sample data"
-          title="Everything you need to manage your credit enforcement process."
+          title="Everything you need to manage your credit review and dispute process."
           body="Dashboard, three-bureau organization, findings, letters, evidence, approvals and deadlines — explore the workspace you'll use."
         >
           <ProductPreview />
@@ -206,7 +210,7 @@ export default function Experience({ onStart }: { onStart: (from: string) => voi
                 <li>Every consent you give is recorded and visible</li>
                 <li>Unsubscribe from non-essential email in one tap</li>
                 <li>
-                  Ask for your data to be deleted by emailing <a href="mailto:info@creditenforcement.app">info@creditenforcement.app</a>
+                  Ask for your data to be deleted by emailing <a href="mailto:info@claritycreditpros.com">info@claritycreditpros.com</a>
                 </li>
                 <li>
                   Read the <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a> in plain language

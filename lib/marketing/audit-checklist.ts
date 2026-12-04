@@ -174,4 +174,4 @@ export const CHECKLIST_SECTIONS: { title: string; items: { label: string; detail
   }
 ];
 export const CHECKLIST_LOG_COLUMNS: string[] = ["Bureau", "Account / item", "What the report says", "What is correct", "Proof you have", "Date sent", "Due by"];
-export const CHECKLIST_FOOTER = "Published by Credit Enforcement (Score Logic Pro LLC), creditenforcement.app. Free to print, share and link. Statute references: Fair Credit Reporting Act, 15 U.S.C. §1681 et seq.";
+export const CHECKLIST_FOOTER = "Published by Clarity Credit Pros (Score Logic Pro LLC), claritycreditpros.com. Free to print, share and link. Statute references: Fair Credit Reporting Act, 15 U.S.C. §1681 et seq.";

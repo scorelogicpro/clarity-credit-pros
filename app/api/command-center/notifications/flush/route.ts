@@ -13,7 +13,7 @@
  * persist. The flush is idempotent — calling it twice never sends
  * twice.
  *
- * Scheduling: a Render cron job (`muse-ai-notification-flush` in
+ * Scheduling: a Render cron job (`clarity-credit-pros-notification-flush` in
  * render.yaml, P1-3) POSTs here once a day at 08:00
  * America/Chicago (nominal — Render cron is UTC; see render.yaml).
  * The flush resolves each consumer's email/phone from their stored
@@ -115,7 +115,7 @@ export const POST = withJsonErrors(async function POST(request: Request) {
       saveDocument,
     ).catch(() => []);
   }
-  // Daily cron: "45 Days of Credit Enforcement" drip — one fact per
+  // Daily cron: "45 Days of Clarity Credit Pros" drip — one fact per
   // enrolled consumer per day (gated by EMAIL_DRIP_ENABLED).
   if (!consumerId) {
     const drip = await runCreditFactsDrip().catch(() => null);

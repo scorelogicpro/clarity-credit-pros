@@ -37,7 +37,7 @@ export default function Examine() {
                 <dd>{t.look}</dd>
               </div>
               <div>
-                <dt>How Credit Enforcement helps</dt>
+                <dt>How Clarity Credit Pros helps</dt>
                 <dd>{t.helps}</dd>
               </div>
             </dl>

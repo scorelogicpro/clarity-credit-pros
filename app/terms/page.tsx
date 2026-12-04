@@ -9,19 +9,19 @@ import { publicPageMetadata } from "@/lib/marketing/route-metadata";
 
 export const metadata: Metadata = publicPageMetadata(
   "Terms of Service",
-  "The terms that govern your use of Credit Enforcement, operated by Score Logic Pro LLC.",
+  "The terms that govern your use of Clarity Credit Pros, operated by Score Logic Pro LLC.",
   "/terms",
 );
 
 /**
  * Terms of Service — carried over from the live site
- * https://creditenforcement.app/terms (fetched 2026-11-18). Revised
+ * https://claritycreditpros.com/terms (fetched 2026-11-18). Revised
  * November 19, 2026: the Plans-and-billing section was rewritten for
  * the new trial pricing, the cancellation route is email (there is
  * no Profile / Billing UI and paid enrollment is off under counsel
  * review), and the payment-method/invoices claim was removed — no
  * payment method exists to manage. The contact email below is
- * info@creditenforcement.app (michael, 2026-11-18). The live page's
+ * info@claritycreditpros.com (michael, 2026-11-18). The live page's
  * trailing FAQ block is not duplicated here; the FAQ lives at /faq.
  */
 export default function TermsPage() {
@@ -34,14 +34,14 @@ export default function TermsPage() {
         <h1 className="sr-only">Terms of Service</h1>
         <p className="mt-2 text-sm text-chrome">Last updated November 26, 2026</p>
         <p className="mt-6 text-chrome">
-          These terms govern your use of Credit Enforcement. By creating an
+          These terms govern your use of Clarity Credit Pros. By creating an
           account you agree to them.
         </p>
 
         <section className="mt-8">
           <h2 className="text-2xl font-semibold">What the service does</h2>
           <p className="mt-2 text-chrome">
-            Credit Enforcement helps you review credit reports you provide,
+            Clarity Credit Pros helps you review credit reports you provide,
             highlights possible inaccuracies, and helps you prepare and send
             dispute letters that you review and approve.
           </p>
@@ -65,7 +65,7 @@ export default function TermsPage() {
         <section className="mt-8">
           <h2 className="text-2xl font-semibold">Plans and billing</h2>
           <p className="mt-2 text-chrome">
-            Credit Enforcement - Monthly starts with a 3-day free trial, then
+            Clarity Credit Pros - Monthly starts with a 3-day free trial, then
             is billed at $49 per month until cancelled. There is no
             setup fee. Cancel before the end of the 3-day trial and you
             pay nothing.

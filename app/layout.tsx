@@ -21,11 +21,11 @@ import MotionLayer from "./components/MotionLayer";
 export const metadata: Metadata = {
   // Absolute canonical and Open Graph URLs on every page.
   metadataBase: new URL(appBaseUrl()),
-  title: "Credit Enforcement | AI Credit Report Audit & Disputes",
+  title: "Clarity Credit Pros | AI Credit Report Audit & Disputes",
   description:
     "AI-powered Metro 2 and FCRA compliance analysis for Experian, Equifax, and TransUnion reports. Free scan, findings per account, dispute letters you approve.",
   // Default share preview for any page that sets none of its own (P2-7).
-  openGraph: { type: "website", siteName: "Credit Enforcement", images: [OG_IMAGE] },
+  openGraph: { type: "website", siteName: "Clarity Credit Pros", images: [OG_IMAGE] },
   twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
 };
 

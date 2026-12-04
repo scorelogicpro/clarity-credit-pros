@@ -4,7 +4,7 @@ import { useState } from "react";
 import { identifyAnalyticsId, track } from "@/lib/analytics/posthog";
 
 const CONSENT_TEXT =
-  "Email me the free credit report audit checklist and occasional credit-reporting guides from Credit Enforcement. Unsubscribe anytime.";
+  "Email me the free credit report audit checklist and occasional credit-reporting guides from Clarity Credit Pros. Unsubscribe anytime.";
 
 /** Footer email capture for visitors who are not ready to start onboarding. */
 export default function LeadCapture({ source = "site_footer" }: { source?: string }) {

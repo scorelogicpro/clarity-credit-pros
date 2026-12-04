@@ -41,7 +41,7 @@
 
 import { createHash, createHmac } from "crypto";
 
-/** Default region for the Credit Enforcement account. */
+/** Default region for the Clarity Credit Pros account. */
 export const DEFAULT_AWS_REGION = "us-east-2";
 export const S3_SERVICE = "s3";
 /** Per-attempt timeout, mirroring the SMTP/Twilio clients. */

@@ -9,18 +9,18 @@ import { publicPageMetadata } from "@/lib/marketing/route-metadata";
 
 export const metadata: Metadata = publicPageMetadata(
   "Cancellation Policy",
-  "How to cancel Credit Enforcement by email, and your 3-business-day right to cancel with a full refund.",
+  "How to cancel Clarity Credit Pros by email, and your 3-business-day right to cancel with a full refund.",
   "/cancellation",
 );
 
 /**
  * Cancellation Policy — carried over from the live site
- * https://creditenforcement.app/cancellation (fetched 2026-11-18).
+ * https://claritycreditpros.com/cancellation (fetched 2026-11-18).
  * Revised November 19, 2026: the cancellation route is email
  * (there is no Profile / Billing UI — no profile route exists and
  * paid enrollment is off), and the heading now names the
  * 3-business-day right. The contact email below is
- * info@creditenforcement.app (michael, 2026-11-18). The live page's
+ * info@claritycreditpros.com (michael, 2026-11-18). The live page's
  * trailing FAQ block is not duplicated here; the FAQ lives at /faq.
  *
  * The 3-business-day cancellation right with a full refund is the only
@@ -36,7 +36,7 @@ export default function CancellationPage() {
         <h1 className="sr-only">Cancellation Policy</h1>
         <p className="mt-2 text-sm text-chrome">Last updated November 19, 2026</p>
         <p className="mt-6 text-chrome">
-          You can cancel Credit Enforcement at any time. Here is exactly
+          You can cancel Clarity Credit Pros at any time. Here is exactly
           how it works.
         </p>
 

@@ -9,13 +9,13 @@ import { publicPageMetadata } from "@/lib/marketing/route-metadata";
 
 export const metadata: Metadata = publicPageMetadata(
   "Privacy Policy",
-  "What Credit Enforcement collects, how it is stored, and the access, correction and deletion choices you have.",
+  "What Clarity Credit Pros collects, how it is stored, and the access, correction and deletion choices you have.",
   "/privacy",
 );
 
 /**
  * Privacy Policy — carried over from the live site
- * https://creditenforcement.app/privacy (fetched 2026-11-18).
+ * https://claritycreditpros.com/privacy (fetched 2026-11-18).
  * Revised November 19, 2026 to describe what is actually true
  * today: email-only identity (no sign-in provider, no password),
  * no payment processing (paid enrollment is off, no checkout, no
@@ -37,7 +37,7 @@ export const metadata: Metadata = publicPageMetadata(
  * phone + Twilio for opt-in text updates, and the file check worded
  * as session-based (the session is reissued for the account at
  * sign-in; the download route compares the session's consumer).
- * The contact email below is info@creditenforcement.app (michael,
+ * The contact email below is info@claritycreditpros.com (michael,
  * 2026-11-18). The live page's trailing FAQ block is not duplicated
  * here; the FAQ lives at /faq.
  */
@@ -51,7 +51,7 @@ export default function PrivacyPage() {
         <h1 className="sr-only">Privacy Policy</h1>
         <p className="mt-2 text-sm text-chrome">Last updated November 26, 2026</p>
         <p className="mt-6 text-chrome">
-          This policy explains what Credit Enforcement collects, why, and
+          This policy explains what Clarity Credit Pros collects, why, and
           the choices you have. We do not sell your personal information.
         </p>
 

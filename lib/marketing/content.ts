@@ -4,7 +4,7 @@
  * Copy provenance (see MARKETING-SITE-REPORT.md):
  * - Headline, offer, violation library, FAQ, authority
  *   cards, evidence package, and legal stance are carried over from the
- *   live site https://creditenforcement.app (fetched 2026-11-18 23:40 UTC;
+ *   live site https://claritycreditpros.com (fetched 2026-11-18 23:40 UTC;
  *   unchanged since the 2026-11-17 verification in the scope draft).
  * - Terms / Privacy / Cancellation wording is carried over verbatim from
  *   the live site's pages (last updated November 9, 2026).
@@ -31,24 +31,24 @@ import { mayCite } from "@/lib/legal/authorities";
 
 /** The legal stance, shown on every marketing page. Live-site wording. */
 export const LEGAL_DISCLAIMER =
-  "Credit Enforcement is not a law firm and does not provide legal advice. " +
+  "Clarity Credit Pros is not a law firm and does not provide legal advice. " +
   "Information is for educational purposes. We do not guarantee that any item " +
   "will be corrected or removed. Results vary. You review every finding and " +
   "approve every letter before anything is sent.";
 
 export const OPERATOR = "Score Logic Pro LLC";
-export const CONTACT_EMAIL = "info@creditenforcement.app";
+export const CONTACT_EMAIL = "info@claritycreditpros.com";
 /** Contact printed inside the Terms / Privacy / Cancellation pages.
  *  The live site's pages used support@credit-enforcement.com; michael
- *  decided 2026-11-18 that info@creditenforcement.app is the contact,
+ *  decided 2026-11-18 that info@claritycreditpros.com is the contact,
  *  so the rebuild uses it here (same as CONTACT_EMAIL above). */
-export const LEGAL_PAGES_CONTACT = "info@creditenforcement.app";
+export const LEGAL_PAGES_CONTACT = "info@claritycreditpros.com";
 
 export const HERO_HEADLINE =
   "Stop Arguing With The Credit Bureaus. Make Them Prove Every Negative Account.";
 
 export const HERO_SUBHEAD =
-  "Credit Enforcement uses AI-powered Metro 2 and FCRA compliance analysis to " +
+  "Clarity Credit Pros uses AI-powered Metro 2 and FCRA compliance analysis to " +
   "identify potential reporting violations, organize your evidence, and help you " +
   "challenge inaccurate, unverifiable, and non-compliant credit reporting.";
 
@@ -57,7 +57,7 @@ export const FREE_SCAN_OFFER =
   "if you choose to generate dispute letters.";
 
 export const CANCELLATION_LINE =
-  "Cancel anytime by emailing info@creditenforcement.app with the subject \"Cancel my plan\". 3-business-day cancellation right with a full refund.";
+  "Cancel anytime by emailing info@claritycreditpros.com with the subject \"Cancel my plan\". 3-business-day cancellation right with a full refund.";
 
 export const NO_CARD_LINE = "No credit card required • No score impact • You control every dispute";
 
@@ -405,7 +405,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Do I need a lawyer?",
     answer:
-      "Not to review your report or organize documentation. Some consumers choose to consult a qualified attorney for complex matters. Credit Enforcement is not a law firm and does not provide legal advice.",
+      "Not to review your report or organize documentation. Some consumers choose to consult a qualified attorney for complex matters. Clarity Credit Pros is not a law firm and does not provide legal advice.",
   },
   {
     question: "What bureaus do you support?",
@@ -420,7 +420,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Can I cancel?",
     answer:
-      "Yes, anytime — email info@creditenforcement.app with the subject \"Cancel my plan\". You also have a 3-business-day cancellation right: cancel within 3 business days of signing up for a full refund of any amount paid.",
+      "Yes, anytime — email info@claritycreditpros.com with the subject \"Cancel my plan\". You also have a 3-business-day cancellation right: cancel within 3 business days of signing up for a full refund of any amount paid.",
   },
 ];
 

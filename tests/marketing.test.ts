@@ -123,13 +123,13 @@ describe("Marketing site — cancellation goes by email, not Profile > Billing",
   });
 
   it("cancellation instructions name the email route with subject Cancel my plan", () => {
-    expect(CANCELLATION_LINE).toContain("info@creditenforcement.app");
+    expect(CANCELLATION_LINE).toContain("info@claritycreditpros.com");
     expect(CANCELLATION_LINE).toContain("Cancel my plan");
     expect(CANCELLATION_LINE).toContain("3-business-day cancellation right");
     expect(readMarketing("pricing/page.tsx")).toContain("Cancel my plan");
     expect(readMarketing("cancellation/page.tsx")).toContain("Cancel my plan");
     const faq = FAQ_ITEMS.find((f) => f.question === "Can I cancel?")!;
-    expect(faq.answer).toContain("info@creditenforcement.app");
+    expect(faq.answer).toContain("info@claritycreditpros.com");
     expect(faq.answer).toContain("Cancel my plan");
     expect(faq.answer).toContain("3-business-day cancellation right");
   });
@@ -193,13 +193,13 @@ describe("Marketing site — legal stance on every page", () => {
 });
 
 describe("Marketing site — every CTA goes to /onboarding", () => {
-  it("no page links to the live creditenforcement.app site", () => {
+  it("no page links to the live claritycreditpros.com site", () => {
     const dirs = [APP, path.resolve(__dirname, "../lib/marketing")];
     const bad: string[] = [];
     for (const dir of dirs) {
       for (const file of filesUnder(dir)) {
         const src = stripComments(fs.readFileSync(file, "utf-8"));
-        if (/https?:\/\/creditenforcement\.app/.test(src)) {
+        if (/https?:\/\/claritycreditpros\.com/.test(src)) {
           bad.push(path.relative(path.resolve(__dirname, ".."), file));
         }
       }

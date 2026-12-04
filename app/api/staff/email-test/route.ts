@@ -29,9 +29,9 @@ export const POST = withJsonErrors(async function POST(request: Request) {
   const stamp = new Date().toISOString();
   const result = await sendEmail({
     to,
-    subject: `Credit Enforcement — email test ${stamp}`,
-    textBody: `This is a test from the live app at ${stamp}. If you can read this, outgoing email from info@creditenforcement.app works.`,
-    htmlBody: `<p>This is a test from the live app at ${stamp}.</p><p>If you can read this, outgoing email from info@creditenforcement.app works.</p>`,
+    subject: `Clarity Credit Pros — email test ${stamp}`,
+    textBody: `This is a test from the live app at ${stamp}. If you can read this, outgoing email from info@claritycreditpros.com works.`,
+    htmlBody: `<p>This is a test from the live app at ${stamp}.</p><p>If you can read this, outgoing email from info@claritycreditpros.com works.</p>`,
   });
   return NextResponse.json(
     result.ok ? { sent: true, to, stamp } : { sent: false, to, code: result.error.code, message: result.error.message },

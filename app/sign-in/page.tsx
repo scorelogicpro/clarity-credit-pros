@@ -127,7 +127,7 @@ export default function SignInPage() {
         <p className="mt-4 text-sm text-chrome">
           New here?{" "}
           <Link href="/onboarding" className="text-neon underline">
-            Start your credit enforcement
+            Start your free credit review
           </Link>
           .
         </p>

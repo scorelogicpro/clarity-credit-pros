@@ -1,4 +1,4 @@
--- MUSE AI — Credit Enforcement OS
+-- Clarity Credit Pros
 -- Migration 0001 — Session 0 Foundation
 -- ADDITIVE ONLY (Master Prompt I.5, test 19).
 -- This is a fresh repo: there is no existing Score Logic Pro schema in

@@ -31,10 +31,18 @@ export const FILM_CHAPTERS: { t: number; label: string }[] = [
   { t: 35.5, label: "Every deadline tracked" },
 ];
 
+/**
+ * Clarity Credit Pros has no recorded films yet: the inherited product film and
+ * spokesperson videos show and speak the previous brand, so they were removed from
+ * this repo. Flip to true after dropping Clarity-branded files into /public/media
+ * under the same base names (film, spokesperson-home, spokesperson-signup).
+ */
+export const FILMS_READY = false;
+
 export const PRODUCT_FILM: Film = {
   base: "film",
   seconds: 45,
-  name: "Credit Enforcement product film, 45 seconds, sample data, captions on screen",
+  name: "Clarity Credit Pros product film, 45 seconds, sample data, captions on screen",
   cta: "Watch the 45-second tour",
   chapters: FILM_CHAPTERS,
 };
@@ -43,7 +51,7 @@ export const PRODUCT_FILM: Film = {
 export const SPOKESPERSON_HOME: Film = {
   base: "spokesperson-home",
   seconds: 31,
-  name: "Credit Enforcement spokesperson video, 31 seconds, AI-generated presenter, captions on screen",
+  name: "Clarity Credit Pros spokesperson video, 31 seconds, AI-generated presenter, captions on screen",
   cta: "Watch · 31 seconds",
 };
 
@@ -51,7 +59,7 @@ export const SPOKESPERSON_HOME: Film = {
 export const SPOKESPERSON_SIGNUP: Film = {
   base: "spokesperson-signup",
   seconds: 35,
-  name: "How Credit Enforcement works, spokesperson video, 35 seconds, AI-generated presenter, captions on screen",
+  name: "How Clarity Credit Pros works, spokesperson video, 35 seconds, AI-generated presenter, captions on screen",
   cta: "Watch · 35 seconds",
 };
 

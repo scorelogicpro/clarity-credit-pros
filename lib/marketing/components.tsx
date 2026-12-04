@@ -7,7 +7,7 @@ import { CONTACT_EMAIL, FAQ_ITEMS, LEGAL_DISCLAIMER, OPERATOR } from "./content"
  *
  * Every marketing page uses these. The header links only to routes that
  * exist in this repo; every CTA leads to /onboarding (the free scan in
- * the app). No link points at the live creditenforcement.app — the
+ * the app). No link points at the live claritycreditpros.com — the
  * marketing site wires into the new app, never the live site.
  * No postal address is shown anywhere: none is on file, and one must
  * never be invented.
@@ -44,7 +44,7 @@ export function LegalNotice() {
   return <p className="mt-8 text-xs text-chrome">{LEGAL_DISCLAIMER}</p>;
 }
 
-export function FreeScanCta({ label = "Start your credit enforcement" }: { label?: string }) {
+export function FreeScanCta({ label = "Start your free credit review" }: { label?: string }) {
   return (
     <Link
       href="/onboarding"

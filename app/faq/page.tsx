@@ -11,7 +11,7 @@ import { JsonLd, faqPageLd } from "@/lib/seo/json-ld";
 
 export const metadata: Metadata = publicPageMetadata(
   "FAQ: Credit Report Audits and Disputes",
-  "Answers on what Credit Enforcement checks, how dispute letters work, cost, cancellation, score impact and which bureaus are supported.",
+  "Answers on what Clarity Credit Pros checks, how dispute letters work, cost, cancellation, score impact and which bureaus are supported.",
   "/faq",
 );
 

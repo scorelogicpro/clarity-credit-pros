@@ -11,13 +11,13 @@ import type { Metadata } from "next";
  * shared 1200x630 preview image. URLs are relative and resolve against
  * metadataBase in app/layout.tsx.
  */
-export const BRAND = "Credit Enforcement";
+export const BRAND = "Clarity Credit Pros";
 
 export const OG_IMAGE = {
   url: "/media/og-landing.jpg",
   width: 1200,
   height: 630,
-  alt: "Three credit reports compared field by field in the Credit Enforcement analysis view",
+  alt: "Three credit reports compared field by field in the Clarity Credit Pros analysis view",
 } as const;
 
 export function publicPageMetadata(

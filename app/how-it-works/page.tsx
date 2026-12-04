@@ -106,7 +106,7 @@ export default function HowItWorksPage() {
           <ul className="mt-4 space-y-2 text-chrome">
             <li>• Not a score pull — this tool does not pull your score.</li>
             <li>• Not a hard inquiry — uploading your own report does not create a hard inquiry.</li>
-            <li>• Not a law firm — Credit Enforcement is not a law firm and does not provide legal advice.</li>
+            <li>• Not a law firm — Clarity Credit Pros is not a law firm and does not provide legal advice.</li>
             <li>• Not a dispute service acting for you — you review every finding and approve every letter.</li>
             <li>• Not a guarantee — we do not guarantee that any item will be corrected or removed. Results vary.</li>
           </ul>

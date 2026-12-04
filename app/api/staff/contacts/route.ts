@@ -52,7 +52,7 @@ export const GET = withJsonErrors(async function GET(request: Request) {
     return new NextResponse(toCsv(rows), {
       headers: {
         "Content-Type": "text/csv; charset=utf-8",
-        "Content-Disposition": `attachment; filename="creditenforcement-contacts-${date}.csv"`,
+        "Content-Disposition": `attachment; filename="claritycreditpros-contacts-${date}.csv"`,
         "Cache-Control": "no-store",
       },
     });

@@ -1,5 +1,5 @@
 /**
- * "45 Days of Credit Enforcement" drip — one fact email per day.
+ * "45 Days of Clarity Credit Pros" drip — one fact email per day.
  *
  * Schedule: anchored on the consumer's trial start
  * (contact.trial.startedAt, durable in record_snapshots). Day 1 is the
@@ -120,7 +120,7 @@ export function creditFactContent(fact: CreditFact, consumerId: string): EmailCo
       { type: "divider" },
       {
         type: "html",
-        html: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 6px 0;"><tr><td style="font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5c5e69;">45 Days of Credit Enforcement · ${pct}%</td></tr>
+        html: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 6px 0;"><tr><td style="font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5c5e69;">45 Days of Clarity Credit Pros · ${pct}%</td></tr>
 <tr><td style="padding-top:8px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eceef3;border-radius:999px;"><tr><td width="${pct}%" height="8" bgcolor="#ff3d9a" style="height:8px;line-height:8px;font-size:0;border-radius:999px;background:#ff3d9a;background-image:linear-gradient(90deg,#ffb3d7,#ff3d9a);">&nbsp;</td><td style="font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr></table>`,
       },
       {
@@ -148,7 +148,7 @@ export function renderCreditFactEmail(day: number, consumerId: string): { subjec
 
 /** UTM + hashed person id on drip links, so PostHog attributes the
  *  click to the campaign day and to the person (no raw identifiers). */
-export const START_CTA_LABEL = "Start your credit enforcement";
+export const START_CTA_LABEL = "Start your free credit review";
 
 export function tagDripLink(href: string, day: number, consumerId: string): string {
   const params = new URLSearchParams({
@@ -233,6 +233,6 @@ export async function runCreditFactsDrip(input: { now?: Date; send?: Send; consu
 /** Inboxes that receive every drip email for monitoring.
  *  EMAIL_DRIP_SEEDS (comma-separated) overrides the default. */
 export function dripSeedRecipients(): string[] {
-  const raw = process.env.EMAIL_DRIP_SEEDS ?? "info@creditenforcement.app";
+  const raw = process.env.EMAIL_DRIP_SEEDS ?? "info@claritycreditpros.com";
   return [...new Set(raw.split(",").map((e) => e.trim().toLowerCase()).filter((e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)))];
 }

@@ -2499,7 +2499,7 @@ export default function OnboardingPage() {
           <div className="mt-6 rounded-[28px] border border-white/25 glass-panel p-4">
             <p className="text-xs font-semibold tracking-widest text-neon">TEXT MESSAGE · NOW · EXAMPLE</p>
             <p className="mt-2 text-sm">
-              Credit Enforcement: an update on your case is ready in your
+              Clarity Credit Pros: an update on your case is ready in your
               portal.
             </p>
           </div>
@@ -2713,15 +2713,15 @@ export default function OnboardingPage() {
             <p className="text-center text-xs text-chrome">9:41 · Lock screen · Examples</p>
             <div className="mt-4 space-y-2">
               <div className="rounded-[28px] glass-panel p-3 text-sm">
-                <p className="font-semibold">Credit Enforcement · now</p>
+                <p className="font-semibold">Clarity Credit Pros · now</p>
                 <p className="text-chrome">Removed — an item was removed from your report.</p>
               </div>
               <div className="rounded-[28px] glass-panel p-3 text-sm">
-                <p className="font-semibold">Credit Enforcement · now</p>
+                <p className="font-semibold">Clarity Credit Pros · now</p>
                 <p className="text-chrome">Delivered — your letter was delivered.</p>
               </div>
               <div className="rounded-[28px] glass-panel p-3 text-sm">
-                <p className="font-semibold">Credit Enforcement · now</p>
+                <p className="font-semibold">Clarity Credit Pros · now</p>
                 <p className="text-chrome">Next step — a response is ready for your review.</p>
               </div>
             </div>
@@ -2915,7 +2915,7 @@ export default function OnboardingPage() {
       )}
 
       <p className="mt-10 text-xs text-chrome">
-        Credit Enforcement is not a law firm and does not provide legal advice. No guarantee of deletion, score
+        Clarity Credit Pros is not a law firm and does not provide legal advice. No guarantee of deletion, score
         change, or any outcome.
       </p>
     </main>

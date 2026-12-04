@@ -8,7 +8,7 @@ import { LegalNotice } from "@/lib/marketing/components";
 import "./_landing/cinematic.css";
 import Hero from "./_landing/Hero";
 import Trailer from "./_landing/Trailer";
-import FilmPlayer, { SPOKESPERSON_HOME } from "@/app/components/FilmPlayer";
+import FilmPlayer, { FILMS_READY, SPOKESPERSON_HOME } from "@/app/components/FilmPlayer";
 import Simulator from "./_landing/Simulator";
 import Chamber from "./_landing/Chamber";
 import Knowledge from "./_landing/Knowledge";
@@ -18,7 +18,7 @@ import Workflow from "./_landing/Workflow";
 import StickyCta from "./_landing/StickyCta";
 import { GhostCta, LandingAnalytics, Reveal, StartCta } from "./_landing/shared";
 
-const TITLE = "Credit Enforcement | Credit Report Intelligence for Equifax, Experian & TransUnion";
+const TITLE = "Clarity Credit Pros | Credit Report Intelligence for Equifax, Experian & TransUnion";
 const DESCRIPTION =
   "Compare every field on your three credit reports, see what doesn't line up, and send dispute letters you approve. Free three-bureau scan, no card.";
 
@@ -29,10 +29,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "Credit Enforcement",
+    siteName: "Clarity Credit Pros",
     title: "Your credit report deserves to be questioned.",
     description: DESCRIPTION,
-    images: [{ url: "/media/og-landing.jpg", width: 1200, height: 630, alt: "Three credit reports compared field by field in the Credit Enforcement analysis view" }],
+    images: [{ url: "/media/og-landing.jpg", width: 1200, height: 630, alt: "Three credit reports compared field by field in the Clarity Credit Pros analysis view" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 
 const FAQ: [string, string][] = [
   [
-    "What does Credit Enforcement do?",
+    "What does Clarity Credit Pros do?",
     "It reads your Equifax, Experian and TransUnion reports, compares every account field by field, and flags what doesn't line up. You confirm the facts, review dispute letters drafted from them, and approve each one before it goes out.",
   ],
   [
@@ -72,12 +72,12 @@ const FAQ: [string, string][] = [
 function JsonLd() {
   const base = appBaseUrl();
   const data = [
-    { "@context": "https://schema.org", "@type": "Organization", name: "Credit Enforcement", legalName: "Score Logic Pro LLC", url: base, logo: `${base}/icon.png`, email: "info@creditenforcement.app", telephone: COMPANY_PHONE_E164 },
-    { "@context": "https://schema.org", "@type": "WebSite", name: "Credit Enforcement", url: base },
+    { "@context": "https://schema.org", "@type": "Organization", name: "Clarity Credit Pros", legalName: "Score Logic Pro LLC", url: base, logo: `${base}/icon.png`, email: "info@claritycreditpros.com", telephone: COMPANY_PHONE_E164 },
+    { "@context": "https://schema.org", "@type": "WebSite", name: "Clarity Credit Pros", url: base },
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      name: "Credit Enforcement",
+      name: "Clarity Credit Pros",
       applicationCategory: "FinanceApplication",
       operatingSystem: "Web",
       description: DESCRIPTION,
@@ -127,6 +127,7 @@ export default function Landing() {
         <main id="main-content">
           <Hero />
 
+          {FILMS_READY && (
           <section className="cx-section" id="spokesperson" data-cx-section="spokesperson" aria-labelledby="cx-spokesperson-title">
             <div className="cx-wrap">
               <div className="cx-split">
@@ -136,7 +137,7 @@ export default function Landing() {
                     Your credit tells a story. Do you know what&rsquo;s being reported?
                   </h2>
                   <p className="cx-body">
-                    Credit Enforcement helps you review your reports, organize your documents and track your next steps, all in one place.
+                    Clarity Credit Pros helps you review your reports, organize your documents and track your next steps, all in one place.
                   </p>
                   <p className="cx-body" style={{ fontSize: 13, opacity: 0.7 }}>
                     AI-generated spokesperson. Educational content only. Results vary. No guarantee of any outcome.
@@ -151,6 +152,9 @@ export default function Landing() {
             </div>
           </section>
 
+          )}
+
+          {FILMS_READY && (
           <section className="cx-section" id="trailer" data-cx-section="trailer" aria-labelledby="cx-trailer-title">
             <div className="cx-wrap">
               <div className="cx-split">
@@ -181,6 +185,7 @@ export default function Landing() {
               </div>
             </div>
           </section>
+          )}
 
           <section className="cx-section" id="simulator" data-cx-section="simulator" aria-labelledby="cx-sim-title">
             <div className="cx-wrap">
@@ -291,7 +296,7 @@ export default function Landing() {
                     <li>Deletions, corrections or any specific outcome — the bureaus decide each reinvestigation</li>
                     <li>A higher credit score</li>
                     <li>That every difference is an error</li>
-                    <li>Legal advice — Credit Enforcement is software, not a law firm</li>
+                    <li>Legal advice — Clarity Credit Pros is software, not a law firm</li>
                   </ul>
                 </div>
                 <div className="cx-panel">
@@ -336,7 +341,7 @@ export default function Landing() {
               ) : (
                 <Reveal className="cx-panel cx-reviews-empty">
                   <p className="cx-body" style={{ fontSize: 17, color: "var(--silver-2)" }}>
-                    Credit Enforcement is new, and we won&rsquo;t invent testimonials, star ratings or results. Reviews from real customers, shared
+                    Clarity Credit Pros is new, and we won&rsquo;t invent testimonials, star ratings or results. Reviews from real customers, shared
                     with their permission, will appear here.
                   </p>
                   <div>

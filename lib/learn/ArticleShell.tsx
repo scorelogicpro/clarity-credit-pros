@@ -41,8 +41,8 @@ export function ArticleShell({
     datePublished: article.updated,
     mainEntityOfPage: `${base}${article.path}`,
     image: `${base}/media/og-landing.jpg`,
-    author: { "@type": "Organization", name: "Credit Enforcement", url: base },
-    publisher: { "@type": "Organization", name: "Credit Enforcement", logo: { "@type": "ImageObject", url: `${base}/icon.png` } },
+    author: { "@type": "Organization", name: "Clarity Credit Pros", url: base },
+    publisher: { "@type": "Organization", name: "Clarity Credit Pros", logo: { "@type": "ImageObject", url: `${base}/icon.png` } },
   };
   const crumbsLd = {
     "@context": "https://schema.org",
@@ -103,10 +103,10 @@ export function ArticleShell({
           <section className="mt-10">
             <h2 className="text-2xl font-semibold">{"Have the audit done for you"}</h2>
             <p className="mt-2 text-chrome">
-              {"Credit Enforcement reads your Experian, Equifax and TransUnion reports, checks each account for Metro 2 and FCRA reporting issues, and drafts dispute letters you approve. See "}
+              {"Clarity Credit Pros reads your Experian, Equifax and TransUnion reports, checks each account for Metro 2 and FCRA reporting issues, and drafts dispute letters you approve. See "}
               <a className="text-neon underline" href="/how-it-works">{"how the three-bureau audit works"}</a>
               {" or compare "}
-              <a className="text-neon underline" href="/pricing">{"Credit Enforcement plans and pricing"}</a>
+              <a className="text-neon underline" href="/pricing">{"Clarity Credit Pros plans and pricing"}</a>
               {"."}
             </p>
           </section>

@@ -483,7 +483,7 @@ describe("P1-4 — flush lockdown (Wave 1 Child C flag)", () => {
     const route = src("app/api/command-center/notifications/flush/route.ts");
     expect(route).not.toContain("emailAddress:");
     expect(route).not.toContain("phoneNumber:");
-    expect(route).toContain("muse-ai-notification-flush");
+    expect(route).toContain("clarity-credit-pros-notification-flush");
     const lib = src("lib/command-center/notifications.ts");
     expect(lib).toContain("There is deliberately NO address override here");
     expect(lib).toContain("resolveConsumerContact(consumerId)");

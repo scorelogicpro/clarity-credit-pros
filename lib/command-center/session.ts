@@ -19,7 +19,7 @@
  * presented as the visitor's own on any page.
  *
  * Digest: a cron entry exists in render.yaml
- * (muse-ai-notification-flush, every 15 min, added P1 Wave 1) but
+ * (clarity-credit-pros-notification-flush, every 15 min, added P1 Wave 1) but
  * is NOT applied — Render cron jobs have no free tier, so applying
  * it is a paid-plan decision for the owner. Until it is applied,
  * no schedule runs, so the digest toggle copy (DIGEST_ON_MESSAGE)

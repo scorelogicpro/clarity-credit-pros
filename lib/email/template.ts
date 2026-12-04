@@ -1,5 +1,5 @@
 /**
- * Credit Enforcement email system — one branded layout for EVERY email
+ * Clarity Credit Pros email system — one branded layout for EVERY email
  * the app sends. sendEmail (lib/integrations/smtp-client.ts) wraps
  * every HTML body in `renderEmailLayout`, so no email can go out
  * unbranded and the CAN-SPAM footer is always part of the design.
@@ -51,10 +51,10 @@ const FONT_DISPLAY = "'Space Grotesk', Inter, -apple-system, BlinkMacSystemFont,
 /** Public origin for links and images in emails. */
 export function appBaseUrl(): string {
   const raw = (process.env.PUBLIC_APP_URL ?? "").trim().replace(/\/+$/, "");
-  return /^https:\/\//.test(raw) ? raw : "https://creditenforcement.app";
+  return /^https:\/\//.test(raw) ? raw : "https://claritycreditpros.com";
 }
 
-/** "/documents" → "https://creditenforcement.app/documents"; absolute
+/** "/documents" → "https://claritycreditpros.com/documents"; absolute
  *  https and mailto/tel links pass through; anything else is dropped. */
 export function absoluteUrl(href: string): string {
   const h = (href ?? "").trim();
@@ -325,14 +325,14 @@ export function renderEmailLayout(bodyHtml: string, opts: LayoutOptions): string
 
 <!-- Hero banner -->
 <tr><td class="ce-hero" bgcolor="#e9ecf4" style="background:#e9ecf4;border-radius:26px 26px 0 0;overflow:hidden;font-size:0;line-height:0;">
-<a href="${base}/" target="_blank" style="display:block;text-decoration:none;"><img src="${base}/email/hero.jpg" width="600" height="338" alt="Credit Enforcement by Score Logic Pro LLC — Analyze · Dispute · Improve" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:26px 26px 0 0;font-family:${FONT_DISPLAY};font-size:22px;line-height:28px;font-weight:700;color:${T.ink};text-align:center;"></a>
+<a href="${base}/" target="_blank" style="display:block;text-decoration:none;"><img src="${base}/email/hero.jpg" width="600" height="338" alt="Clarity Credit Pros by Score Logic Pro LLC — Analyze · Dispute · Improve" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:26px 26px 0 0;font-family:${FONT_DISPLAY};font-size:22px;line-height:28px;font-weight:700;color:${T.ink};text-align:center;"></a>
 </td></tr>
 <tr><td height="4" bgcolor="${T.pinkNeon}" style="height:4px;line-height:4px;font-size:0;background:${T.pinkNeon};background-image:linear-gradient(90deg,#ffb3d7 0%,${T.pinkNeon} 55%,${T.pinkDeep} 100%);">&nbsp;</td></tr>
 
 <!-- Card -->
 <tr><td class="ce-card ce-pad" bgcolor="${T.card}" style="background:${T.card};border-radius:0 0 26px 26px;padding:36px 40px 28px 40px;box-shadow:0 1px 2px rgba(20,20,40,.08),0 24px 48px -20px rgba(20,20,40,.28);">
 ${body}
-<p style="margin:20px 0 0 0;font-family:${FONT_BODY};font-size:15px;line-height:24px;color:${T.text};">— The Credit Enforcement team</p>
+<p style="margin:20px 0 0 0;font-family:${FONT_BODY};font-size:15px;line-height:24px;color:${T.text};">— The Clarity Credit Pros team</p>
 </td></tr>
 
 <!-- Trust strip -->
@@ -344,10 +344,10 @@ ${body}
 <tr><td style="padding:14px 8px 0 8px;" align="center">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" bgcolor="${T.graphite}" style="background:${T.graphite};border-radius:18px;"><tr><td style="padding:18px 22px;font-family:${FONT_BODY};font-size:12px;line-height:20px;color:${T.onDarkMuted};" align="center">
 ${link("/command-center", "Command Center")} &nbsp;·&nbsp; ${link("/documents", "Letters")} &nbsp;·&nbsp; ${link("/tracking", "Tracking")} &nbsp;·&nbsp; ${link("/consents-settings", "Consents &amp; Settings")}<br>
-${link("/privacy", "Privacy")} &nbsp;·&nbsp; ${link("/terms", "Terms")} &nbsp;·&nbsp; <a href="mailto:info@creditenforcement.app" style="color:${T.onDarkMuted};text-decoration:underline;">info@creditenforcement.app</a>
+${link("/privacy", "Privacy")} &nbsp;·&nbsp; ${link("/terms", "Terms")} &nbsp;·&nbsp; <a href="mailto:info@claritycreditpros.com" style="color:${T.onDarkMuted};text-decoration:underline;">info@claritycreditpros.com</a>
 </td></tr></table>
-<p style="margin:16px 0 0 0;font-family:${FONT_BODY};font-size:12px;line-height:18px;color:${T.muted};">Credit Enforcement — Score Logic Pro LLC<br>${address}</p>
-<p style="margin:8px 0 0 0;font-family:${FONT_BODY};font-size:12px;line-height:18px;color:${T.muted};">You are receiving this because you have a Credit Enforcement account.${
+<p style="margin:16px 0 0 0;font-family:${FONT_BODY};font-size:12px;line-height:18px;color:${T.muted};">Clarity Credit Pros — Score Logic Pro LLC<br>${address}</p>
+<p style="margin:8px 0 0 0;font-family:${FONT_BODY};font-size:12px;line-height:18px;color:${T.muted};">You are receiving this because you have a Clarity Credit Pros account.${
     showUnsub ? ` To stop non-essential emails, unsubscribe in <a href="${base}/consents-settings" style="color:${T.muted};text-decoration:underline;">Consents &amp; Settings</a>.` : " This is an account or legal notice, sent even if you opted out of non-essential email."
   }</p>
 <p style="margin:8px 0 0 0;font-family:${FONT_BODY};font-size:12px;line-height:18px;color:${T.muted};">&copy; ${year} Score Logic Pro LLC. All rights reserved.</p>

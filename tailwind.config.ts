@@ -8,7 +8,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Brand palette: same as Score Logic Pro / creditenforcement.app
+        // Brand palette: same as Score Logic Pro / claritycreditpros.com
         // Dark #0b0d12 background so the black-background logo blends.
         ink: "#0b0d12",
         panel: "#12151d",

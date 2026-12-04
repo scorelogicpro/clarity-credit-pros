@@ -44,7 +44,7 @@ export const SMTP_TIMEOUT_MS = 15_000;
 /** Total attempts for a transient failure (initial try + retries). */
 export const SMTP_MAX_ATTEMPTS = 3;
 /** Client domain used for EHLO and for Message-ID. */
-export const SMTP_CLIENT_DOMAIN = "creditenforcement.app";
+export const SMTP_CLIENT_DOMAIN = "claritycreditpros.com";
 
 export interface SmtpConfig {
   host: string;
@@ -123,7 +123,7 @@ export function getEmailFooterAddress(): string | null {
 export function emailFooterText(): string | null {
   const address = getEmailFooterAddress();
   if (!address) return null;
-  return `\n\n—\nCredit Enforcement — Score Logic Pro LLC\n${address}\nTo stop non-essential emails, unsubscribe in Consents & Settings.`;
+  return `\n\n—\nClarity Credit Pros — Score Logic Pro LLC\n${address}\nTo stop non-essential emails, unsubscribe in Consents & Settings.`;
 }
 
 /** The CAN-SPAM footer appended to every email body (HTML form). */
@@ -135,7 +135,7 @@ export function emailFooterHtml(): string | null {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/\n/g, "<br>");
-  return `<hr><p>Credit Enforcement — Score Logic Pro LLC<br>${escaped}</p><p>To stop non-essential emails, unsubscribe in Consents &amp; Settings.</p>`;
+  return `<hr><p>Clarity Credit Pros — Score Logic Pro LLC<br>${escaped}</p><p>To stop non-essential emails, unsubscribe in Consents &amp; Settings.</p>`;
 }
 
 export type SmtpHealthState = "NOT_CONFIGURED" | "CONFIGURED_UNVERIFIED";
@@ -150,7 +150,7 @@ export interface SmtpHealth {
 }
 
 /**
- * SMTP health check — the info@ mailbox (info@creditenforcement.app
+ * SMTP health check — the info@ mailbox (info@claritycreditpros.com
  * via Namecheap Private Email). Reports NOT_CONFIGURED until
  * SMTP_HOST + SMTP_USER + SMTP_PASSWORD are all set; it never
  * claims a live send (CONFIGURED_UNVERIFIED until a real 250
@@ -293,7 +293,7 @@ function buildMessage(from: string, to: string, subject: string, textBody: strin
   const boundary = `----=_Part_${randomUUID().replace(/-/g, "")}`;
   const messageId = `<${randomUUID().replace(/-/g, "")}@${SMTP_CLIENT_DOMAIN}>`;
   const headers = [
-    `From: Credit Enforcement <${from}>`,
+    `From: Clarity Credit Pros <${from}>`,
     `To: ${to}`,
     `Subject: ${subject}`,
     `Message-ID: ${messageId}`,

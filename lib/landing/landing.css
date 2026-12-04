@@ -1,6 +1,6 @@
-/* Credit Enforcement landing page styles. Scoped to the homepage: every class is ce-* and every element rule sits under .ce-home, so no other page is affected. */
+/* Clarity Credit Pros landing page styles. Scoped to the homepage: every class is ce-* and every element rule sits under .ce-home, so no other page is affected. */
 /* =====================================================================
-   CREDIT ENFORCEMENT — DESIGN SYSTEM (by Score Logic Pro LLC)
+   CLARITY CREDIT PROS — DESIGN SYSTEM (by Score Logic Pro LLC)
    Single source of truth for every page. Import once in app/layout.tsx.
    Do not introduce new colors, fonts, radii or shadows outside this file.
    ===================================================================== */

@@ -44,7 +44,7 @@ export const POST = withJsonErrors(async function POST(request: Request) {
   const job = `CE-SELFTEST-${unique}`;
   const pdf = await renderLetterPdf({
     title: "LetterStream API test",
-    body: "LETTERSTREAM API TEST — PREAUTH ONLY\n\nThis job was submitted in preauth mode to verify the Credit Enforcement integration and is cancelled immediately. Do not print or mail.",
+    body: "LETTERSTREAM API TEST — PREAUTH ONLY\n\nThis job was submitted in preauth mode to verify the Clarity Credit Pros integration and is cancelled immediately. Do not print or mail.",
     signature: null,
     enclosures: [],
     missingEnclosures: [],
@@ -55,7 +55,7 @@ export const POST = withJsonErrors(async function POST(request: Request) {
     job,
     docId,
     to: recipientLine(docId, "LetterStream API Test", "Do Not Mail", office),
-    from: senderLine("Credit Enforcement", "API Test", office),
+    from: senderLine("Clarity Credit Pros", "API Test", office),
     preauth: true,
   });
   const cancel = submit.ok && submit.job ? await cancelJobs([submit.job]).catch((e) => ({ raw: String(e) })) : { raw: "no job to cancel" };

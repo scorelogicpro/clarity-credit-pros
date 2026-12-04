@@ -180,7 +180,7 @@ export function isEssentialEvent(event: NotificationEventKind): boolean {
 export function notificationEmailHtml(input: { preview: string; body: string; link: string; consumerId: string; essential: boolean }): string {
   const blocks: EmailBlock[] = [
     { type: "paragraph", text: input.body },
-    { type: "button", label: input.essential ? "Review it now" : "Open in Credit Enforcement", href: input.link },
+    { type: "button", label: input.essential ? "Review it now" : "Open in Clarity Credit Pros", href: input.link },
   ];
   if (input.essential) {
     blocks.splice(1, 0, { type: "callout", tone: "warning", title: "Time-sensitive", text: "This is time-sensitive. Open your case to see the full details and next step." });
@@ -1084,7 +1084,7 @@ export async function fireEventNotification(input: {
 //   sent_* or blocked_* attempt resolves the queue entry; a
 //   failed_* attempt is recorded and retried on the next flush.
 // - The flush is idempotent: calling it twice never sends twice.
-// - Scheduling: a Render cron job (`muse-ai-notification-flush`
+// - Scheduling: a Render cron job (`clarity-credit-pros-notification-flush`
 //   in render.yaml, P1-3, restored as a DAILY cron in Forced
 //   Phase 1 (c)) POSTs to /api/command-center/notifications/flush
 //   once a day at 08:00 America/Chicago (nominal; Render cron is

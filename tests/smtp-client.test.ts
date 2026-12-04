@@ -169,13 +169,13 @@ describe("SMTP client", () => {
     if (result.ok) expect(result.providerResponse).toContain("250 2.0.0 Ok");
     expect(connections).toHaveLength(1);
     const written = connections[0].written.join("\n");
-    expect(written).toContain("EHLO creditenforcement.app");
+    expect(written).toContain("EHLO claritycreditpros.com");
     expect(written).toContain("AUTH LOGIN");
     expect(written).toContain(`MAIL FROM:<${FAKE_FROM}>`);
     expect(written).toContain(`RCPT TO:<${FAKE_TO}>`);
     expect(written).toContain("DATA");
     // Message-ID and List-Unsubscribe are in the DATA payload.
-    expect(written).toMatch(/Message-ID: <[0-9a-f]+@creditenforcement\.app>/);
+    expect(written).toMatch(/Message-ID: <[0-9a-f]+@claritycreditpros\.com>/);
     expect(written).toContain(`List-Unsubscribe: <mailto:${FAKE_FROM}?subject=Unsubscribe>`);
     // The password never appears in any returned object.
     expect(JSON.stringify(result)).not.toContain(FAKE_PASSWORD);
@@ -398,7 +398,7 @@ describe("SMTP client", () => {
     const result = await sendEmail({ to: FAKE_TO, subject: "Hi", textBody: "Hello.", htmlBody: "<p>Hello.</p>" });
     expect(result.ok).toBe(true);
     const written = connections[0].written.join("\n");
-    expect(written).toContain("Credit Enforcement — Score Logic Pro LLC");
+    expect(written).toContain("Clarity Credit Pros — Score Logic Pro LLC");
     expect(written).toContain(FAKE_POSTAL_ADDRESS);
   });
 

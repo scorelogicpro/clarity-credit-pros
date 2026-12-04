@@ -4,8 +4,8 @@ import { publicPageMetadata } from "@/lib/marketing/route-metadata";
 import { COMPANY_EMAIL, COMPANY_LEGAL_NAME, COMPANY_PHONE, COMPANY_PHONE_E164, COMPANY_SERVICE_AREA } from "@/lib/marketing/company";
 
 export const metadata: Metadata = publicPageMetadata(
-  "Contact Credit Enforcement",
-  "Email Credit Enforcement at info@creditenforcement.app or call (251) 543-3737. Serving the Gulf Coast and customers nationwide online. Cancel any plan by email.",
+  "Contact Clarity Credit Pros",
+  "Email Clarity Credit Pros at info@claritycreditpros.com or call (251) 543-3737. Serving the Gulf Coast and customers nationwide online. Cancel any plan by email.",
   "/contact",
 );
 
@@ -16,7 +16,7 @@ export default function ContactPage() {
       <MarketingHeader />
       <main className="mx-auto max-w-3xl px-6 py-12">
         <div className="glass-panel p-6 sm:p-8">
-          <h1 className="sr-only">Contact Credit Enforcement</h1>
+          <h1 className="sr-only">Contact Clarity Credit Pros</h1>
 
           <section>
             <h2 className="text-2xl font-semibold">{"Email"}</h2>

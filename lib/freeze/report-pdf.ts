@@ -67,7 +67,7 @@ export async function renderCompletionReportPdf(report: FreezeCompletionReport):
     }
     if (line.length > 0) draw(line, size);
   };
-  draw("Credit Enforcement — Freeze Completion Report", 15, true);
+  draw("Clarity Credit Pros — Freeze Completion Report", 15, true);
   draw(`Generated ${report.generatedAt}`, 10);
   draw(`Consumer: ${report.consumerId}`, 10);
   y -= LINE_HEIGHT;

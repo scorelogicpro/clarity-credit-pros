@@ -13,8 +13,8 @@ describe("analytics", () => {
   });
 
   it("scrubs credential and identifier query params", () => {
-    expect(scrubUrl("https://creditenforcement.app/command-center?session=abc&utm_source=email&consumerId=c1"))
-      .toBe("https://creditenforcement.app/command-center?session=[redacted]&utm_source=email&consumerId=[redacted]");
+    expect(scrubUrl("https://claritycreditpros.com/command-center?session=abc&utm_source=email&consumerId=c1"))
+      .toBe("https://claritycreditpros.com/command-center?session=[redacted]&utm_source=email&consumerId=[redacted]");
   });
 
   it("treats app pages as sensitive and marketing pages as public", () => {
@@ -28,7 +28,7 @@ describe("analytics", () => {
     expect(href).toContain("utm_content=day-4");
     expect(href).toContain(`ce_r=${analyticsIdSync("consumer-123")}`);
     expect(href).not.toContain("consumer-123");
-    expect(tagDripLink("/tracking", 4, "seed:info@creditenforcement.app")).not.toContain("ce_r");
+    expect(tagDripLink("/tracking", 4, "seed:info@claritycreditpros.com")).not.toContain("ce_r");
     expect(renderCreditFactEmail(4, "consumer-123").htmlBody).toContain("utm_medium=drip");
   });
 });

@@ -113,10 +113,10 @@ describe("strictly daily digest (sent_on key)", () => {
 describe("render.yaml digest cron", () => {
   it("the cron entry is live, daily, and the 15-minute rolling batch is gone", () => {
     const yaml = fs.readFileSync(path.resolve(__dirname, "../render.yaml"), "utf-8");
-    expect(yaml).toContain("name: muse-ai-notification-flush");
+    expect(yaml).toContain("name: clarity-credit-pros-notification-flush");
     expect(yaml).toContain('schedule: "0 14 * * *"');
     expect(yaml).not.toContain('"*/15 * * * *"');
     expect(yaml).not.toContain("DEFERRED by the parent");
-    expect(yaml).toMatch(/type: cron\s*\n\s*name: muse-ai-notification-flush/);
+    expect(yaml).toMatch(/type: cron\s*\n\s*name: clarity-credit-pros-notification-flush/);
   });
 });

@@ -1,4 +1,4 @@
-# Render blueprint for the MUSE AI — Unified Credit Enforcement OS
+# Render blueprint for the Clarity Credit Pros
 # (Next.js 14 + TypeScript, Sessions 0–7 complete).
 #
 # Deploy from this repo in the Render dashboard as a Blueprint, or create a
@@ -37,16 +37,16 @@
 # them. Never commit a real key.
 services:
   - type: web
-    name: muse-ai-credit-enforcement-os
+    name: clarity-credit-pros
     env: node
     buildCommand: npm install --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     # Custom domains (DNS at Namecheap: @ A -> 216.24.57.1,
-    # www CNAME -> muse-ai-credit-enforcement-os.onrender.com).
+    # www CNAME -> clarity-credit-pros.onrender.com).
     domains:
-      - creditenforcement.app
-      - www.creditenforcement.app
+      - claritycreditpros.com
+      - www.claritycreditpros.com
     envVars:
       - key: NODE_VERSION
         value: "24"
@@ -97,7 +97,7 @@ services:
       # portal's webhook settings.
       - key: LETTERSTREAM_WEBHOOK_SECRET
         sync: false
-      # Email (SMTP) — info@creditenforcement.app via Namecheap Private
+      # Email (SMTP) — info@claritycreditpros.com via Namecheap Private
       # Email (mail.privateemail.com, 465 SSL / 587 STARTTLS). Paste the
       # mailbox password into SMTP_PASSWORD in the dashboard only.
       - key: SMTP_HOST
@@ -164,7 +164,7 @@ services:
       # reports-missing-check endpoints refuse every call (fail
       # closed, 503) and queued notifications stay queued. The cron
       # service below carries the same var so it can send it.
-      # "45 Days of Credit Enforcement" email drip (lib/email/drip).
+      # "45 Days of Clarity Credit Pros" email drip (lib/email/drip).
       # Set to "true" to start; any other value keeps it off. Apply
       # migration 0018 (email_drip_sends) first so sends are deduped
       # across restarts.
@@ -182,7 +182,7 @@ services:
       - key: EMAIL_RECOVERY_ENABLED
         sync: false
       # Seed inboxes that receive every drip email (default
-      # info@creditenforcement.app) and the Chicago date their day 0
+      # info@claritycreditpros.com) and the Chicago date their day 0
       # falls on (YYYY-MM-DD) — day 1 arrives the next morning.
       - key: EMAIL_DRIP_SEEDS
         sync: false
@@ -234,7 +234,7 @@ services:
   # `now` (empty body); the flush runs on server time only.
   # Apply the blueprint sync in the Render dashboard to create it.
   - type: cron
-    name: muse-ai-notification-flush
+    name: clarity-credit-pros-notification-flush
     env: node
     schedule: "0 14 * * *"
     envVars:
@@ -244,4 +244,4 @@ services:
       - key: CRON_SECRET
         sync: false
     startCommand: >-
-      curl -fsS -X POST https://muse-ai-credit-enforcement-os.onrender.com/api/command-center/notifications/flush -H "Content-Type: application/json" -H "X-Cron-Secret: $CRON_SECRET" -d '{}'
+      curl -fsS -X POST https://clarity-credit-pros.onrender.com/api/command-center/notifications/flush -H "Content-Type: application/json" -H "X-Cron-Secret: $CRON_SECRET" -d '{}'

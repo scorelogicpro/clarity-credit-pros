@@ -1,4 +1,4 @@
--- MUSE AI — Credit Enforcement OS
+-- Clarity Credit Pros
 -- Migration 0002 — Session 1 Onboarding
 -- ADDITIVE ONLY (Master Prompt I.5, test 19).
 -- Adds two new tables and one new column. Nothing existing is altered,

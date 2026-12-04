@@ -237,19 +237,19 @@ export async function eraseConsumerData(consumerId: string): Promise<ErasureResu
     ].join(", ");
     const sent = await sendEmail({
       to: emailAddress,
-      subject: "Your Credit Enforcement data was deleted",
+      subject: "Your Clarity Credit Pros data was deleted",
       textBody:
-        `Your data was deleted from Credit Enforcement at ${erasedAt}, covering ${counts}. ` +
+        `Your data was deleted from Clarity Credit Pros at ${erasedAt}, covering ${counts}. ` +
         `Your stored files were also deleted where they were stored remotely. ` +
-        `If you have questions, contact info@creditenforcement.app.`,
+        `If you have questions, contact info@claritycreditpros.com.`,
       htmlBody: renderEmailBody({
         preheader: "Your account data has been permanently deleted.",
         eyebrow: "Account notice",
         heading: "Your data was deleted",
         blocks: [
-          { type: "callout", tone: "success", title: "Deletion complete", text: `Your data was deleted from Credit Enforcement at ${erasedAt}.` },
+          { type: "callout", tone: "success", title: "Deletion complete", text: `Your data was deleted from Clarity Credit Pros at ${erasedAt}.` },
           { type: "details", title: "What was deleted", rows: [["Sessions", String(sessionCount)], ["Audit runs", String(deletedRuns.length)], ["Letters", String(documents.documents)], ["Stored files", "Deleted where stored remotely"]] },
-          { type: "paragraph", text: "If you have questions, contact info@creditenforcement.app." },
+          { type: "paragraph", text: "If you have questions, contact info@claritycreditpros.com." },
         ],
       }),
       essential: true,

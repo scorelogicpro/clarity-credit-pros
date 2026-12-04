@@ -203,7 +203,7 @@ describe("status page fix", () => {
 describe("digest scheduler — the Render cron calls the flush endpoint (D-C2, P1-3)", () => {
   it("the flush route names the Render cron schedule that calls it", () => {
     expect(src("app/api/command-center/notifications/flush/route.ts")).toContain("Render cron");
-    expect(src("app/api/command-center/notifications/flush/route.ts")).toContain("muse-ai-notification-flush");
+    expect(src("app/api/command-center/notifications/flush/route.ts")).toContain("clarity-credit-pros-notification-flush");
     expect(src("app/api/command-center/notifications/flush/route.ts")).not.toContain(
       "no automatic schedule exists in this repo",
     );
@@ -212,7 +212,7 @@ describe("digest scheduler — the Render cron calls the flush endpoint (D-C2, P
   it("render.yaml declares a cron job that POSTs to the flush endpoint once a day (08:00 America/Chicago), with the cron secret and no caller-supplied now", () => {
     const yaml = src("render.yaml");
     expect(yaml).toContain("type: cron");
-    expect(yaml).toContain("muse-ai-notification-flush");
+    expect(yaml).toContain("clarity-credit-pros-notification-flush");
     // Strictly daily, fixed America/Chicago hour (Forced Phase 1
     // (c)): 08:00 CST / 09:00 CDT — Render cron is UTC, so the
     // schedule is 14:00 UTC. The old rolling 15-minute batch is

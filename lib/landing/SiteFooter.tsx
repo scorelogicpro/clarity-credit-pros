@@ -1,7 +1,7 @@
 import LeadCapture from "@/app/components/LeadCapture";
 
 /**
- * Credit Enforcement global footer. Render at the bottom of every page.
+ * Clarity Credit Pros global footer. Render at the bottom of every page.
  * Graphite finish with a chrome wordmark (styles: app/motion.css ".ce-foot").
  */
 export default function SiteFooter() {
@@ -10,12 +10,12 @@ export default function SiteFooter() {
       <div className="ce-foot__inner">
         <div className="ce-foot__brand">
           <div className="ce-foot__word">
-            {"Credit "}
-            <span>{"Enforcement"}</span>
+            {"Clarity "}
+            <span>{"Credit Pros"}</span>
           </div>
           <p className="ce-foot__by">
             {"by Score Logic Pro LLC · "}
-            <a href="mailto:info@creditenforcement.app">{"info@creditenforcement.app"}</a>
+            <a href="mailto:info@claritycreditpros.com">{"info@claritycreditpros.com"}</a>
           </p>
           <LeadCapture />
         </div>
@@ -27,7 +27,7 @@ export default function SiteFooter() {
             <a href="/#simulator">{"Product demo"}</a>
             <a href="/pricing">{"Pricing"}</a>
             <a href="/faq">{"FAQ"}</a>
-            <a href="/onboarding">{"Start your credit enforcement"}</a>
+            <a href="/onboarding">{"Start your free credit review"}</a>
           </nav>
           <nav className="ce-foot__col" aria-label="Learn">
             <span className="ce-foot__head">{"Learn"}</span>
@@ -52,7 +52,7 @@ export default function SiteFooter() {
           </nav>
         </div>
       </div>
-      <div className="ce-foot__fine">{"No guarantee of removal; results vary. You approve every letter. Score Logic Pro LLC is not a law firm. Cancel by email to info@creditenforcement.app; 3-business-day right to cancel. © 2026 Score Logic Pro LLC."}</div>
+      <div className="ce-foot__fine">{"No guarantee of removal; results vary. You approve every letter. Score Logic Pro LLC is not a law firm. Cancel by email to info@claritycreditpros.com; 3-business-day right to cancel. © 2026 Score Logic Pro LLC."}</div>
     </footer>
   );
 }

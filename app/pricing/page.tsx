@@ -64,7 +64,7 @@ export default function PricingPage() {
               </ul>
               {plan.note && <p className="mt-4 text-sm text-chrome">{plan.note}</p>}
               <div className="mt-6">
-                <FreeScanCta label="Start your credit enforcement" />
+                <FreeScanCta label="Start your free credit review" />
               </div>
             </div>
           ))}

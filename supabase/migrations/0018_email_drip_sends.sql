@@ -1,4 +1,4 @@
--- 0018 — "45 Days of Credit Enforcement" drip ledger (2026-11-23).
+-- 0018 — "45 Days of Clarity Credit Pros" drip ledger (2026-11-23).
 --
 -- NOT APPLIED — live schema application needs the owner's go-ahead.
 -- Apply in the Supabase SQL Editor, then verify with:

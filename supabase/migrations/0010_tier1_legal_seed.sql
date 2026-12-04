@@ -1,4 +1,4 @@
--- MUSE AI — Credit Enforcement OS
+-- Clarity Credit Pros
 -- Migration 0010 — Tier 1 legal library seed (S0-05)
 -- ADDITIVE ONLY (Master Prompt I.5, test 19). Seeds the
 -- `legal_authorities` table from the TypeScript source of truth

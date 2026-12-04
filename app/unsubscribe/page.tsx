@@ -49,7 +49,7 @@ export default function UnsubscribePage() {
               No more tips, reminders or campaign emails. You'll still get notices about your account, billing and privacy requests.
             </p>
             <Link href="/" className="mt-6 inline-flex rounded-[14px] glass-btn px-5 py-3 font-semibold">
-              Back to Credit Enforcement
+              Back to Clarity Credit Pros
             </Link>
           </>
         ) : (

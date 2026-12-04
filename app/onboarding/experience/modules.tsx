@@ -226,14 +226,14 @@ export function ToolCards() {
 
 /* ── E. Searchable FAQ ─────────────────────────────────────────── */
 const FAQS: { q: string; a: string; tag: "Basics" | "Security" | "Control" | "Results" }[] = [
-  { tag: "Basics", q: "Is Credit Enforcement a credit repair company?", a: "No. It's self-service software. It doesn't negotiate with bureaus or creditors for you or act in your name. You review the findings, approve every letter and decide when anything is sent." },
+  { tag: "Basics", q: "Is Clarity Credit Pros a credit repair company?", a: "No. It's self-service software. It doesn't negotiate with bureaus or creditors for you or act in your name. You review the findings, approve every letter and decide when anything is sent." },
   { tag: "Basics", q: "How does the platform work?", a: "Create an account, upload your three reports, and the audit compares every account field by field. You confirm the facts behind each flagged item, review the drafted letters, approve what you want sent, and track every bureau's response deadline." },
   { tag: "Basics", q: "Can I upload all three credit reports?", a: "Yes — Equifax, Experian and TransUnion, as separate files or one combined file. PDFs, photos (JPG, PNG, WEBP), Word and text files up to 25 MB each. Free copies come from annualcreditreport.com." },
   { tag: "Security", q: "Is my personal information secure?", a: "Every page is served over HTTPS. Social Security numbers, ID documents and PINs are sealed with AES-256-GCM encryption. Passwords are stored only as salted scrypt hashes, sign-in locks after 5 wrong tries, and full account numbers are never stored. Your data is never sold." },
   { tag: "Control", q: "Do I control the letters before they are sent?", a: "Completely. Every letter waits for your approval, and you can edit the facts it's built from. Nothing is mailed or submitted on its own." },
   { tag: "Control", q: "Can I upload supporting documents?", a: "Yes. Add your ID and proof of address once, and attach statements, payment confirmations or letters to the specific finding they support." },
   { tag: "Control", q: "Can I track bureau responses?", a: "Yes. Record when each letter was sent and the reinvestigation deadline is computed — 30 days from receipt, 45 if you add information during it (15 U.S.C. § 1681i(a)(1)). Log each response and it's checked against your original dispute." },
-  { tag: "Results", q: "Will my credit score go up?", a: "No guarantee — nobody can honestly promise that. Bureaus decide the outcome of each reinvestigation. Credit Enforcement helps you find what may be inaccurate, document it, and dispute it clearly." },
+  { tag: "Results", q: "Will my credit score go up?", a: "No guarantee — nobody can honestly promise that. Bureaus decide the outcome of each reinvestigation. Clarity Credit Pros helps you find what may be inaccurate, document it, and dispute it clearly." },
   { tag: "Results", q: "Will the free scan affect my score?", a: "No. You upload reports you already have, so nothing new is pulled from your file and no inquiry is created." },
   { tag: "Basics", q: "What does it cost?", a: "The scan is free with no card. Letters start with a 3-day free trial, then $49 a month. Cancel by email any time, with a 3-business-day right to cancel for a full refund." },
 ];
@@ -277,7 +277,7 @@ export function SearchFaq() {
             <p>{f.a}</p>
           </details>
         ))}
-        {list.length === 0 && <p className="sx-muted">No question matches that. Try another word, or email info@creditenforcement.app.</p>}
+        {list.length === 0 && <p className="sx-muted">No question matches that. Try another word, or email info@claritycreditpros.com.</p>}
       </div>
     </div>
   );

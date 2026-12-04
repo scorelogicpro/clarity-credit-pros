@@ -10,7 +10,7 @@
  *
  *   SUPABASE_URL=https://<project>.supabase.co \
  *   SUPABASE_SERVICE_ROLE_KEY=<service-role key> \
- *   STAFF_EMAIL=case.manager@creditenforcement.app \
+ *   STAFF_EMAIL=case.manager@claritycreditpros.com \
  *   STAFF_NAME="Case Manager" \
  *   STAFF_ROLE=case_manager \
  *   STAFF_PASSWORD='<at least 12 characters>' \

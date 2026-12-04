@@ -271,7 +271,7 @@ export const HEADLINES = {
 } as const;
 export type HeadlineVariant = keyof typeof HEADLINES;
 
-export const CTA_LABEL = "Start your credit enforcement";
+export const CTA_LABEL = "Start your free credit review";
 
 export interface Topic {
   id: string;

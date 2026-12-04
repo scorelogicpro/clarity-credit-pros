@@ -22,7 +22,7 @@ export const LEAD_AGGREGATE = "site_leads";
 
 export const LEAD_CONSENT_VERSION = "lead-2026-11-28";
 export const LEAD_CONSENT_TEXT =
-  "Email me the free credit report audit checklist and occasional credit-reporting guides from Credit Enforcement. Unsubscribe anytime.";
+  "Email me the free credit report audit checklist and occasional credit-reporting guides from Clarity Credit Pros. Unsubscribe anytime.";
 
 export interface SiteLead {
   id: string;

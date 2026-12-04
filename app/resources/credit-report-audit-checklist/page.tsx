@@ -23,7 +23,7 @@ const DESCRIPTION =
   "Free printable checklist to compare your Experian, Equifax and TransUnion credit reports line by line and document errors before you dispute. FCRA sections cited.";
 
 export const metadata: Metadata = {
-  title: `${CHECKLIST_TITLE} | Credit Enforcement`,
+  title: `${CHECKLIST_TITLE} | Clarity Credit Pros`,
   description: DESCRIPTION,
   alternates: { canonical: `${appBaseUrl()}${PATH}` },
   robots: { index: true, follow: true },
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `${appBaseUrl()}${PATH}`,
     type: "article",
-    siteName: "Credit Enforcement",
+    siteName: "Clarity Credit Pros",
     images: [OG_IMAGE],
   },
   twitter: {
@@ -119,7 +119,7 @@ export default function CreditReportAuditChecklistPage() {
           <section className="mt-8">
             <h2 className="text-2xl font-semibold">{"Want the audit done for you?"}</h2>
             <p className="mt-2 text-chrome">
-              {"Credit Enforcement reads your Experian, Equifax and TransUnion reports, checks each account for Metro 2 and FCRA reporting issues, and drafts dispute letters you approve. "}
+              {"Clarity Credit Pros reads your Experian, Equifax and TransUnion reports, checks each account for Metro 2 and FCRA reporting issues, and drafts dispute letters you approve. "}
               <a className="text-neon underline" href="/onboarding">
                 {"Start a free scan"}
               </a>

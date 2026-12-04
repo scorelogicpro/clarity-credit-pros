@@ -1,8 +1,8 @@
 /**
- * "The short version": the narration of the matching Credit Enforcement
+ * "The short version": the narration of the matching Clarity Credit Pros
  * explainer reel, as plain text, so each guide opens with the same
  * 60-second summary the video gives. Source: the reels' caption files
- * (Credit Enforcement Videos, Drive, 2026-11-28), with the closing
+ * (Clarity Credit Pros Videos, Drive, 2026-11-28), with the closing
  * brand line left off.
  */
 export const SHORT_VERSIONS: Record<string, { reel: string; text: string }> = {

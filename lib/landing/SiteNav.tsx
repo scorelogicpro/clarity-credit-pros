@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Credit Enforcement — global navigation.
+ * Clarity Credit Pros — global navigation.
  * Render once at the top of EVERY page, including "/".
  * Styles: lib/landing/landing.css (section "SITE NAV").
  */
@@ -121,11 +121,11 @@ export default function SiteNav({ tone = "dark" }: { tone?: "light" | "dark" } =
   return (
     <header className={`ce-nav-wrap${tone === "dark" ? " ce-nav-wrap--dark" : ""}`}>
       <nav aria-label="Main" className={`ce-nav${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
-        <Link href="/" className="ce-nav__brand" aria-label="Credit Enforcement home">
+        <Link href="/" className="ce-nav__brand" aria-label="Clarity Credit Pros home">
           <BrandMark tone={tone} />
           <span className="ce-nav__word">
             <span className="ce-nav__name">
-              Credit <span className="ce-nav__name-accent">Enforcement</span>
+              Clarity <span className="ce-nav__name-accent">Credit Pros</span>
             </span>
             <span className="ce-nav__sub">by Score Logic Pro LLC</span>
           </span>
@@ -167,7 +167,7 @@ export default function SiteNav({ tone = "dark" }: { tone?: "light" | "dark" } =
               </Link>
               <Link href={SCAN_HREF} className="ce-nav__cta">
                 <span className="ce-nav__dot" aria-hidden="true" />
-                <span className="ce-nav__cta-long">Start your credit enforcement</span>
+                <span className="ce-nav__cta-long">Start your free credit review</span>
                 <span className="ce-nav__cta-short">Start</span>
               </Link>
             </>
@@ -224,7 +224,7 @@ export default function SiteNav({ tone = "dark" }: { tone?: "light" | "dark" } =
                 Sign in
               </Link>
               <Link href={SCAN_HREF} className="ce-btn ce-btn--primary ce-btn--block" onClick={() => setOpen(false)}>
-                Start your credit enforcement
+                Start your free credit review
               </Link>
               <p className="ce-nav__panel-note">Free · No card · Zero score impact</p>
             </>

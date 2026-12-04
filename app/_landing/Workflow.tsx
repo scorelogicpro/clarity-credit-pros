@@ -41,7 +41,7 @@ export default function Workflow() {
     <div className="cx-flow">
       <div style={{ position: "relative" }}>
       <span className="cx-flow__fill" style={{ height: fill }} aria-hidden="true" />
-      <ol className="cx-flow__list" ref={list} aria-label="The Credit Enforcement workflow">
+      <ol className="cx-flow__list" ref={list} aria-label="The Clarity Credit Pros workflow">
         {WORKFLOW.map((w, n) => (
           <li key={w.n}>
             <button

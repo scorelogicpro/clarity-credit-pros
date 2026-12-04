@@ -11,7 +11,7 @@ const ADDRESS = "100 Example Ave, Testville TX 00000";
 
 describe("branded email template", () => {
   beforeEach(() => {
-    process.env.PUBLIC_APP_URL = "https://creditenforcement.app";
+    process.env.PUBLIC_APP_URL = "https://claritycreditpros.com";
   });
 
   it("wraps any body in the full branded document with site tokens", () => {
@@ -20,15 +20,15 @@ describe("branded email template", () => {
     expect(html).toContain('data-ce-email-layout="v1"');
     expect(html).toContain(EMAIL_TOKENS.ground);
     expect(html).toContain(EMAIL_TOKENS.pinkNeon);
-    expect(html).toContain("https://creditenforcement.app/email/hero.jpg");
-    expect(html).toContain("Credit Enforcement — Score Logic Pro LLC");
+    expect(html).toContain("https://claritycreditpros.com/email/hero.jpg");
+    expect(html).toContain("Clarity Credit Pros — Score Logic Pro LLC");
     expect(html).toContain(ADDRESS);
     expect(html).not.toMatch(/<script/i);
   });
 
   it("is idempotent and makes relative links absolute", () => {
     const once = renderEmailLayout('<p><a href="/documents">x</a></p>', { subject: "s", postalAddress: ADDRESS });
-    expect(once).toContain('href="https://creditenforcement.app/documents"');
+    expect(once).toContain('href="https://claritycreditpros.com/documents"');
     expect(once).not.toMatch(/href="\/(?!\/)/);
     expect(renderEmailLayout(once, { subject: "s", postalAddress: ADDRESS })).toBe(once);
   });
@@ -70,16 +70,16 @@ describe("branded email template", () => {
         { type: "note", text: "Small print." },
       ],
     });
-    expect(htmlBody).toContain("https://creditenforcement.app/tracking");
+    expect(htmlBody).toContain("https://claritycreditpros.com/tracking");
     expect(htmlBody).toContain(EMAIL_TOKENS.pink);
-    expect(textBody).toContain("Track them: https://creditenforcement.app/tracking");
+    expect(textBody).toContain("Track them: https://claritycreditpros.com/tracking");
     expect(textBody).toContain("[Action needed] Responses due in 30 days.");
     expect(textBody).toContain("- Bureau: Experian");
     expect(textBody).toContain("1. Mailed — Certified");
   });
 
   it("drops unsafe link schemes", () => {
-    expect(absoluteUrl("javascript:alert(1)")).toBe("https://creditenforcement.app");
-    expect(absoluteUrl("mailto:info@creditenforcement.app")).toBe("mailto:info@creditenforcement.app");
+    expect(absoluteUrl("javascript:alert(1)")).toBe("https://claritycreditpros.com");
+    expect(absoluteUrl("mailto:info@claritycreditpros.com")).toBe("mailto:info@claritycreditpros.com");
   });
 });

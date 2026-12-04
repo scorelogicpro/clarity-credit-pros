@@ -86,8 +86,8 @@ describe("journey recovery email", () => {
 describe("drip primary CTA goes to the landing page", () => {
   it("day 1 button points at / with campaign tags and keeps the fact link secondary", () => {
     const m = renderCreditFactEmail(1, "consumer-x");
-    expect(m.htmlBody).toMatch(/creditenforcement\.app\/\?utm_source=email&amp;utm_medium=drip&amp;utm_campaign=credit-facts-45&amp;utm_content=day-1|href="[^"]*\/\?utm_source=email&amp;utm_medium=drip&amp;utm_campaign=credit-facts-45&amp;utm_content=day-1/);
-    expect(m.textBody).toContain("Start your credit enforcement:");
+    expect(m.htmlBody).toMatch(/claritycreditpros\.com\/\?utm_source=email&amp;utm_medium=drip&amp;utm_campaign=credit-facts-45&amp;utm_content=day-1|href="[^"]*\/\?utm_source=email&amp;utm_medium=drip&amp;utm_campaign=credit-facts-45&amp;utm_content=day-1/);
+    expect(m.textBody).toContain("Start your free credit review:");
   });
 });
 

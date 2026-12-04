@@ -28,7 +28,7 @@
  * decisions carry this name) — and must NOT be cited until a full
  * citation and holding are confirmed.
  *
- * This library is not legal advice. MUSE AI is not a licensed attorney.
+ * This library is not legal advice. Clarity Credit Pros is not a licensed attorney.
  */
 
 export type AuthorityKind = "statute" | "regulation" | "case";

@@ -97,7 +97,7 @@ export function handleInboundSms(input: { from: string; body: string }): Inbound
       consumerId,
       stopped: false,
       reply:
-        "Credit Enforcement: to stop text messages, reply STOP. To manage notifications, open Consents & Settings in the app. Message and data rates may apply.",
+        "Clarity Credit Pros: to stop text messages, reply STOP. To manage notifications, open Consents & Settings in the app. Message and data rates may apply.",
     };
   }
   if (action === "start") {
@@ -106,7 +106,7 @@ export function handleInboundSms(input: { from: string; body: string }): Inbound
       consumerId,
       stopped: false,
       reply:
-        "Credit Enforcement: to get text messages again, turn texts back on in Consents & Settings in the app. Replying START alone does not turn them back on.",
+        "Clarity Credit Pros: to get text messages again, turn texts back on in Consents & Settings in the app. Replying START alone does not turn them back on.",
     };
   }
   return { action, consumerId, stopped: false, reply: null };

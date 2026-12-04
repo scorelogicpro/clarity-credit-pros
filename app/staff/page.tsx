@@ -361,7 +361,7 @@ export default function StaffPage() {
                 type="email"
                 autoComplete="username"
                 className="rounded-[28px] glass-panel px-3 py-1 text-sm text-graphite"
-                placeholder="you@creditenforcement.app"
+                placeholder="you@claritycreditpros.com"
                 value={signInEmail}
                 onChange={(e) => setSignInEmail(e.target.value)}
               />

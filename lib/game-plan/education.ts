@@ -120,4 +120,4 @@ export const COST_OF_CREDIT_NOTES: string[] = [
 ];
 
 export const EDUCATION_DISCLAIMER =
-  "Credit Enforcement is not a law firm and does not provide legal advice. Nothing here promises a deletion, a score change, or any outcome.";
+  "Clarity Credit Pros is not a law firm and does not provide legal advice. Nothing here promises a deletion, a score change, or any outcome.";

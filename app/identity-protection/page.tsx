@@ -333,7 +333,7 @@ export default function IdentityProtectionPage() {
           </p>
           <p className="mt-2 text-sm text-chrome">Open this from your onboarding session — no profile is loaded here.</p>
           <a href="/onboarding" className="mt-4 inline-block rounded-[28px] glass-btn-primary px-5 py-3 font-semibold text-white">
-            Start your credit enforcement
+            Start your free credit review
           </a>
         </section>
       )}

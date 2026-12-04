@@ -1,5 +1,5 @@
 /**
- * "45 Days of Credit Enforcement" — one fact per day, days 1–45.
+ * "45 Days of Clarity Credit Pros" — one fact per day, days 1–45.
  *
  * Every fact cites the statute or regulation it rests on. Copy rules:
  * no outcome promises (never "we will delete" / "your score will

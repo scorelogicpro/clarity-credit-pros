@@ -25,7 +25,7 @@
  * authenticated by the Ed25519 signature above, not by a consumer
  * session. The webhook URL to set in the Telnyx Mission Control
  * portal (Fax application → Webhook URL) is
- * https://muse-ai-credit-enforcement-os.onrender.com/api/telnyx/webhook
+ * https://clarity-credit-pros.onrender.com/api/telnyx/webhook
  */
 
 import { NextResponse } from "next/server";

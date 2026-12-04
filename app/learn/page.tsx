@@ -46,7 +46,7 @@ export default function LearnHubPage() {
           </ul>
           <p className="mt-10 text-chrome">
             {"Want the audit done for you? "}
-            <a className="text-neon underline" href="/how-it-works">{"See how Credit Enforcement audits all three reports"}</a>
+            <a className="text-neon underline" href="/how-it-works">{"See how Clarity Credit Pros audits all three reports"}</a>
             {"."}
           </p>
         </div>

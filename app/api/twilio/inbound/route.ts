@@ -10,7 +10,7 @@
  *
  * The webhook URL to set in the Twilio console (Messaging →
  * Settings → Inbound message webhook, or per-number) is
- * https://muse-ai-credit-enforcement-os.onrender.com/api/twilio/inbound
+ * https://clarity-credit-pros.onrender.com/api/twilio/inbound
  * — that is the owner's single remaining action for this item.
  * The URL in the console must match the URL Twilio signs exactly;
  * the signature is checked against request.url.

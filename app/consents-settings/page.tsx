@@ -361,7 +361,7 @@ export default function ConsentsSettingsPage() {
       </section>
 
       <p className="mt-10 text-xs text-chrome">
-        Credit Enforcement is not a law firm and does not provide legal advice. No guarantee of deletion, score
+        Clarity Credit Pros is not a law firm and does not provide legal advice. No guarantee of deletion, score
         change, or any outcome.
       </p>
     </main>

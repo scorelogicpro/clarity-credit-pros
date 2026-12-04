@@ -17,7 +17,7 @@ describe("public page metadata", () => {
   it("carries a self-referencing canonical, OG and Twitter tags with the 1200x630 image", () => {
     const m = publicPageMetadata("Pricing", "Desc", "/pricing");
     expect(m.alternates?.canonical).toBe("/pricing");
-    expect(m.openGraph).toMatchObject({ url: "/pricing", siteName: "Credit Enforcement", title: "Pricing | Credit Enforcement" });
+    expect(m.openGraph).toMatchObject({ url: "/pricing", siteName: "Clarity Credit Pros", title: "Pricing | Clarity Credit Pros" });
     expect((m.openGraph as { images: unknown[] }).images).toEqual([OG_IMAGE]);
     expect(OG_IMAGE.width).toBe(1200);
     expect(OG_IMAGE.height).toBe(630);

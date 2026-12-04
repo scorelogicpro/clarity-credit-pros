@@ -414,7 +414,7 @@ export default function AuditPage() {
         and draft letters on the Documents page.
       </p>
       <p className="mt-3 text-sm text-chrome">
-        Credit Enforcement is not a law firm and does not provide legal advice. No guarantee of deletion, score change, or any outcome.
+        Clarity Credit Pros is not a law firm and does not provide legal advice. No guarantee of deletion, score change, or any outcome.
       </p>
 
       {/* Session audit — the real path. The paste form below stays

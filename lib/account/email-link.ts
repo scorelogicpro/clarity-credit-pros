@@ -74,7 +74,7 @@ export function signInLinkEmail(token: string): { subject: string; htmlBody: str
       { type: "note" as const, text: "The link works once and expires in 20 minutes. If you didn't ask for it, ignore this email — nothing changes." },
     ],
   };
-  return { subject: "Your Credit Enforcement sign-in link", htmlBody: renderEmailBody(content), textBody: renderEmailText(content) };
+  return { subject: "Your Clarity Credit Pros sign-in link", htmlBody: renderEmailBody(content), textBody: renderEmailText(content) };
 }
 
 export function __resetSignInLinksForTests(): void {

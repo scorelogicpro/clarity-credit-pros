@@ -1,4 +1,4 @@
--- MUSE AI — Credit Enforcement OS
+-- Clarity Credit Pros
 -- Migration 0009 — Tier 1 foundation gaps (S0-03, S0-04)
 -- ADDITIVE ONLY (Master Prompt I.5, test 19). No table, column, or
 -- status is dropped, renamed, or repurposed, and no data is deleted.

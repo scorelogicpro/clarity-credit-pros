@@ -23,7 +23,7 @@ function fakeSend() {
 const START = "2026-11-23T13:00:00.000Z";
 const at = (iso: string) => new Date(iso);
 
-describe("45 Days of Credit Enforcement — content", () => {
+describe("45 Days of Clarity Credit Pros — content", () => {
   it("has exactly 45 facts, numbered 1..45, each fully populated", () => {
     expect(DRIP_LENGTH).toBe(45);
     CREDIT_FACTS.forEach((f, i) => {
@@ -62,13 +62,13 @@ describe("45 Days of Credit Enforcement — content", () => {
     expect(m.subject).toBe(CREDIT_FACTS[8].subject);
     expect(m.htmlBody).toContain("Day 9 of 45");
     expect(m.htmlBody).toContain("§ 1681c(c)");
-    expect(m.htmlBody).toContain("https://creditenforcement.app/");
+    expect(m.htmlBody).toContain("https://claritycreditpros.com/");
     expect(m.htmlBody).toContain("Unsubscribe from non-essential emails");
     expect(m.textBody).toContain("Unsubscribe from non-essential emails");
   });
 });
 
-describe("45 Days of Credit Enforcement — schedule", () => {
+describe("45 Days of Clarity Credit Pros — schedule", () => {
   it("day 1 is the Chicago day after trial start; nothing after day 45", () => {
     expect(dripDayFor(START, at("2026-11-23T23:00:00Z"))).toBeNull(); // same Chicago day
     expect(dripDayFor(START, at("2026-11-24T14:00:00Z"))).toBe(1);
@@ -78,7 +78,7 @@ describe("45 Days of Credit Enforcement — schedule", () => {
   });
 });
 
-describe("45 Days of Credit Enforcement — runner", () => {
+describe("45 Days of Clarity Credit Pros — runner", () => {
   const prev = process.env.EMAIL_DRIP_ENABLED;
   beforeEach(() => {
     __resetDripForTests();
@@ -132,17 +132,17 @@ describe("45 Days of Credit Enforcement — runner", () => {
     expect(listSessions().length).toBeGreaterThan(0);
   });
 
-  it("seeds info@creditenforcement.app with the day's email, once", async () => {
+  it("seeds info@claritycreditpros.com with the day's email, once", async () => {
     process.env.EMAIL_DRIP_SEED_START = "2026-11-23";
     delete process.env.EMAIL_DRIP_SEEDS;
     const { calls, send } = fakeSend();
     const now = at("2026-11-25T14:00:00Z"); // seed day 2
     const r = await runCreditFactsDrip({ now, send });
     const again = await runCreditFactsDrip({ now, send });
-    const seedCalls = calls.filter((c) => c.to === "info@creditenforcement.app");
+    const seedCalls = calls.filter((c) => c.to === "info@claritycreditpros.com");
     expect(seedCalls).toHaveLength(1);
     expect(seedCalls[0].subject).toBe(CREDIT_FACTS[1].subject);
-    expect(r.sent).toContainEqual({ consumerId: "seed:info@creditenforcement.app", day: 2 });
+    expect(r.sent).toContainEqual({ consumerId: "seed:info@claritycreditpros.com", day: 2 });
     expect(again.sent.find((x) => x.consumerId.startsWith("seed:"))).toBeUndefined();
     delete process.env.EMAIL_DRIP_SEED_START;
   });
